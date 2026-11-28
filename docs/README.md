@@ -22,7 +22,7 @@
 ## Background
 
 - [Reading studies and available data](../research/reading-evidence.md) catalogues the human evidence the sources were chosen from, and [the observation registry](../research/stage-1-observations.md) records which observations each study can provide.
-- [Earlier experiments](../research/past-experiments.md) summarises what the narrower readouts before the current reader tried and found, and where their removed files are kept.
+- [Earlier experiments](../research/past-experiments.md) summarises what the narrower readouts before the current reader tried and found.
 - Source and licence notes sit next to the code that reads each source, in `research/semantic_tracking/*-source*.md`, `research/stage6/*-audit.md` and `research/union_training/source-catalog.json`.
 
 Most notes under `research/` are the original records in Chinese. Some are hash-pinned inputs of sealed runs and are kept byte for byte, so a few of their links point to files removed in the cleanup of 2026-11-29.

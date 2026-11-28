@@ -1,6 +1,6 @@
 # Earlier experiments and what they taught
 
-Before the reader in `research/reader_agreement/`, the project tried many narrower readouts on a frozen language model. This note keeps the lessons from that work. The code, run records and per-experiment reports were removed from the repository in the cleanup of 2026-11-29 (see [Where the removed files are](#where-the-removed-files-are)).
+Before the reader in `research/reader_agreement/`, the project tried many narrower readouts on a frozen language model. This note keeps the lessons from that work. The code, run records and per-experiment reports were removed from the repository in the cleanup of 2026-11-29 (see [What was removed](#what-was-removed)).
 
 Taken together, the earlier work points to three lessons that shaped the current method:
 
@@ -29,9 +29,9 @@ Taken together, the earlier work points to three lessons that shaped the current
 - **The effect of reader background is untested where it matters.** The sources that measured background rarely let the same text be compared across readers of measured knowledge, which is the test of whether difficulty peaks in the middle of a reader's knowledge range.
 - **Effect sizes after a change to the text.** The earlier readouts usually ranked positions within a text well, but underestimated how much readers responded to a manipulation of the text. The current reader shows the same pattern for two eye-tracking measures ([version differences](results/reader-agreement/version-contrasts.json)).
 
-## Where the removed files are
+## What was removed
 
 - The cleanup removed: `research/reading_validation`, `gradio_app`, `joint`, `expository_lora`, `stage4`, most of `semantic_tracking`, `stage2`–`stage6`, `token_readout` and `core_features`, most of `research/results`, the stage and plan notes in `research/`, and the English translation collection in `docs/research`. The git history was rewritten so that only files still present remain in it.
-- A full mirror of the repository from before the cleanup is kept outside it at `~/Documents/GitHub/CogLLM-pre-cleanup.git`. Commit `579786d` there holds every removed file, including records that had never been committed before. Restore one with `git --git-dir ~/Documents/GitHub/CogLLM-pre-cleanup.git show 579786d:<path>`.
-- Kept source notes and `union_training/source-catalog.json` still name some removed reports and scripts by path. Those paths refer to that commit.
+- No copy of the removed files was kept. This note and the kept source notes are the remaining record of that work.
+- Kept source notes and `union_training/source-catalog.json` still name some removed reports and scripts by path. Those paths no longer resolve.
 - The per-source preparation scripts (step 0 of building the training packet) were removed with the old line. Their outputs, the 24 prepared source folders, stay in the local `.cache/cogllm` together with the raw source data, so the packet can be rebuilt from step 1 (`union_training/prepare.py`) onward.
