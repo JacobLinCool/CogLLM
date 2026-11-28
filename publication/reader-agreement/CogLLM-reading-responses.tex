@@ -1,0 +1,94 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,tabularx,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black,
+  pdftitle={What CogLLM Recovers from Human Reading Studies},pdfauthor={Jhen-Ke Lin}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\setlength{\abovecaptionskip}{0.4em}
+\setlength{\textfloatsep}{0.9em}
+\setlength{\intextsep}{0.9em}
+\renewcommand{\arraystretch}{1.13}
+\title{\vspace{-1.7em}\bfseries What CogLLM Recovers from Human Reading Studies}
+\author{Jhen-Ke Lin}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.4em}
+\begin{abstract}
+Reading studies measure different actions, and readers vary in how consistently they respond to the same material. We fit readouts on a frozen language model for 62 response types from 24 sources, preserving each study's observation scale and scoring forecasts against the reliability of the observed group means. On development material, the released reader reached a mean of 0.75 of the estimated attainable correlation across 13 endpoints in the highest-agreement tier. Two eye-tracking forecasts correlated at 0.95 and 0.87 overall but at $-0.02$ and 0.03 on matched differences between text versions. In a separate final-layer experiment at full target data, equal-weight joint training lowered the high-agreement mean by 0.043 and 0.028 across two seeds compared with training each target alone. Assigning half the training loss to the target recovered 0.042 and 0.029. Cross-source forecasts help locate failures of transfer. The studies used different materials, so these forecasts provide indirect evidence about which differences in reader responses warrant a matched experiment.
+\end{abstract}
+
+\section{From study protocols to model targets}
+Readers can mark a word as hard, judge whether a sentence fits or answer a question after reading. These responses depend on what the experiment asks and when it asks. In the English complex-word identification study, ten native and ten non-native annotators saw a complete passage before marking words \cite{yimam}. In Frick et al.'s first experiment, participants judged consistency as each sentence appeared. Changing an earlier premise could make an identical later sentence inconsistent \cite{frick}. Even with matched passages, a reading goal can change which evidence a reader looks for. OneStop manipulated the reading goal by varying whether participants saw the comprehension question before the paragraph \cite{berzak}.
+
+\textbf{Observation model.} We record the stimulus, the text visible at response time, the response scale, the denominator and the material family for each endpoint. One causal forward pass through frozen FP32 Qwen3.5-2B provides states at the registered reading stops. The released reader normalizes states from layers 6, 12, 18 and 24 and projects them into one 64-dimensional vector. Its 541,999 trainable parameters include a separate head for each endpoint. Heads fit observation-specific likelihoods, including binary and multinomial decisions, ordinal ratings and continuous responses. A first-report head estimates $h_t$, the probability a reader reports at sentence $t$ given no earlier report. The first report has probability $h_t\prod_{s<t}(1-h_s)$ and a trajectory with no report contributes the probability of surviving all observed sentences. The word-marking head also receives the final passage state, consistent with that annotation protocol.
+
+\textbf{Reader variability.} For each endpoint we estimate agreement as the share of individual-response variance attributable to differences between units, such as sentence positions or passage versions. We estimate reliability $R$ as the share of the variance of observed unit means left after subtracting the average sampling variance of those means. This quantity can be high even where two individual readers tend to disagree, because the means average multiple responses. Kerwer et al.'s confusion ratings have estimated agreement 0.18 and reliability 0.92, with about 55 readers per version \cite{kerwer}. PLABA-EVAL sentence ease has estimated agreement 0.29 and reliability 0.55 with three readers per unit \cite{bian}. When raw data provided reader keys, split-half reliability was within 0.05 of the grouped estimate in 46 of 51 comparable records. Aggregation treats readers as exchangeable within the unit. It absorbs stable respondent tendencies into within-unit variance and can conceal differences between reader groups. The two word-marking heads explicitly retain the native and non-native samples.
+
+\textbf{Training and evaluation.} Each source receives the same total training weight. Endpoint weights within a source are proportional to fitting-set reliability, with a floor of 0.1 and the median weight for endpoints without an estimate. Checkpoints are chosen by validation loss; scores use development families held out from both fitting and checkpoint selection for the new arms. We score a forecast with Pearson's $r$ across equally weighted units. Under additive mean-zero reader sampling error independent of the forecast and true unit means, a forecast of the true means would attain $\sqrt{R}$. We report $r/\sqrt{R}$ as the attained share. It is a dimensionless ratio with nominal target 1. It can be negative or exceed 1 when estimated from finite samples. We exclude endpoints with development reliability below 0.05, fewer than four development families or fewer than eight development units from tier means. Paired 95\% percentile intervals use 2,000 draws of whole material families and treat the endpoints as fixed.
+
+\section{Agreement with observed responses}
+\begin{table}[h!]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Tier assigned from the observation packet & Endpoints scored & Mean attained share \\
+\midrule
+Readers agree ($A\ge .25$, $R\ge .80$) & 13 & 0.75 \\
+Clean mean (remaining $R\ge .75$) & 9 & 0.65 \\
+Half noise ($.50\le R<.75$) & 8 & 0.40 \\
+Mostly noise ($R<.50$) & 13 & 0.38 \\
+\bottomrule
+\end{tabularx}
+\caption{Development performance of the released four-depth reader, seed 2718. $A$ is individual agreement and $R$ is group-mean reliability.}
+\label{tab:tiers}
+\end{table}
+
+The released reader recovered three quarters of the estimated attainable correlation on the highest-agreement tier (Table~\ref{tab:tiers}). Reading four depths improved the mean over a final-layer reference by 0.094 [0.053, 0.136] and 0.117 [0.075, 0.158] across the two seeds on this split. The released reader achieved $r=0.70$ for each hard-word marking group (estimated attainable $r=0.93$, 1,548 words in seven families), $r=0.61$ for first inconsistency reports ($0.97$, 118 sentences in four families), and $r=0.74$ for log time to read and judge ($0.95$, the same sentences). For CLEAR passage ease \cite{crossley} it achieved $r=0.71$ ($0.85$, 204 passages in 200 families). Pearson's $r$ ranges from $-1$ to 1, with higher values indicating closer linear alignment across the evaluated units.
+
+A high overall correlation can conceal a missed experimental manipulation. The two first-readback forecasts gave $r=0.95$ and 0.87 across positions, then $r=-0.02$ and 0.03 on matched differences between text versions (1,072 and 113 positions, respectively). First inconsistency reports retained $r=0.65$ on matched differences at 59 sentences across four stories. Even here the response magnitude was small. In three held stories, 44\% to 57\% of readers still at risk first reported at the altered-context target. CogLLM assigned those positions 12\%, 28\% and 2\%. The hosted reader omits both readback endpoints. It displays word marking, first reports, reading-and-judgment time and passage ease, each on its own scale.
+
+\section{What changes when studies train together?}
+We isolated sharing in a final-layer experiment on 12 target sources with enough eligible development data. The target supplied either one eighth or all of its fitting families. Every other source supplied all of its fitting material when included. Each target used its own validation loss for checkpoint selection in every arm. The paired contrasts in Table~\ref{tab:pooling} compare sharing a 64-value projection with fitting alone, doubling its width, or raising the target source's share of the joint loss from $1/24$ to $1/2$.
+
+\begin{table}[h!]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Contrast on high-agreement endpoints & Seed 1729 & Seed 2718 \\
+\midrule
+Joint minus alone, one eighth & $+0.036$ [$-0.025$, $+0.091$] & $-0.004$ [$-0.069$, $+0.042$] \\
+Joint minus alone, full & $-0.043$ [$-0.061$, $-0.025$] & $-0.028$ [$-0.053$, $-0.006$] \\
+128 vs. 64 shared values, full & $+0.030$ [$+0.017$, $+0.040$] & $+0.007$ [$-0.011$, $+0.024$] \\
+Half-weight target vs. equal weights, full & $+0.042$ [$+0.026$, $+0.056$] & $+0.029$ [$+0.012$, $+0.052$] \\
+\bottomrule
+\end{tabularx}
+\caption{Mean differences in attained share over 13 endpoints, with paired 95\% family-bootstrap intervals. Positive values favor the first arm in each contrast.}
+\label{tab:pooling}
+\end{table}
+
+At full target data, increasing the weight recovered most of the observed joint-training deficit under this protocol. Doubling shared width gave a clear gain for one seed. At one eighth, neither seed had a clear overall gain from pooling, and changing the validation-check schedule across experiments moved the alone scores by more than most pooling differences. The study-level comparisons therefore implicate objective weighting under the tested setup. A gradient conflict hypothesis would require measuring interactions among source gradients \cite{yu}.
+
+\section{What can between-study forecasts tell us?}
+We fitted separate source models and oriented their difficulty and ease endpoints so that a higher score meant harder text. Each source forecast its own endpoint on another source's fitting materials. We correlated those forecasts with the recipient's observed scores. Among 165 evaluable directed endpoint pairs from different sources, 71 had positive intervals for both seeds, 21 had negative intervals for both and 73 met neither condition. The per-pair intervals are descriptive, without a multiple-testing adjustment. Closely related sentence and passage ratings often transferred in both directions. Seventeen of the 21 negative pairs came from models of Yadav et al. \cite{yadav} or Kerwer et al. fitted on limited material (17 families and 30 rows, respectively). For example, the model of Yadav's full-sentence task gave $r=-0.12$ and $-0.10$ on CLEAR. Reversing the model and recipient gave $r=0.25$ and 0.22.
+
+Few materials, different reading instructions, different languages and units, or differences in the sampled populations could each produce an asymmetry. The analysis varied the trained model and the recipient together. It therefore cannot isolate any one of those factors. A direct test would cross reading instructions with reader groups on the same materials, use the same response unit, and compare within-family effects using reader and item identifiers. The analysis predicts an asymmetry attributable to task or population only if the corresponding factor changes the matched responses under that design.
+
+\section{Scope and materials}
+These forecasts concern aggregate responses under the source protocols. The independent SAP, Anglin and MECO holdouts were not scored for this reader, and the four-depth training comparison used one development split. The sharing ablations used only final-layer states. The release package includes aggregate evidence for the reported comparisons. The \href{https://github.com/JacobLinCool/CogLLM}{project repository} documents the study provenance, and the \href{https://huggingface.co/JacobLinCool/CogLLM-Qwen3.5-2B/tree/6b203f27dbc8f4ebc8afca64d4ebb86cc2a674e9}{v0.2.0 checkpoint} and \href{https://huggingface.co/spaces/JacobLinCool/CogLLM}{hosted reader} are available. The accompanying agent skill runs the released reader against an English passage or a pair of drafts.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{0.18em}
+\bibitem{yimam} S. M. Yimam, S. Štajner, M. Riedl, and C. Biemann. CWIG3G2: Complex Word Identification Task across Three Text Genres and Two User Groups. \emph{IJCNLP}, 2017. \href{https://aclanthology.org/I17-2068/}{ACL Anthology}.
+\bibitem{frick} P. Frick, E. Hoch, and A. Schüler. Validation of illustrated texts: Can pictures raise awareness of inconsistencies? \emph{Memory \& Cognition}, 2026. \href{https://doi.org/10.3758/s13421-026-01900-7}{DOI}.
+\bibitem{berzak} Y. Berzak, J. Malmaud, O. Shubi, Y. Meiri, E. Lion, and R. Levy. OneStop: A 360-Participant English Eye Tracking Dataset with Different Reading Regimes. \emph{Scientific Data}, 2025. \href{https://doi.org/10.1038/s41597-025-06272-2}{DOI}.
+\bibitem{kerwer} M. Kerwer, A. Chasiotis, A. Stricker, J. G. Gärtner, and T. Rosman. Straight From the Scientist's Mouth: Plain Language Summaries Promote Laypeople's Comprehension and Knowledge Acquisition When Reading About Individual Research Findings in Psychology. \emph{Collabra: Psychology}, 2021. \href{https://doi.org/10.1525/collabra.18898}{DOI}.
+\bibitem{bian} K. Bian, S.-Y. Yoon, and M. Komachi. PLABA-EVAL: A Multi-Dimensional, In-Context Sentence Readability Dataset for Medical Text. \emph{READIxTSAR}, 2026. \href{https://doi.org/10.63317/2y6bctu9etkj}{DOI}.
+\bibitem{crossley} S. Crossley, A. Heintz, J. S. Choi, J. Batchelor, M. Karimi, and A. Malatinszky. A large-scaled corpus for assessing text readability. \emph{Behavior Research Methods}, 2023. \href{https://doi.org/10.3758/s13428-022-01802-x}{DOI}.
+\bibitem{yu} T. Yu, S. Kumar, A. Gupta, S. Levine, K. Hausman, and C. Finn. Gradient Surgery for Multi-Task Learning. \emph{NeurIPS}, 2020. \href{https://proceedings.neurips.cc/paper/2020/hash/3fe78a8acf5fda99de95303940a2420c-Abstract.html}{Proceedings}.
+\bibitem{yadav} H. Yadav, S. L. Frank, R. Futrell, and S. Husain. Revisiting processing complexity of nested and cross-serial dependencies. \emph{Glossa Psycholinguistics}, 2025. \href{https://doi.org/10.5070/G601120916}{DOI}.
+\end{thebibliography}
+\end{document}
