@@ -26,4 +26,4 @@ Study 1 逐件組的 D→P 與 P→D 末次評分差為 +19.04 分，原文的�
 | Study 2 Rmd | [mn8xb](https://osf.io/download/mn8xb/) | `8f4b83e27b8b71ee01bc301b7c89f63e4e3445d98b4a6f96a38c6d2c6b54dade` |
 | 材料 PDF | [znkef](https://osf.io/download/znkef/) | `31c660cb7a79d573ecf558f7d8f4c21a8cc3ec4fe28f500502e2531d0ca41b21` |
 
-論文標示 CC BY 4.0。OSF 專案是公開的，專案授權欄未填，也沒有授權關聯。未找到可套用到獨立試算表、程式及材料的另行授權。可重現程式用固定版本的 PDF 擷取案情與證據，合併同段排版空白，移除標題與編號，使用排他字元座標。原始平台欄、作者 ID、自由作答和獨立正文都未提交至版本庫。兩次本機執行的輸出逐位元一致。 [論文授權](https://escholarship.org/uc/item/1zj2p06s) · [OSF 中繼資料](https://api.osf.io/v2/nodes/u72fr/) · [本機建置程式](qiao_evidence_prepare.py)
+論文標示 CC BY 4.0。OSF 專案是公開的，專案授權欄未填，也沒有授權關聯。未找到可套用到獨立試算表、程式及材料的另行授權。可重現程式用固定版本的 PDF 擷取案情與證據，合併同段排版空白，移除標題與編號，使用排他字元座標。原始平台欄、作者 ID、自由作答和獨立正文都未提交至版本庫。兩次本機執行的輸出逐位元一致。 [論文授權](https://escholarship.org/uc/item/1zj2p06s) · [OSF 中繼資料](https://api.osf.io/v2/nodes/u72fr/) · 本機建置程式

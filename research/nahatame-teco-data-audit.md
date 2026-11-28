@@ -13,7 +13,7 @@ Nahatame、Kimura 與 Ogiso（2026）的資料涵蓋 41 位日本大學部及研
 
 此資料可評估英語閱讀能力是否有助於重現整篇評分分布或整篇作答表現。以新文章與新讀者作為泛化單位時，評估需各自留出，並區分文章與讀者層級的變異。既有 `acc` 測到逐篇作答結果，逐題選答、失誤語意與困難位置需有另行對應的真人觀測才能驗證。公開的 readability 指標和 GPT-4.1 評分可作對照，它們的資料來源與真人評分分開記錄。 [論文方法與限制](https://link.springer.com/article/10.1007/s11145-026-10888-0)
 
-核對使用 Python 的 `openpyxl` 與 Poppler 的 `pdftotext`。程式檢查固定來源的 SHA-256。重建的正文可寫入本機快取，公開彙整檔只含計數與不具個人識別的摘要。 [審核程式](stage5/nahatame_audit.py) · [彙整結果](results/nahatame-teco-audit.json)
+核對使用 Python 的 `openpyxl` 與 Poppler 的 `pdftotext`。程式檢查固定來源的 SHA-256。重建的正文可寫入本機快取，公開彙整檔只含計數與不具個人識別的摘要。 審核程式 · 彙整結果
 
 ```sh
 python3 -B research/stage5/nahatame_audit.py .cache/cogllm/nahatame-t75nh/raw

@@ -33,7 +33,7 @@ Frick 與 Schüler（2026）實驗一的公開資料能把**同一讀者在一�
 
 ## 可重現建置
 
-將上述工作表與 PDF 放在 `--raw` 目錄。建置保留原始呈現句字串，在句間插入兩個換行，並保存每個句末的 Unicode 排他停點。40 篇全文與 332 個去重的當句對照共 372 筆。模型輸入只有文字、由文字導出的 ID 與停點。另存的資料才包含故事配對、條件及以代碼表示的讀者軌跡。固定 tokenizer 對 956 個停點的前綴檢查全數通過。兩次資料建置逐位元相同。 [建置程式](frick_consistency_prepare.py) · [來源及輸出雜湊](../results/frick-consistency-source-audit.json)
+將上述工作表與 PDF 放在 `--raw` 目錄。建置保留原始呈現句字串，在句間插入兩個換行，並保存每個句末的 Unicode 排他停點。40 篇全文與 332 個去重的當句對照共 372 筆。模型輸入只有文字、由文字導出的 ID 與停點。另存的資料才包含故事配對、條件及以代碼表示的讀者軌跡。固定 tokenizer 對 956 個停點的前綴檢查全數通過。兩次資料建置逐位元相同。 建置程式 · [來源及輸出雜湊](../results/frick-consistency-source-audit.json)
 
 ```sh
 python3 -m research.semantic_tracking.frick_consistency_prepare \

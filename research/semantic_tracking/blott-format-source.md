@@ -12,8 +12,8 @@
 
 ## 來源與既有訓練材料
 
-2021 年 Blott 試次已用於 CogLLM 的英文句末驗收。兩篇研究沿用相關先導方法。192 個舊版本（48 個句框，含 `bridge` 與填充版本）與 126 個新版本之間，沒有正規化後完全相同的句子，也沒有遮蔽主名詞及線索後仍相同的句框。19 組新材料的主名詞和末詞曾在同一個舊版本的主名詞及後續線索範圍一起出現，因此全組剔除。25 組原始新材料與既有材料有至少一段五詞相同，作為查核資訊。 [2021 既有驗收](../stage6/blott-coherence-holdout.md) · [2023 Materials 與 Supplementary Materials](https://doi.org/10.1080/23273798.2022.2159992) · [重疊規則與清單](../results/blott-format-source-audit.json)
+2021 年 Blott 試次已用於 CogLLM 的英文句末驗收。兩篇研究沿用相關先導方法。192 個舊版本（48 個句框，含 `bridge` 與填充版本）與 126 個新版本之間，沒有正規化後完全相同的句子，也沒有遮蔽主名詞及線索後仍相同的句框。19 組新材料的主名詞和末詞曾在同一個舊版本的主名詞及後續線索範圍一起出現，因此全組剔除。25 組原始新材料與既有材料有至少一段五詞相同，作為查核資訊。 2021 既有驗收 · [2023 Materials 與 Supplementary Materials](https://doi.org/10.1080/23273798.2022.2159992) · [重疊規則與清單](../results/blott-format-source-audit.json)
 
 〔本研究發現〕保留 44 組句框、88 句、3,139 筆明示作答。其中 108 位讀者有 **1,558 組**針對同一個句框兩版皆有效的回答。每組先做有歧義減無歧義，再將同一句框內的讀者差值平均、對句框等權平均。有歧義版回答「說得通」的比率低 **16.33 個百分點**。88 句均有末詞和句末的原文座標，兩個版本的主名詞位置保留為缺值。 [獨立核對的計數、效應及雜湊](../results/blott-format-source-audit.json)
 
-OSF 明列 CC BY 4.0。整理程式以串流讀取已固定 SHA-256 的原始檔，只在記憶體使用原始讀者識別欄位來套用作者排除名單及產生本機別名。保留句子 ID、別名、試次序位、反應與毫秒時間供評分。模型輸入只存文字、文字 ID 與停點。 [整理程式](blott_format_prepare.py) · [彙總與來源雜湊](../results/blott-format-source-audit.json) · [OSF 授權欄](https://api.osf.io/v2/nodes/m87vg/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+OSF 明列 CC BY 4.0。整理程式以串流讀取已固定 SHA-256 的原始檔，只在記憶體使用原始讀者識別欄位來套用作者排除名單及產生本機別名。保留句子 ID、別名、試次序位、反應與毫秒時間供評分。模型輸入只存文字、文字 ID 與停點。 整理程式 · [彙總與來源雜湊](../results/blott-format-source-audit.json) · [OSF 授權欄](https://api.osf.io/v2/nodes/m87vg/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

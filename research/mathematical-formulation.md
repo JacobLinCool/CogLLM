@@ -1,6 +1,6 @@
 # CogLLM 的數學規格
 
-CogLLM 的目標是以既有資料重現指定讀者群的可觀測反應。對一篇文章，Qwen3.5-2B 一次因果前向運算，讀出頭同時估計各 token 的反應機率、反應所指區段，以及有對應量測時的強度。分析程式比較同一材料的不同版本，並以整組留出的既有觀測驗證可比端點。本文記錄逐 token 的設計規格及第 31 輪聯合讀出的實作範圍。 [研究方案](training-protocol.md) · [第 31 輪的定位結果](union_training/localization-results.md)
+CogLLM 的目標是以既有資料重現指定讀者群的可觀測反應。對一篇文章，Qwen3.5-2B 一次因果前向運算，讀出頭同時估計各 token 的反應機率、反應所指區段，以及有對應量測時的強度。分析程式比較同一材料的不同版本，並以整組留出的既有觀測驗證可比端點。本文記錄逐 token 的設計規格及第 31 輪聯合讀出的實作範圍。 研究方案 · 第 31 輪的定位結果
 
 ## 1. 輸入、讀者與座標
 
@@ -34,7 +34,7 @@ $$
 
 讀出頭實際只留所選層和約定的統計量。$h^{(\ell)}_{j_t}$ 依賴 $z_{\le j_t}$。Qwen 的注意力遮罩阻止位置 $i$ 取用 $j>i$ 的 key，Gated DeltaNet 的卷積和狀態更新也只用當下與更早的輸入。逐位置的正規化和前饋不引入其他位置。逐層套用此關係，所有 block 的輸出皆具前綴依賴。正文只走一次模型，先前的反應標籤無需回填，也沒有逐步產生文字的解碼迴圈。 [Qwen3.5-2B 架構](https://huggingface.co/Qwen/Qwen3.5-2B#model-overview) · [Qwen 實作](https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_5/modeling_qwen3_5.py)
 
-第 31 輪聯合讀出的骨幹前向計算全部 2,598,224 個輸入 token，只保存 164,220 個觀測停點的末層向量。Frick 使用各呈現句的句末；PLABA 的事後評句使用目標句末與文章末；CompLex 和圈選資料亦有指定詞末。前向呼叫的 `output_attentions` 與 `output_hidden_states` 均為 `False`。原資料的停點決定該研究能對齊的真人反應。逐 token 讀出的特徵與輸出網格應獨立於各來源的標註網格。 [前向與擷取](backbone_transfer/extract.py#L295) · [聯合執行收據](results/union-observations-settled-l4/run-verification.json) · [現有定位結果](union_training/localization-results.md)
+第 31 輪聯合讀出的骨幹前向計算全部 2,598,224 個輸入 token，只保存 164,220 個觀測停點的末層向量。Frick 使用各呈現句的句末；PLABA 的事後評句使用目標句末與文章末；CompLex 和圈選資料亦有指定詞末。前向呼叫的 `output_attentions` 與 `output_hidden_states` 均為 `False`。原資料的停點決定該研究能對齊的真人反應。逐 token 讀出的特徵與輸出網格應獨立於各來源的標註網格。 [前向與擷取](backbone_transfer/extract.py#L295) · 聯合執行收據 · 現有定位結果
 
 ### Full attention
 
@@ -106,9 +106,9 @@ $$
 
 對正文各 token 取得其定位座標、末層及選定中間層向量，保留六個 full-attention block 的逐頭關係 $\{A^{\ell,a}_{j_t,i}\mid i\le j_t\}$。讀出可就任一已讀 token 或區段取用相應 attention 權重及該處內容表徵。以分塊計算或從同一次前向保留的 Q/K 重建，正規化分母仍取完整可見前綴。對 18 個 Gated DeltaNet block，逐位置保留所選層輸出、gate 或狀態更新訊號。這個方案保留每個 query 所指的實際位置，因此可檢驗模型能否區分相同目標詞在不同前文下的反應。 [固定 Qwen 設定](https://huggingface.co/Qwen/Qwen3.5-2B/blob/15852e8c16360a2fea060d615a32b45270f8a8fc/config.json#L269) · [骨幹與前綴計算](#2-一次因果前向運算)
 
-既有 Frick 實驗在每個 token 擷取末一個 full-attention block 的訊號，跨 head 彙整，再彙整到句級。加入這類摘要後，首次回報整篇 NLL 有改善，目標句的條件差幅改善區間仍跨零。PLABA 的六層摘要也以句末 query 匯集。保留逐頭逐位置關係的讀出是本文待驗收的設計。 [Frick 注意力摘要實驗](semantic_tracking/frick-signals-results.md) · [PLABA 注意力摘要實驗](stage-3-feature-ablation.md)
+既有 Frick 實驗在每個 token 擷取末一個 full-attention block 的訊號，跨 head 彙整，再彙整到句級。加入這類摘要後，首次回報整篇 NLL 有改善，目標句的條件差幅改善區間仍跨零。PLABA 的六層摘要也以句末 query 匯集。保留逐頭逐位置關係的讀出是本文待驗收的設計。 Frick 注意力摘要實驗 · PLABA 注意力摘要實驗
 
-驗收以同一資料和因果前綴比較純逐 token 向量的讀出及加入原生 attention 關係的讀出。兩者使用相同的訓練集回報基準率及各讀出的獨立收斂檢查，以分辨前文訊號的增益與機率校準的改善。Frick 的似然於原本的句末回報處計算，可聚合整段句內狀態。逐詞觸發點、所指上文及解除時間依各自可對位的真人結果或實驗操弄驗收。所有位置先通過相同前綴條件的截短、後綴替換及 padding 檢查。 [首次回報讀出診斷](union_training/localization-results.md#frick-讀出在整體停訓時的擬合程度)
+驗收以同一資料和因果前綴比較純逐 token 向量的讀出及加入原生 attention 關係的讀出。兩者使用相同的訓練集回報基準率及各讀出的獨立收斂檢查，以分辨前文訊號的增益與機率校準的改善。Frick 的似然於原本的句末回報處計算，可聚合整段句內狀態。逐詞觸發點、所指上文及解除時間依各自可對位的真人結果或實驗操弄驗收。所有位置先通過相同前綴條件的截短、後綴替換及 padding 檢查。 首次回報讀出診斷
 
 ### 反應與所指區段
 
@@ -238,13 +238,13 @@ $$
 \right].
 $$
 
-先設 $\lambda_E=0$ 訓練有逐次觀測的端點，再以共享參數延續訓練並加入效應損失。第二階段每輪繼續使用逐次標註，避免只配合平均效應而犧牲條件內校準。比較逐次損失與聯合損失時固定相同訓練資料分割、可用特徵和讀出頭。權重在開發資料選定。若加入 LoRA，$\theta=\theta_0+\Delta\theta$ 的選定矩陣以低秩參數更新，輸入、因果遮罩與讀出契約維持相同。每個留出材料與實驗家族不參與任何權重、特徵或門檻設定。 [逐階段訓練方案](training-protocol.md#訓練順序)
+先設 $\lambda_E=0$ 訓練有逐次觀測的端點，再以共享參數延續訓練並加入效應損失。第二階段每輪繼續使用逐次標註，避免只配合平均效應而犧牲條件內校準。比較逐次損失與聯合損失時固定相同訓練資料分割、可用特徵和讀出頭。權重在開發資料選定。若加入 LoRA，$\theta=\theta_0+\Delta\theta$ 的選定矩陣以低秩參數更新，輸入、因果遮罩與讀出契約維持相同。每個留出材料與實驗家族不參與任何權重、特徵或門檻設定。 逐階段訓練方案
 
 ### 骨幹微調的第一個對照
 
 以同一逐 token 讀出、監督與材料切分，比較凍結 Qwen 和一組局部 LoRA。第一個可檢驗的介入位置是第 24 層 full attention 的 query 路徑與 `k_proj`。Q/K 直接進入已讀位置的 attention logits。Qwen 的 `q_proj` 在每個 head 的輸出中交錯放置 query 與輸出 gate，query-only LoRA 只更新各 head 的 query 輸出列。原矩陣保持凍結，低秩增量改變有效權重。訓練時可快取第 24 層之前的全序列凍結狀態，再由可微的第 24 層重新計算因果 attention 和讀出依賴的表徵。推論依原契約完成一次前向。 [固定版 Qwen 實作](https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/qwen3_5/modeling_qwen3_5.py#L688-L743) · [LoRA 定義](https://arxiv.org/abs/2106.09685)
 
-兩組各自確認回報基準率、讀出收斂及因果前綴，再以未見材料評估位置誤差、校準，以及相同目標詞換前文時的真人效應。先前 PLABA 的微調位於末層 MLP `down_proj`，評估句級自評，該組合的折外 NLL 較高。這個結果約束該組合。各層對未解疑問維持或解開的作用仍需分別證實。 [說明文 LoRA 結果](expository_lora/results.md) · [Frick 基準率診斷](union_training/localization-results.md#frick-讀出在整體停訓時的擬合程度)
+兩組各自確認回報基準率、讀出收斂及因果前綴，再以未見材料評估位置誤差、校準，以及相同目標詞換前文時的真人效應。先前 PLABA 的微調位於末層 MLP `down_proj`，評估句級自評，該組合的折外 NLL 較高。這個結果約束該組合。各層對未解疑問維持或解開的作用仍需分別證實。 說明文 LoRA 結果 · Frick 基準率診斷
 
 ## 5. 同一疑問何時維持、解開或重新出現
 
@@ -287,7 +287,7 @@ $$
 
 加上追蹤資料後，可以最小化其負對數似然。若改由狀態模型解釋同一個停點端點，則用 $\sum_a\mu_{t,r}(a)P_\psi(o_{t,r}\mid S_{t,r}=a,\phi_t,u_r)$ 導出該端點的回報機率。這樣對同一端點，轉移和停點比例由同一模型決定。
 
-對 TED-Q 類的序位回報，將量尺加入觀測模型 $D_{t,r}$。停止追蹤是由先前已記錄的回報和摘錄末點決定。在原規則下，首次達到 3 分可用來評部分獲答的區間。要評完全獲答時，3–4 分後的未評停點取單位矩陣，原問題可繼續轉移。不可用同一條停止規則把其潛在狀態設為 $R$。以已記錄的 5 分直接驗收時，須保留第一次未評但已有下一段的分母及其界限。 [TED-Q 實測缺失範圍](semantic_tracking/tedq-full-answer-bounds.md)
+對 TED-Q 類的序位回報，將量尺加入觀測模型 $D_{t,r}$。停止追蹤是由先前已記錄的回報和摘錄末點決定。在原規則下，首次達到 3 分可用來評部分獲答的區間。要評完全獲答時，3–4 分後的未評停點取單位矩陣，原問題可繼續轉移。不可用同一條停止規則把其潛在狀態設為 $R$。以已記錄的 5 分直接驗收時，須保留第一次未評但已有下一段的分母及其界限。 TED-Q 實測缺失範圍
 
 所有 $K_{t,r}$ 和報告機率均由同一次 Qwen forward 及平行讀出取得。上式的矩陣乘積由損失函數或分析程式計算，也可用保序的 associative scan 同時求所有前綴乘積。這一步沒有將抽樣出的狀態回餵給 Qwen。兩個停點即使同一讀者、同一疑問，通常也只約束兩者間的矩陣乘積。把更新全部放在第一個或最後一個未觀測 token，仍可得到相同的區間似然。若既有資料在區間內缺少更細觀測，驗證只報在該區間。後進先出則需要既有資料可觀測多個疑問的出現與解除順序。
 

@@ -16,6 +16,6 @@
 
 真人差為同材料歧義版減控制版，按材料等權平均。評分使用 143,120 筆合格位置讀時。除 NP/Z 後第二詞因一組表面詞不同而用 23 組材料，其餘各用 24 組。區間反映材料抽樣，條件於已觀察的讀者。模型欄採 Paape 開發資料的對數時間尺度，正式比較採方向。 [逐位置結果](../results/union-observations-formal-l4/sap/scores.json) · [Huang 原研究](https://tallinzen.net/media/papers/huang_et_al_2024_jml.pdf)
 
-凍結第 31 epoch 的聯合狀態，在 L4 對 360 份輸入各做一次 forward，取得 1,078 個已驗證的前綴停點，逐批 forward 共 8.14 秒。讀出在 Paape 的 628 個開發位置擬合，涵蓋 31,933 筆雙向區段讀時。以 432 筆 SAP 預測封存後才匯入正式讀時。和 27,167 份聯合開發文本及 216 份校準文本比對，未發現 SAP 全文或連續 12 詞重合。 [凍結模型](../results/union-observations-settled-l4/seal.json) · [預測封存](../results/union-observations-formal-l4/sap/forecast/seal.json) · [材料稽核](../results/union-observations-formal-l4/sap/training-text-overlap.json)
+凍結第 31 epoch 的聯合狀態，在 L4 對 360 份輸入各做一次 forward，取得 1,078 個已驗證的前綴停點，逐批 forward 共 8.14 秒。讀出在 Paape 的 628 個開發位置擬合，涵蓋 31,933 筆雙向區段讀時。以 432 筆 SAP 預測封存後才匯入正式讀時。和 27,167 份聯合開發文本及 216 份校準文本比對，未發現 SAP 全文或連續 12 詞重合。 凍結模型 · [預測封存](../results/union-observations-formal-l4/sap/forecast/seal.json) · [材料稽核](../results/union-observations-formal-l4/sap/training-text-overlap.json)
 
 結果只支持部分構式與位置的跨資料轉移。Paape 校準涵蓋可按鍵回看、部分一次呈現多詞的讀時。Huang 的驗證對象是單向逐詞讀時。此處可以判斷新資料上能否沿用凍結狀態重現歧義效應的位置和方向，尚無法區分差異來自共享狀態或量測轉移。眼動和句末理解須以各自的反應測量。 [校準與驗證範圍](formal-sap-spr.md)

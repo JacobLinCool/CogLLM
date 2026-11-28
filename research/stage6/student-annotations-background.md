@@ -2,7 +2,7 @@
 
 Thome、Hertweck 與 Conrad 釋出德國高中生對單獨呈現的德語句子所給的五級理解難度。讀者先填寫問卷。資料包括家中使用的語言、德語能力自評與德語成績，並用同一個讀者識別鍵連結其逐句評分。分數從 1（很容易理解）到 5（很難理解）。這個端點可直接檢查不同讀者對同一句的主觀理解難度。 [原論文 §3、Table 1](https://jedm.educationaldatamining.org/index.php/JEDM/article/download/886/251) · [作者固定發布](https://github.com/Boshl/StudentAnnotations/tree/db164a0365d1398473ec7c8be4a211e03c7b9286)
 
-原檔有 193 位讀者、1,697 個不同句子、3,954 筆評分。與 TextComplexityDE 的兩份完整原始清單比對，移除 554 個符合 Unicode 正規化、大小寫及詞序的句子。另找出相互包含至少 80% 五詞片段的近重複，無新增排除。剩下的 1,143 個不同原始句子和 3,160 筆評分符合原論文對職涯指南子集的報告。工作集涵蓋 192 位讀者。句子來源指南的識別碼未隨評分釋出。原研究引用的伴隨資料發布大學科系表，也缺少這批句子到原始頁面的對照。目前可隔離未見句子及讀者，來源文章層級的外部驗證仍需另外建立。 [資料稽核程式](student_annotations_audit.py) · [核對結果與雜湊](../results/student-annotations-audit.json) · [伴隨資料規格](https://doi.org/10.1038/s41597-025-06052-y)
+原檔有 193 位讀者、1,697 個不同句子、3,954 筆評分。與 TextComplexityDE 的兩份完整原始清單比對，移除 554 個符合 Unicode 正規化、大小寫及詞序的句子。另找出相互包含至少 80% 五詞片段的近重複，無新增排除。剩下的 1,143 個不同原始句子和 3,160 筆評分符合原論文對職涯指南子集的報告。工作集涵蓋 192 位讀者。句子來源指南的識別碼未隨評分釋出。原研究引用的伴隨資料發布大學科系表，也缺少這批句子到原始頁面的對照。目前可隔離未見句子及讀者，來源文章層級的外部驗證仍需另外建立。 資料稽核程式 · 核對結果與雜湊 · [伴隨資料規格](https://doi.org/10.1038/s41597-025-06052-y)
 
 | 讀前欄位 `language` | 讀者 | 可用評分 |
 | --- | ---: | ---: |
@@ -26,6 +26,6 @@ Thome、Hertweck 與 Conrad 釋出德國高中生對單獨呈現的德語句子�
 
 ## 已封存的抽取輸入
 
-Qwen3.5-2B 的固定 tokenizer 已在本機驗證 1,143 個原文句末。每個 Unicode 停點都能對齊，原文全文與單獨前綴的 token ID 一致。輸入共 33,745 tokens，單句最長 101 tokens。Colab L4 封包含 `id`、`text`、`stops` 三欄的抽取輸入、停點座標清單及各檔雜湊。正式抽取仍須用固定的 Transformers 與模型修訂版核對停點及因果前綴。 [資料準備](student_annotations_prepare.py) · [封存收據](../results/student-annotations-preparation.json)
+Qwen3.5-2B 的固定 tokenizer 已在本機驗證 1,143 個原文句末。每個 Unicode 停點都能對齊，原文全文與單獨前綴的 token ID 一致。輸入共 33,745 tokens，單句最長 101 tokens。Colab L4 封包含 `id`、`text`、`stops` 三欄的抽取輸入、停點座標清單及各檔雜湊。正式抽取仍須用固定的 Transformers 與模型修訂版核對停點及因果前綴。 資料準備 · 封存收據
 
 作者將資料提供研究用途。原始 CSV 留在本機。讀者鍵、語言組、折號、試次對應與 1–5 分反應分開保存於本機，在讀出擬合及評分時按試次鍵連接。抽取封包完全排除這些欄位，也沒有放入原資料的個人欄位。這次只做資料整理與 tokenizer 檢查，尚未抽取模型表徵或擬合讀出。 [作者資料使用說明](https://github.com/Boshl/StudentAnnotations/blob/db164a0365d1398473ec7c8be4a211e03c7b9286/README.md)
