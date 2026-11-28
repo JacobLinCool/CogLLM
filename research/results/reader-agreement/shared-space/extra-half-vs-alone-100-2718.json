@@ -1,0 +1,3169 @@
+{
+ "draws": 2000,
+ "min_families": 4,
+ "min_units": 8,
+ "summary": {
+  "alone": {
+   "agree": {
+    "endpoints": 13,
+    "attained": 0.6673339012659311,
+    "correlation": 0.6361438182091107,
+    "attainable": 0.95112146756914,
+    "attained_within": 0.693723688757477
+   },
+   "clean_mean": {
+    "endpoints": 9,
+    "attained": 0.4168312309134143,
+    "correlation": 0.38281383040025435,
+    "attainable": 0.9201221573608804,
+    "attained_within": 0.350756275572302
+   },
+   "half_noise": {
+    "endpoints": 4,
+    "attained": 0.17960264893465264,
+    "correlation": 0.1609942891381632,
+    "attainable": 0.8154826572676406,
+    "attained_within": 0.2502188413282259
+   },
+   "mostly_noise": {
+    "endpoints": 1,
+    "attained": 0.06586113321820086,
+    "correlation": 0.04239731095731041,
+    "attainable": 0.6437379511349469,
+    "attained_within": 0.1044899975523674
+   },
+   "unknown": {
+    "endpoints": 0,
+    "attained": null,
+    "attained_within": null
+   }
+  },
+  "together-half": {
+   "agree": {
+    "endpoints": 13,
+    "attained": 0.6681116432111344,
+    "correlation": 0.6368600230761816,
+    "attainable": 0.95112146756914,
+    "attained_within": 0.6968974315207059
+   },
+   "clean_mean": {
+    "endpoints": 9,
+    "attained": 0.46737339892301766,
+    "correlation": 0.430000674970574,
+    "attainable": 0.9201221573608804,
+    "attained_within": 0.41517053848393826
+   },
+   "half_noise": {
+    "endpoints": 4,
+    "attained": 0.24688477734227246,
+    "correlation": 0.21269762591677074,
+    "attainable": 0.8154826572676406,
+    "attained_within": 0.09418931929498746
+   },
+   "mostly_noise": {
+    "endpoints": 1,
+    "attained": 0.3898569246073813,
+    "correlation": 0.2509656978825271,
+    "attainable": 0.6437379511349469,
+    "attained_within": 0.21887671147167612
+   },
+   "unknown": {
+    "endpoints": 0,
+    "attained": null,
+    "attained_within": null
+   }
+  }
+ },
+ "differences": {
+  "together-half − alone": {
+   "agree": {
+    "attained": {
+     "endpoints": 13,
+     "difference": 0.0007777419452032987,
+     "interval": [
+      -0.021704069042740443,
+      0.023375138183452666
+     ]
+    },
+    "attained_within": {
+     "endpoints": 13,
+     "difference": 0.0031737427632287374,
+     "interval": [
+      -0.02425227486298179,
+      0.020305158848619182
+     ]
+    }
+   },
+   "clean_mean": {
+    "attained": {
+     "endpoints": 9,
+     "difference": 0.0505421680096034,
+     "interval": [
+      0.00595722030007363,
+      0.08926116845881926
+     ]
+    },
+    "attained_within": {
+     "endpoints": 8,
+     "difference": 0.0644142629116363,
+     "interval": [
+      -0.08722952082609244,
+      0.39168948434946926
+     ]
+    }
+   },
+   "half_noise": {
+    "attained": {
+     "endpoints": 4,
+     "difference": 0.06728212840761982,
+     "interval": [
+      -0.028363168018501368,
+      0.16889033318695795
+     ]
+    },
+    "attained_within": {
+     "endpoints": 3,
+     "difference": -0.15602952203323847,
+     "interval": [
+      -0.4504494466186249,
+      0.361675787985641
+     ]
+    }
+   },
+   "mostly_noise": {
+    "attained": {
+     "endpoints": 1,
+     "difference": 0.32399579138918044,
+     "interval": [
+      0.02614584352566246,
+      0.5158198095511877
+     ]
+    },
+    "attained_within": {
+     "endpoints": 1,
+     "difference": 0.11438671391930871,
+     "interval": [
+      -0.021434562899816767,
+      0.4098543076626956
+     ]
+    }
+   }
+  }
+ },
+ "endpoints": [
+  {
+   "endpoint": "ambistory_joint",
+   "source": "ambistory",
+   "score": "rating on 5 ordered levels",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 804,
+   "families": 71,
+   "families_with_several_units": 71,
+   "readers_per_unit": 5.0,
+   "agreement": 0.5042733954070181,
+   "agreement_within": 0.5012078611211093,
+   "reliability": 0.8363170730759296,
+   "reliability_within": 0.8351279735980047,
+   "correlation": 0.3063456687613563,
+   "correlation_within": 0.31210712639258686,
+   "attained": 0.33498569611955764,
+   "attained_within": 0.3415286720850034,
+   "agreement_interval": [
+    0.4522957248354064,
+    0.5544453129248225
+   ],
+   "agreement_within_interval": [
+    0.44634811148998044,
+    0.5555008502658842
+   ],
+   "reliability_interval": [
+    0.8053848685719776,
+    0.8622491267120111
+   ],
+   "reliability_within_interval": [
+    0.8024616890607524,
+    0.8636350355503554
+   ],
+   "correlation_interval": [
+    0.20864450606190335,
+    0.40535765584202865
+   ],
+   "correlation_within_interval": [
+    0.1888475716537799,
+    0.4272522323345152
+   ],
+   "attained_interval": [
+    0.2297112408942547,
+    0.4416388157681643
+   ],
+   "attained_within_interval": [
+    0.20742224792287972,
+    0.466012182181029
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "ambistory_joint",
+   "source": "ambistory",
+   "score": "rating on 5 ordered levels",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 804,
+   "families": 71,
+   "families_with_several_units": 71,
+   "readers_per_unit": 5.0,
+   "agreement": 0.5042733954070181,
+   "agreement_within": 0.5012078611211093,
+   "reliability": 0.8363170730759296,
+   "reliability_within": 0.8351279735980047,
+   "correlation": 0.30021527516396707,
+   "correlation_within": 0.30297306646920386,
+   "attained": 0.3282821766116384,
+   "attained_within": 0.331533567543706,
+   "agreement_interval": [
+    0.4522957248354064,
+    0.5544453129248225
+   ],
+   "agreement_within_interval": [
+    0.44634811148998044,
+    0.5555008502658842
+   ],
+   "reliability_interval": [
+    0.8053848685719776,
+    0.8622491267120111
+   ],
+   "reliability_within_interval": [
+    0.8024616890607524,
+    0.8636350355503554
+   ],
+   "correlation_interval": [
+    0.1950548114499244,
+    0.4014230153034156
+   ],
+   "correlation_within_interval": [
+    0.17779632817290497,
+    0.41665913604977095
+   ],
+   "attained_interval": [
+    0.2151376450103116,
+    0.4372857631387633
+   ],
+   "attained_within_interval": [
+    0.1963117966557858,
+    0.45209211443593095
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "blott_2021_sentence_end_sense",
+   "source": "blott",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 48,
+   "families": 12,
+   "families_with_several_units": 12,
+   "readers_per_unit": 24.0,
+   "agreement": 0.42586082204189224,
+   "agreement_within": 0.4699104599261073,
+   "reliability": 0.9468133512345709,
+   "reliability_within": 0.9551073672365831,
+   "correlation": 0.4742819327587129,
+   "correlation_within": 0.625638419094345,
+   "attained": 0.4874211772778468,
+   "attained_within": 0.6401729397039975,
+   "agreement_interval": [
+    0.33705347619268183,
+    0.5108826970396996
+   ],
+   "agreement_within_interval": [
+    0.3668540248191963,
+    0.5675203857626439
+   ],
+   "reliability_interval": [
+    0.9242539759852508,
+    0.9616387595237075
+   ],
+   "reliability_within_interval": [
+    0.9329126958315507,
+    0.9692250353102224
+   ],
+   "correlation_interval": [
+    0.3175746448602206,
+    0.6463028228265018
+   ],
+   "correlation_within_interval": [
+    0.4448356445369104,
+    0.778351322206312
+   ],
+   "attained_interval": [
+    0.32774024708610433,
+    0.6611941840240687
+   ],
+   "attained_within_interval": [
+    0.45620670675716174,
+    0.7948217307774765
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "blott_2021_sentence_end_sense",
+   "source": "blott",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 48,
+   "families": 12,
+   "families_with_several_units": 12,
+   "readers_per_unit": 24.0,
+   "agreement": 0.42586082204189224,
+   "agreement_within": 0.4699104599261073,
+   "reliability": 0.9468133512345709,
+   "reliability_within": 0.9551073672365831,
+   "correlation": 0.5931209539346076,
+   "correlation_within": 0.7118676143789668,
+   "attained": 0.6095524490114683,
+   "attained_within": 0.7284053687699339,
+   "agreement_interval": [
+    0.33705347619268183,
+    0.5108826970396996
+   ],
+   "agreement_within_interval": [
+    0.3668540248191963,
+    0.5675203857626439
+   ],
+   "reliability_interval": [
+    0.9242539759852508,
+    0.9616387595237075
+   ],
+   "reliability_within_interval": [
+    0.9329126958315507,
+    0.9692250353102224
+   ],
+   "correlation_interval": [
+    0.48639400738240274,
+    0.7353163942512403
+   ],
+   "correlation_within_interval": [
+    0.5776178799145747,
+    0.8316552289353959
+   ],
+   "attained_interval": [
+    0.5008069159773861,
+    0.7540948375885851
+   ],
+   "attained_within_interval": [
+    0.5965375131998572,
+    0.8502102528939053
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "blott_2023_sense_response_log_milliseconds",
+   "source": "blott",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "half_noise",
+   "model": "alone",
+   "units": 12,
+   "families": 6,
+   "families_with_several_units": 6,
+   "readers_per_unit": 35.0,
+   "agreement": 0.04557179577999622,
+   "agreement_within": 0.060213746387430905,
+   "reliability": 0.6235013146859654,
+   "reliability_within": 0.6892091588086121,
+   "correlation": 0.05573419422600873,
+   "correlation_within": -0.24551389100247933,
+   "attained": 0.07058347565002676,
+   "attained_within": -0.2957335177075465,
+   "agreement_interval": [
+    0.0,
+    0.1093520480976865
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.1512507543276567
+   ],
+   "reliability_interval": [
+    0.0,
+    0.8109616747340747
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.8614182339566016
+   ],
+   "correlation_interval": [
+    -0.5285473193915622,
+    0.4321902177567315
+   ],
+   "correlation_within_interval": [
+    -0.9525559766418504,
+    0.566069211513112
+   ],
+   "attained_interval": [
+    -1.2268757166654278,
+    0.5554448986809035
+   ],
+   "attained_within_interval": [
+    -1.2240974925501762,
+    0.8672629342720223
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "blott_2023_sense_response_log_milliseconds",
+   "source": "blott",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "half_noise",
+   "model": "together-half",
+   "units": 12,
+   "families": 6,
+   "families_with_several_units": 6,
+   "readers_per_unit": 35.0,
+   "agreement": 0.04557179577999622,
+   "agreement_within": 0.060213746387430905,
+   "reliability": 0.6235013146859654,
+   "reliability_within": 0.6892091588086121,
+   "correlation": 0.10063823997160119,
+   "correlation_within": -0.123364541419502,
+   "attained": 0.12745132246268692,
+   "attained_within": -0.14859863792390965,
+   "agreement_interval": [
+    0.0,
+    0.1093520480976865
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.1512507543276567
+   ],
+   "reliability_interval": [
+    0.0,
+    0.8109616747340747
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.8614182339566016
+   ],
+   "correlation_interval": [
+    -0.4654688403128648,
+    0.40552930334264536
+   ],
+   "correlation_within_interval": [
+    -0.9320339446250372,
+    0.6792342402810551
+   ],
+   "attained_interval": [
+    -0.9565940577983412,
+    0.5055104275310551
+   ],
+   "attained_within_interval": [
+    -1.0183049748043544,
+    1.1588368577802204
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "blott_2023_sentence_end_sense",
+   "source": "blott",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "alone",
+   "units": 12,
+   "families": 6,
+   "families_with_several_units": 6,
+   "readers_per_unit": 35.0,
+   "agreement": 0.2438486977319572,
+   "agreement_within": 0.3102569090535179,
+   "reliability": 0.918343988376408,
+   "reliability_within": 0.9395451901114079,
+   "correlation": 0.3619889461218411,
+   "correlation_within": 0.18212537281572402,
+   "attained": 0.3777396862070652,
+   "attained_within": 0.18789343971431618,
+   "agreement_interval": [
+    0.03795188734521195,
+    0.38093204638431893
+   ],
+   "agreement_within_interval": [
+    0.06059741452289602,
+    0.4729501610863489
+   ],
+   "reliability_interval": [
+    0.5814990512334179,
+    0.9547919904744225
+   ],
+   "reliability_within_interval": [
+    0.6910964592281683,
+    0.9683321778005772
+   ],
+   "correlation_interval": [
+    -0.025959593199865127,
+    0.7392820725563829
+   ],
+   "correlation_within_interval": [
+    -0.8998100221407563,
+    0.959313965364077
+   ],
+   "attained_interval": [
+    -0.02796453726142638,
+    0.7842989047860651
+   ],
+   "attained_within_interval": [
+    -0.9521913954496412,
+    0.9892164200021638
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "blott_2023_sentence_end_sense",
+   "source": "blott",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "together-half",
+   "units": 12,
+   "families": 6,
+   "families_with_several_units": 6,
+   "readers_per_unit": 35.0,
+   "agreement": 0.2438486977319572,
+   "agreement_within": 0.3102569090535179,
+   "reliability": 0.918343988376408,
+   "reliability_within": 0.9395451901114079,
+   "correlation": 0.36401432786485366,
+   "correlation_within": 0.26085786929478916,
+   "attained": 0.379853195672621,
+   "attained_within": 0.2691194619430522,
+   "agreement_interval": [
+    0.03795188734521195,
+    0.38093204638431893
+   ],
+   "agreement_within_interval": [
+    0.06059741452289602,
+    0.4729501610863489
+   ],
+   "reliability_interval": [
+    0.5814990512334179,
+    0.9547919904744225
+   ],
+   "reliability_within_interval": [
+    0.6910964592281683,
+    0.9683321778005772
+   ],
+   "correlation_interval": [
+    -0.025536343439500796,
+    0.7037055099180823
+   ],
+   "correlation_within_interval": [
+    -0.8482972172785849,
+    0.9934743793551526
+   ],
+   "attained_interval": [
+    -0.0279849484673066,
+    0.7461234990871285
+   ],
+   "attained_within_interval": [
+    -0.8991227535347475,
+    1.0216480030947626
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "clear_excerpt_easiness",
+   "source": "clear",
+   "score": "published coefficient",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "alone",
+   "units": 204,
+   "families": 200,
+   "families_with_several_units": 4,
+   "readers_per_unit": null,
+   "agreement": null,
+   "agreement_within": null,
+   "reliability": 0.7232148125419696,
+   "reliability_within": 0.42018889885529903,
+   "correlation": 0.6731281985946086,
+   "correlation_within": 0.5650086557213704,
+   "attained": 0.7915240734598533,
+   "attained_within": 0.8716312933009048,
+   "agreement_interval": null,
+   "agreement_within_interval": null,
+   "reliability_interval": [
+    0.6741620382159881,
+    0.7595949206485023
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.7897801773431845
+   ],
+   "correlation_interval": [
+    0.5973049107885489,
+    0.7430752488553141
+   ],
+   "correlation_within_interval": [
+    -1.0,
+    1.0000000000000016
+   ],
+   "attained_interval": [
+    0.7080690203135598,
+    0.8704388869061506
+   ],
+   "attained_within_interval": [
+    -1.3326518185361753,
+    1.6301226006217644
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "clear_excerpt_easiness",
+   "source": "clear",
+   "score": "published coefficient",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "together-half",
+   "units": 204,
+   "families": 200,
+   "families_with_several_units": 4,
+   "readers_per_unit": null,
+   "agreement": null,
+   "agreement_within": null,
+   "reliability": 0.7232148125419696,
+   "reliability_within": 0.42018889885529903,
+   "correlation": 0.704315355004997,
+   "correlation_within": 0.5939557240736703,
+   "attained": 0.8281967089743356,
+   "attained_within": 0.9162875483329116,
+   "agreement_interval": null,
+   "agreement_within_interval": null,
+   "reliability_interval": [
+    0.6741620382159881,
+    0.7595949206485023
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.7897801773431845
+   ],
+   "correlation_interval": [
+    0.632631588966178,
+    0.7683002147343964
+   ],
+   "correlation_within_interval": [
+    -0.9999999999999997,
+    1.0
+   ],
+   "attained_interval": [
+    0.753456314847596,
+    0.8978616168185796
+   ],
+   "attained_within_interval": [
+    0.19593359410976063,
+    1.3326518185361753
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "context_first_readback",
+   "source": "context-readback",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 494,
+   "families": 7,
+   "families_with_several_units": 7,
+   "readers_per_unit": 43.0,
+   "agreement": 0.3067250755654651,
+   "agreement_within": 0.3082989131765201,
+   "reliability": 0.9918442059355321,
+   "reliability_within": 0.9919384570412861,
+   "correlation": 0.9796844257794187,
+   "correlation_within": 0.9809755638336484,
+   "attained": 0.9837040823899321,
+   "attained_within": 0.9849537209454938,
+   "agreement_interval": [
+    0.2712719082616367,
+    0.34786233077649614
+   ],
+   "agreement_within_interval": [
+    0.27195320621195224,
+    0.350879695583996
+   ],
+   "reliability_interval": [
+    0.9894299982281631,
+    0.9940066536276568
+   ],
+   "reliability_within_interval": [
+    0.9895471051041062,
+    0.9940789186993362
+   ],
+   "correlation_interval": [
+    0.9530994134370808,
+    0.9955414032224124
+   ],
+   "correlation_within_interval": [
+    0.9554966590022406,
+    0.9956127870559881
+   ],
+   "attained_interval": [
+    0.9582494561932291,
+    0.9985695223001522
+   ],
+   "attained_within_interval": [
+    0.9606167373228311,
+    0.9986334004635944
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "context_first_readback",
+   "source": "context-readback",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 494,
+   "families": 7,
+   "families_with_several_units": 7,
+   "readers_per_unit": 43.0,
+   "agreement": 0.3067250755654651,
+   "agreement_within": 0.3082989131765201,
+   "reliability": 0.9918442059355321,
+   "reliability_within": 0.9919384570412861,
+   "correlation": 0.9753714705292387,
+   "correlation_within": 0.976970821353499,
+   "attained": 0.9793734310341224,
+   "attained_within": 0.9809327380049642,
+   "agreement_interval": [
+    0.2712719082616367,
+    0.34786233077649614
+   ],
+   "agreement_within_interval": [
+    0.27195320621195224,
+    0.350879695583996
+   ],
+   "reliability_interval": [
+    0.9894299982281631,
+    0.9940066536276568
+   ],
+   "reliability_within_interval": [
+    0.9895471051041062,
+    0.9940789186993362
+   ],
+   "correlation_interval": [
+    0.953275286292979,
+    0.9902997255624582
+   ],
+   "correlation_within_interval": [
+    0.9560403775992132,
+    0.9906672818815222
+   ],
+   "attained_interval": [
+    0.9583621369750663,
+    0.9933655298130194
+   ],
+   "attained_within_interval": [
+    0.9609546953123657,
+    0.9936975852694976
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "currie_end_coherence_report",
+   "source": "currie",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "alone",
+   "units": 8,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 89.0,
+   "agreement": 0.19142111432109918,
+   "agreement_within": 0.0,
+   "reliability": 0.9543931211170791,
+   "reliability_within": 0.0,
+   "correlation": 0.9221513742389509,
+   "correlation_within": -0.5484123764260462,
+   "attained": 0.943927345120447,
+   "attained_within": null,
+   "agreement_interval": [
+    0.0,
+    0.2805118050464368
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.006464516521902253
+   ],
+   "reliability_interval": [
+    0.0,
+    0.9720129833757031
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.3646447125707838
+   ],
+   "correlation_interval": [
+    -0.2351652856493489,
+    0.9992581880693804
+   ],
+   "correlation_within_interval": [
+    -0.999519599218446,
+    0.7603980331732608
+   ],
+   "attained_interval": [
+    -0.2541154516200912,
+    1.0419358082236316
+   ],
+   "attained_within_interval": null,
+   "counted": true
+  },
+  {
+   "endpoint": "currie_end_coherence_report",
+   "source": "currie",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "together-half",
+   "units": 8,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 89.0,
+   "agreement": 0.19142111432109918,
+   "agreement_within": 0.0,
+   "reliability": 0.9543931211170791,
+   "reliability_within": 0.0,
+   "correlation": 0.9188452241479721,
+   "correlation_within": -0.11150078191806863,
+   "attained": 0.9405431225674817,
+   "attained_within": null,
+   "agreement_interval": [
+    0.0,
+    0.2805118050464368
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.006464516521902253
+   ],
+   "reliability_interval": [
+    0.0,
+    0.9720129833757031
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.3646447125707838
+   ],
+   "correlation_interval": [
+    -0.5436429012911518,
+    0.9999209221851714
+   ],
+   "correlation_within_interval": [
+    -0.989320185072042,
+    0.9661166660001208
+   ],
+   "attained_interval": [
+    -0.5874509113885455,
+    1.0394835589335734
+   ],
+   "attained_within_interval": null,
+   "counted": true
+  },
+  {
+   "endpoint": "cwi_native_marked",
+   "source": "cwi",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 1548,
+   "families": 7,
+   "families_with_several_units": 7,
+   "readers_per_unit": 10.0,
+   "agreement": 0.33462197196093424,
+   "agreement_within": 0.3342032942172839,
+   "reliability": 0.871455882729915,
+   "reliability_within": 0.871216107606714,
+   "correlation": 0.646822506390926,
+   "correlation_within": 0.6466201483815238,
+   "attained": 0.6928870108463547,
+   "attained_within": 0.6927655529934074,
+   "agreement_interval": [
+    0.31287844741558896,
+    0.3896039111039316
+   ],
+   "agreement_within_interval": [
+    0.31379834910800464,
+    0.3908611695577819
+   ],
+   "reliability_interval": [
+    0.860010296824609,
+    0.8966800266134558
+   ],
+   "reliability_within_interval": [
+    0.8602246154486278,
+    0.8970837531259837
+   ],
+   "correlation_interval": [
+    0.6257881522160451,
+    0.6894303848488236
+   ],
+   "correlation_within_interval": [
+    0.625047275548321,
+    0.6914250177227478
+   ],
+   "attained_interval": [
+    0.672032831084901,
+    0.7353270461912984
+   ],
+   "attained_within_interval": [
+    0.6713974017194312,
+    0.7366545339534288
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "cwi_native_marked",
+   "source": "cwi",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 1548,
+   "families": 7,
+   "families_with_several_units": 7,
+   "readers_per_unit": 10.0,
+   "agreement": 0.33462197196093424,
+   "agreement_within": 0.3342032942172839,
+   "reliability": 0.871455882729915,
+   "reliability_within": 0.871216107606714,
+   "correlation": 0.6415528796660552,
+   "correlation_within": 0.6403439985071997,
+   "attained": 0.6872420991841978,
+   "attained_within": 0.6860415119173006,
+   "agreement_interval": [
+    0.31287844741558896,
+    0.3896039111039316
+   ],
+   "agreement_within_interval": [
+    0.31379834910800464,
+    0.3908611695577819
+   ],
+   "reliability_interval": [
+    0.860010296824609,
+    0.8966800266134558
+   ],
+   "reliability_within_interval": [
+    0.8602246154486278,
+    0.8970837531259837
+   ],
+   "correlation_interval": [
+    0.612581490974467,
+    0.6915842074403924
+   ],
+   "correlation_within_interval": [
+    0.6115804734120663,
+    0.6931427676369456
+   ],
+   "attained_interval": [
+    0.6581789960192438,
+    0.736565881067495
+   ],
+   "attained_within_interval": [
+    0.6567783024995963,
+    0.7384217827267471
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "cwi_nonnative_marked",
+   "source": "cwi",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 1548,
+   "families": 7,
+   "families_with_several_units": 7,
+   "readers_per_unit": 10.0,
+   "agreement": 0.30510134415726675,
+   "agreement_within": 0.3056465650578558,
+   "reliability": 0.8569077332020545,
+   "reliability_within": 0.8570147127338095,
+   "correlation": 0.5859605396415721,
+   "correlation_within": 0.5899409409009594,
+   "attained": 0.6329965444819027,
+   "attained_within": 0.6372566815200156,
+   "agreement_interval": [
+    0.2891754852105923,
+    0.33532772674821393
+   ],
+   "agreement_within_interval": [
+    0.2894074518592638,
+    0.33726542617293576
+   ],
+   "reliability_interval": [
+    0.8458482555265433,
+    0.8771607462888259
+   ],
+   "reliability_within_interval": [
+    0.8458376530471139,
+    0.8777424291357054
+   ],
+   "correlation_interval": [
+    0.5442088103835252,
+    0.648455810895551
+   ],
+   "correlation_within_interval": [
+    0.5467012080835636,
+    0.6548795726686779
+   ],
+   "attained_interval": [
+    0.5908666392246357,
+    0.6965650945529597
+   ],
+   "attained_within_interval": [
+    0.593660369223728,
+    0.7044610337441317
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "cwi_nonnative_marked",
+   "source": "cwi",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 1548,
+   "families": 7,
+   "families_with_several_units": 7,
+   "readers_per_unit": 10.0,
+   "agreement": 0.30510134415726675,
+   "agreement_within": 0.3056465650578558,
+   "reliability": 0.8569077332020545,
+   "reliability_within": 0.8570147127338095,
+   "correlation": 0.5957462612581966,
+   "correlation_within": 0.5965194868597836,
+   "attained": 0.6435677818767863,
+   "attained_within": 0.6443628544880162,
+   "agreement_interval": [
+    0.2891754852105923,
+    0.33532772674821393
+   ],
+   "agreement_within_interval": [
+    0.2894074518592638,
+    0.33726542617293576
+   ],
+   "reliability_interval": [
+    0.8458482555265433,
+    0.8771607462888259
+   ],
+   "reliability_within_interval": [
+    0.8458376530471139,
+    0.8777424291357054
+   ],
+   "correlation_interval": [
+    0.5613787169981587,
+    0.6515444632297679
+   ],
+   "correlation_within_interval": [
+    0.5614342995010316,
+    0.6573962648908074
+   ],
+   "attained_interval": [
+    0.610311085603153,
+    0.6970283113845827
+   ],
+   "attained_within_interval": [
+    0.6100764506286885,
+    0.7031060386375483
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "first_readback_end_acceptability",
+   "source": "first-readback",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "alone",
+   "units": 8,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 43.5,
+   "agreement": 0.3032658760129723,
+   "agreement_within": 0.3918302904148632,
+   "reliability": 0.9530725080050361,
+   "reliability_within": 0.9666572450140488,
+   "correlation": 0.13196828689047868,
+   "correlation_within": 0.6575335635052952,
+   "attained": 0.13517818405211066,
+   "attained_within": 0.668777526868476,
+   "agreement_interval": [
+    0.12967709840814806,
+    0.39623659698081043
+   ],
+   "agreement_within_interval": [
+    0.21266224532142464,
+    0.517560199393546
+   ],
+   "reliability_interval": [
+    0.8686256588234189,
+    0.9690045969617906
+   ],
+   "reliability_within_interval": [
+    0.9227981868172219,
+    0.9813254131044968
+   ],
+   "correlation_interval": [
+    -0.14071058760830982,
+    0.7631654979939377
+   ],
+   "correlation_within_interval": [
+    0.16861606451790861,
+    0.9912906429306654
+   ],
+   "attained_interval": [
+    -0.14378641559156563,
+    0.7977931490809869
+   ],
+   "attained_within_interval": [
+    0.17021288225955472,
+    1.0064460584579566
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "first_readback_end_acceptability",
+   "source": "first-readback",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "together-half",
+   "units": 8,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 43.5,
+   "agreement": 0.3032658760129723,
+   "agreement_within": 0.3918302904148632,
+   "reliability": 0.9530725080050361,
+   "reliability_within": 0.9666572450140488,
+   "correlation": 0.10386273653219728,
+   "correlation_within": 0.42634484137392137,
+   "attained": 0.10638901546670154,
+   "attained_within": 0.43363542856605475,
+   "agreement_interval": [
+    0.12967709840814806,
+    0.39623659698081043
+   ],
+   "agreement_within_interval": [
+    0.21266224532142464,
+    0.517560199393546
+   ],
+   "reliability_interval": [
+    0.8686256588234189,
+    0.9690045969617906
+   ],
+   "reliability_within_interval": [
+    0.9227981868172219,
+    0.9813254131044968
+   ],
+   "correlation_interval": [
+    -0.310657562700476,
+    0.6277845098777788
+   ],
+   "correlation_within_interval": [
+    -0.7078516090780544,
+    0.9998891994701586
+   ],
+   "attained_interval": [
+    -0.31744830418486264,
+    0.6562694230755641
+   ],
+   "attained_within_interval": [
+    -0.7151835789836247,
+    1.0407942707027336
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "first_readback_risk",
+   "source": "first-readback",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 415,
+   "families": 16,
+   "families_with_several_units": 16,
+   "readers_per_unit": 19.0,
+   "agreement": 0.22118806173032582,
+   "agreement_within": 0.22725764430459397,
+   "reliability": 0.9629718230820298,
+   "reliability_within": 0.9633127856624664,
+   "correlation": 0.7924887163608381,
+   "correlation_within": 0.7978717833643537,
+   "attained": 0.8075813807923555,
+   "attained_within": 0.8129230619579197,
+   "agreement_interval": [
+    0.16969337953835975,
+    0.28690888082816896
+   ],
+   "agreement_within_interval": [
+    0.17443361236804888,
+    0.29614574973337526
+   ],
+   "reliability_interval": [
+    0.9505417603588289,
+    0.9747062249299638
+   ],
+   "reliability_within_interval": [
+    0.9511672425986677,
+    0.9749928383379224
+   ],
+   "correlation_interval": [
+    0.6835424689803486,
+    0.8986617875255433
+   ],
+   "correlation_within_interval": [
+    0.6885381712988491,
+    0.9010867287803436
+   ],
+   "attained_interval": [
+    0.6953757710255347,
+    0.9183882375753007
+   ],
+   "attained_within_interval": [
+    0.7010190139492752,
+    0.9202777865704106
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "first_readback_risk",
+   "source": "first-readback",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 415,
+   "families": 16,
+   "families_with_several_units": 16,
+   "readers_per_unit": 19.0,
+   "agreement": 0.22118806173032582,
+   "agreement_within": 0.22725764430459397,
+   "reliability": 0.9629718230820298,
+   "reliability_within": 0.9633127856624664,
+   "correlation": 0.7843575099628236,
+   "correlation_within": 0.7876273013734153,
+   "attained": 0.7992953184739284,
+   "attained_within": 0.8024853251662636,
+   "agreement_interval": [
+    0.16969337953835975,
+    0.28690888082816896
+   ],
+   "agreement_within_interval": [
+    0.17443361236804888,
+    0.29614574973337526
+   ],
+   "reliability_interval": [
+    0.9505417603588289,
+    0.9747062249299638
+   ],
+   "reliability_within_interval": [
+    0.9511672425986677,
+    0.9749928383379224
+   ],
+   "correlation_interval": [
+    0.6787040839514306,
+    0.8878845332625015
+   ],
+   "correlation_within_interval": [
+    0.6792064195400728,
+    0.890003950986747
+   ],
+   "attained_interval": [
+    0.6906146121811907,
+    0.9070713398056663
+   ],
+   "attained_within_interval": [
+    0.6905319046433703,
+    0.9090060127884634
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "frick_after_first_report",
+   "source": "frick",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "mostly_noise",
+   "model": "alone",
+   "units": 95,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 3.0,
+   "agreement": 0.10798327340949936,
+   "agreement_within": 0.10726625038321587,
+   "reliability": 0.4143985497314194,
+   "reliability_within": 0.3646768683851137,
+   "correlation": 0.04239731095731041,
+   "correlation_within": 0.06309992271992733,
+   "attained": 0.06586113321820086,
+   "attained_within": 0.1044899975523674,
+   "agreement_interval": [
+    0.0,
+    0.25779090736835814
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.28153769958712194
+   ],
+   "reliability_interval": [
+    0.0,
+    0.6970827658252037
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.6903311535046969
+   ],
+   "correlation_interval": [
+    -0.10322194914049632,
+    0.33399659466106735
+   ],
+   "correlation_within_interval": [
+    -0.09972849732582649,
+    0.2577573534737562
+   ],
+   "attained_interval": [
+    -0.2103448254104657,
+    0.4151464703415361
+   ],
+   "attained_within_interval": [
+    -0.22150561150533102,
+    0.325911578091224
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "frick_after_first_report",
+   "source": "frick",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "mostly_noise",
+   "model": "together-half",
+   "units": 95,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 3.0,
+   "agreement": 0.10798327340949936,
+   "agreement_within": 0.10726625038321587,
+   "reliability": 0.4143985497314194,
+   "reliability_within": 0.3646768683851137,
+   "correlation": 0.2509656978825271,
+   "correlation_within": 0.13217632216072034,
+   "attained": 0.3898569246073813,
+   "attained_within": 0.21887671147167612,
+   "agreement_interval": [
+    0.0,
+    0.25779090736835814
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.28153769958712194
+   ],
+   "reliability_interval": [
+    0.0,
+    0.6970827658252037
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.6903311535046969
+   ],
+   "correlation_interval": [
+    -0.0634047299042201,
+    0.3705214028496588
+   ],
+   "correlation_within_interval": [
+    -0.05699894461025821,
+    0.2995640426761247
+   ],
+   "attained_interval": [
+    0.17789439254770623,
+    0.6011329643580519
+   ],
+   "attained_within_interval": [
+    -0.0360108841507151,
+    0.5149856069394981
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "frick_first_report",
+   "source": "frick",
+   "score": "first report among readers still at risk",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 118,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 45.0,
+   "agreement": 0.2795802250515336,
+   "agreement_within": 0.28422078676205925,
+   "reliability": 0.9370004721299995,
+   "reliability_within": 0.9381747076016138,
+   "correlation": 0.5085010783216559,
+   "correlation_within": 0.5182513798721119,
+   "attained": 0.5253176265032363,
+   "attained_within": 0.5350552217605249,
+   "agreement_interval": [
+    0.15216295437195512,
+    0.37944793095417473
+   ],
+   "agreement_within_interval": [
+    0.1538604159671547,
+    0.38573573677321116
+   ],
+   "reliability_interval": [
+    0.8795996358329212,
+    0.9592400536910771
+   ],
+   "reliability_within_interval": [
+    0.8801103116764425,
+    0.9602802473681009
+   ],
+   "correlation_interval": [
+    0.0671735235882798,
+    0.9366817750693008
+   ],
+   "correlation_within_interval": [
+    0.09541073384366458,
+    0.93679798636903
+   ],
+   "attained_interval": [
+    0.06956573291021846,
+    0.9701871841435818
+   ],
+   "attained_within_interval": [
+    0.09950654947422898,
+    0.9693996318869418
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "frick_first_report",
+   "source": "frick",
+   "score": "first report among readers still at risk",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 118,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 45.0,
+   "agreement": 0.2795802250515336,
+   "agreement_within": 0.28422078676205925,
+   "reliability": 0.9370004721299995,
+   "reliability_within": 0.9381747076016138,
+   "correlation": 0.5029630708791164,
+   "correlation_within": 0.5630557720883473,
+   "attained": 0.5195964726074094,
+   "attained_within": 0.5813123567034537,
+   "agreement_interval": [
+    0.15216295437195512,
+    0.37944793095417473
+   ],
+   "agreement_within_interval": [
+    0.1538604159671547,
+    0.38573573677321116
+   ],
+   "reliability_interval": [
+    0.8795996358329212,
+    0.9592400536910771
+   ],
+   "reliability_within_interval": [
+    0.8801103116764425,
+    0.9602802473681009
+   ],
+   "correlation_interval": [
+    0.2630719877567851,
+    0.7673463590723069
+   ],
+   "correlation_within_interval": [
+    0.30038405834789417,
+    0.7833060540272957
+   ],
+   "attained_interval": [
+    0.2744914345315568,
+    0.7955080335358111
+   ],
+   "attained_within_interval": [
+    0.31327901965664595,
+    0.8113418432292214
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "frick_log_keypress_seconds",
+   "source": "frick",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "alone",
+   "units": 118,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 50.0,
+   "agreement": 0.16100227232315703,
+   "agreement_within": 0.15336635218633066,
+   "reliability": 0.8999217238558757,
+   "reliability_within": 0.8938852742217268,
+   "correlation": 0.08270587371233057,
+   "correlation_within": 0.12542843216096322,
+   "attained": 0.08718343700822122,
+   "attained_within": 0.13266461538470067,
+   "agreement_interval": [
+    0.09838623096225525,
+    0.21856141791041084
+   ],
+   "agreement_within_interval": [
+    0.09744846360580675,
+    0.20808139260946948
+   ],
+   "reliability_interval": [
+    0.8406109835445317,
+    0.9252749531548001
+   ],
+   "reliability_within_interval": [
+    0.8381194829519972,
+    0.9202666094103211
+   ],
+   "correlation_interval": [
+    0.03372687781066107,
+    0.18179896968171455
+   ],
+   "correlation_within_interval": [
+    0.0719772541616313,
+    0.2048233471779049
+   ],
+   "attained_interval": [
+    0.035564213036584066,
+    0.19974604044799965
+   ],
+   "attained_within_interval": [
+    0.07587786206325016,
+    0.2207175473128668
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "frick_log_keypress_seconds",
+   "source": "frick",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "together-half",
+   "units": 118,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 50.0,
+   "agreement": 0.16100227232315703,
+   "agreement_within": 0.15336635218633066,
+   "reliability": 0.8999217238558757,
+   "reliability_within": 0.8938852742217268,
+   "correlation": 0.5489301093022871,
+   "correlation_within": 0.5723146685798542,
+   "attained": 0.5786483046262394,
+   "attained_within": 0.6053324918287468,
+   "agreement_interval": [
+    0.09838623096225525,
+    0.21856141791041084
+   ],
+   "agreement_within_interval": [
+    0.09744846360580675,
+    0.20808139260946948
+   ],
+   "reliability_interval": [
+    0.8406109835445317,
+    0.9252749531548001
+   ],
+   "reliability_within_interval": [
+    0.8381194829519972,
+    0.9202666094103211
+   ],
+   "correlation_interval": [
+    0.44786426224256154,
+    0.716424856161311
+   ],
+   "correlation_within_interval": [
+    0.4319219428976563,
+    0.7384888333125738
+   ],
+   "attained_interval": [
+    0.47688537757764976,
+    0.7558574654850367
+   ],
+   "attained_within_interval": [
+    0.45998548619114366,
+    0.7957952364928199
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_first_confirmation_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "half_noise",
+   "model": "alone",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.034995188939672614,
+   "agreement_within": 0.0,
+   "reliability": 0.4852977505868423,
+   "reliability_within": 0.0,
+   "correlation": -0.058034227045492305,
+   "correlation_within": -0.06324018109254174,
+   "attained": -0.08330672571644925,
+   "attained_within": null,
+   "agreement_interval": [
+    0.0,
+    0.07335066209082952
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.03460407195702134
+   ],
+   "reliability_interval": [
+    0.0,
+    0.6729972721659968
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.48238968586059344
+   ],
+   "correlation_interval": [
+    -0.7006937000223163,
+    0.7635919687044214
+   ],
+   "correlation_within_interval": [
+    -0.8266912678998068,
+    0.497902095494986
+   ],
+   "attained_interval": [
+    -1.0848691491442366,
+    1.6438011072967231
+   ],
+   "attained_within_interval": null,
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_first_confirmation_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "half_noise",
+   "model": "together-half",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.034995188939672614,
+   "agreement_within": 0.0,
+   "reliability": 0.4852977505868423,
+   "reliability_within": 0.0,
+   "correlation": 0.038550048228132995,
+   "correlation_within": -0.10732197698958783,
+   "attained": 0.055337659474287954,
+   "attained_within": null,
+   "agreement_interval": [
+    0.0,
+    0.07335066209082952
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.03460407195702134
+   ],
+   "reliability_interval": [
+    0.0,
+    0.6729972721659968
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.48238968586059344
+   ],
+   "correlation_interval": [
+    -0.7367133019024265,
+    0.7706831876507884
+   ],
+   "correlation_within_interval": [
+    -0.9511103206055869,
+    0.4347950978268332
+   ],
+   "attained_interval": [
+    -1.1049333027147268,
+    1.7100598832229899
+   ],
+   "attained_within_interval": null,
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_first_definition_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "alone",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.13764890658142773,
+   "agreement_within": 0.0529037593970429,
+   "reliability": 0.8058302502361641,
+   "reliability_within": 0.5922247940233519,
+   "correlation": 0.23016831172566896,
+   "correlation_within": 0.8431713355717613,
+   "attained": 0.2564033818132775,
+   "attained_within": 1.0956517609544711,
+   "agreement_interval": [
+    0.0293197475387563,
+    0.2051548831626711
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.11513793305174475
+   ],
+   "reliability_interval": [
+    0.43988224949812377,
+    0.8703113264268688
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.7718511071808083
+   ],
+   "correlation_interval": [
+    -0.38166275242559367,
+    0.8505819776771887
+   ],
+   "correlation_within_interval": [
+    0.7395173236291365,
+    0.9714094640166
+   ],
+   "attained_interval": [
+    -0.42704009939891524,
+    1.1439312243494322
+   ],
+   "attained_within_interval": [
+    0.9334459970554105,
+    2.113140798271492
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_first_definition_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "together-half",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.13764890658142773,
+   "agreement_within": 0.0529037593970429,
+   "reliability": 0.8058302502361641,
+   "reliability_within": 0.5922247940233519,
+   "correlation": 0.2944100753954095,
+   "correlation_within": 0.865582100857687,
+   "attained": 0.32796755732933675,
+   "attained_within": 1.1247732377100956,
+   "agreement_interval": [
+    0.0293197475387563,
+    0.2051548831626711
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.11513793305174475
+   ],
+   "reliability_interval": [
+    0.43988224949812377,
+    0.8703113264268688
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.7718511071808083
+   ],
+   "correlation_interval": [
+    -0.3439997433699878,
+    0.8362722148433117
+   ],
+   "correlation_within_interval": [
+    0.6763009453121146,
+    0.9783906595427018
+   ],
+   "attained_interval": [
+    -0.38907990291708316,
+    1.132396052626499
+   ],
+   "attained_within_interval": [
+    0.9472065048287819,
+    2.0507938922349953
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_first_delay_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "mostly_noise",
+   "model": "alone",
+   "units": 14,
+   "families": 8,
+   "families_with_several_units": 6,
+   "readers_per_unit": 3.0,
+   "agreement": 0.05574976397698511,
+   "agreement_within": 0.0,
+   "reliability": 0.011437804076200094,
+   "reliability_within": 0.0,
+   "correlation": -0.4640014321271718,
+   "correlation_within": -0.24331215078539642,
+   "attained": null,
+   "attained_within": null,
+   "agreement_interval": [
+    0.0,
+    0.2493357851451703
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.06936750083616104
+   ],
+   "reliability_interval": [
+    0.0,
+    0.4520603512279209
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.34584441962780865
+   ],
+   "correlation_interval": [
+    -0.8182786608517622,
+    0.08006598301691051
+   ],
+   "correlation_within_interval": [
+    -0.9481672495360284,
+    0.7096140654748473
+   ],
+   "attained_interval": null,
+   "attained_within_interval": null,
+   "counted": false
+  },
+  {
+   "endpoint": "oliver_first_delay_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "mostly_noise",
+   "model": "together-half",
+   "units": 14,
+   "families": 8,
+   "families_with_several_units": 6,
+   "readers_per_unit": 3.0,
+   "agreement": 0.05574976397698511,
+   "agreement_within": 0.0,
+   "reliability": 0.011437804076200094,
+   "reliability_within": 0.0,
+   "correlation": -0.12472125479456615,
+   "correlation_within": 0.06101515793878602,
+   "attained": null,
+   "attained_within": null,
+   "agreement_interval": [
+    0.0,
+    0.2493357851451703
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.06936750083616104
+   ],
+   "reliability_interval": [
+    0.0,
+    0.4520603512279209
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.34584441962780865
+   ],
+   "correlation_interval": [
+    -0.5664977779218402,
+    0.4021699460512405
+   ],
+   "correlation_within_interval": [
+    -0.9983994470279752,
+    0.8080168522823707
+   ],
+   "attained_interval": null,
+   "attained_within_interval": null,
+   "counted": false
+  },
+  {
+   "endpoint": "oliver_retest_initial_state",
+   "source": "oliver",
+   "score": "choice among 3 categories",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "alone",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.13091328859120957,
+   "agreement_within": 0.04844049970785449,
+   "reliability": 0.792876855319359,
+   "reliability_within": 0.5616747013204796,
+   "correlation": 0.298490743735823,
+   "correlation_within": -0.27305915339480286,
+   "attained": 0.33521851494954663,
+   "attained_within": -0.36434625328842407,
+   "agreement_interval": [
+    0.04403827714587166,
+    0.21457355771596137
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.12180723562461111
+   ],
+   "reliability_interval": [
+    0.5387659214228275,
+    0.8733138787748366
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.775175468073042
+   ],
+   "correlation_interval": [
+    -0.6096996500642892,
+    0.7684014487340602
+   ],
+   "correlation_within_interval": [
+    -0.5665265101799754,
+    -0.0019715592470915108
+   ],
+   "attained_interval": [
+    -0.693601846530474,
+    0.8914367568028405
+   ],
+   "attained_within_interval": [
+    -1.3388410639974195,
+    0.0050649364333381075
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_retest_initial_state",
+   "source": "oliver",
+   "score": "choice among 3 categories",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "together-half",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.13091328859120957,
+   "agreement_within": 0.04844049970785449,
+   "reliability": 0.792876855319359,
+   "reliability_within": 0.5616747013204796,
+   "correlation": 0.25691772130373564,
+   "correlation_within": -0.2578017292506377,
+   "attained": 0.28853014308504915,
+   "attained_within": -0.34398808088274957,
+   "agreement_interval": [
+    0.04403827714587166,
+    0.21457355771596137
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.12180723562461111
+   ],
+   "reliability_interval": [
+    0.5387659214228275,
+    0.8733138787748366
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.775175468073042
+   ],
+   "correlation_interval": [
+    -0.564617674892443,
+    0.752026043759598
+   ],
+   "correlation_within_interval": [
+    -0.5203157010338617,
+    -0.06055157222966397
+   ],
+   "attained_interval": [
+    -0.6407792328116102,
+    0.8720004639453531
+   ],
+   "attained_within_interval": [
+    -1.323451229576091,
+    -0.07162056534439845
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_retest_target_confirmation",
+   "source": "oliver",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "alone",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.20086115871876026,
+   "agreement_within": 0.04747048255673756,
+   "reliability": 0.8647708195369515,
+   "reliability_within": 0.5572369024811551,
+   "correlation": 0.5044248040926835,
+   "correlation_within": -0.3162802614249451,
+   "attained": 0.5424327725435162,
+   "attained_within": -0.42369384434103907,
+   "agreement_interval": [
+    0.070735550426064,
+    0.29909945180261
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.155818373414238
+   ],
+   "reliability_interval": [
+    0.66673517659144,
+    0.9155932208418385
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.8217871341221246
+   ],
+   "correlation_interval": [
+    -0.5199884339822541,
+    0.8698437109840129
+   ],
+   "correlation_within_interval": [
+    -0.6524962928435633,
+    -0.11636219770593843
+   ],
+   "attained_interval": [
+    -0.5987096457717873,
+    0.9345740945580713
+   ],
+   "attained_within_interval": [
+    -1.4530389349322876,
+    -0.1987781017845267
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_retest_target_confirmation",
+   "source": "oliver",
+   "score": "chose 1 over 0",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "together-half",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.20086115871876026,
+   "agreement_within": 0.04747048255673756,
+   "reliability": 0.8647708195369515,
+   "reliability_within": 0.5572369024811551,
+   "correlation": 0.4085947201183627,
+   "correlation_within": -0.18690239095670533,
+   "attained": 0.4393819754345823,
+   "attained_within": -0.25037728305966506,
+   "agreement_interval": [
+    0.070735550426064,
+    0.29909945180261
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.155818373414238
+   ],
+   "reliability_interval": [
+    0.66673517659144,
+    0.9155932208418385
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.8217871341221246
+   ],
+   "correlation_interval": [
+    -0.4926590511423019,
+    0.8623473983074182
+   ],
+   "correlation_within_interval": [
+    -0.5117014555972919,
+    -0.04637973628876801
+   ],
+   "attained_interval": [
+    -0.5518647474968802,
+    0.925481934347368
+   ],
+   "attained_within_interval": [
+    -1.1381050823909917,
+    -0.05570067343878758
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_retrieval_protocol_path",
+   "source": "oliver",
+   "score": "choice among 10 categories",
+   "primary": true,
+   "tier": "half_noise",
+   "model": "alone",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.13259505924262377,
+   "agreement_within": 0.003310197544047033,
+   "reliability": 0.7989734017732152,
+   "reliability_within": 0.0794871794871822,
+   "correlation": 0.11489433500332151,
+   "correlation_within": 0.15038533954776956,
+   "attained": 0.12853827134981732,
+   "attained_within": 0.5334048464543273,
+   "agreement_interval": [
+    0.024954423817040234,
+    0.22616568686301922
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.018792971734148248
+   ],
+   "reliability_interval": [
+    0.399550919902888,
+    0.8837063206540179
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.3324324324324337
+   ],
+   "correlation_interval": [
+    -0.5917233736269247,
+    0.7535931448760518
+   ],
+   "correlation_within_interval": [
+    -0.2761604202521238,
+    0.5044146872895402
+   ],
+   "attained_interval": [
+    -0.6523003896807882,
+    0.9338161235158455
+   ],
+   "attained_within_interval": [
+    -0.6136354719054817,
+    1.3479742681942932
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_retrieval_protocol_path",
+   "source": "oliver",
+   "score": "choice among 10 categories",
+   "primary": true,
+   "tier": "half_noise",
+   "model": "together-half",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.13259505924262377,
+   "agreement_within": 0.003310197544047033,
+   "reliability": 0.7989734017732152,
+   "reliability_within": 0.0794871794871822,
+   "correlation": 0.14524502382092774,
+   "correlation_within": 0.09377305466949384,
+   "attained": 0.1624931662954955,
+   "attained_within": 0.3326055716464714,
+   "agreement_interval": [
+    0.024954423817040234,
+    0.22616568686301922
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.018792971734148248
+   ],
+   "reliability_interval": [
+    0.399550919902888,
+    0.8837063206540179
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.3324324324324337
+   ],
+   "correlation_interval": [
+    -0.5367965521127848,
+    0.7589391887104641
+   ],
+   "correlation_within_interval": [
+    -0.21287875417699878,
+    0.46786052420685215
+   ],
+   "attained_interval": [
+    -0.5970424206909475,
+    0.9358227843987413
+   ],
+   "attained_within_interval": [
+    -0.4844590998405855,
+    1.301951193689792
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_second_confirmation_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "half_noise",
+   "model": "alone",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.12124438267043633,
+   "agreement_within": 0.004667750717993256,
+   "reliability": 0.7776124387731472,
+   "reliability_within": 0.10794026725930483,
+   "correlation": 0.5313828543688148,
+   "correlation_within": 0.1685375110747305,
+   "attained": 0.6025955744552157,
+   "attained_within": 0.512985195237897,
+   "agreement_interval": [
+    0.014653325994196364,
+    0.19835749966053298
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.03269925885552419
+   ],
+   "reliability_interval": [
+    0.27330037881117014,
+    0.8631165151062
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.4728192354956248
+   ],
+   "correlation_interval": [
+    -0.3756092458699087,
+    0.9198351012725104
+   ],
+   "correlation_within_interval": [
+    -0.25215894526032295,
+    0.6169047732357569
+   ],
+   "attained_interval": [
+    -0.5342016084762942,
+    1.0460340713782483
+   ],
+   "attained_within_interval": [
+    -0.4920472897593293,
+    1.8239806675806662
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_second_confirmation_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "half_noise",
+   "model": "together-half",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.12124438267043633,
+   "agreement_within": 0.004667750717993256,
+   "reliability": 0.7776124387731472,
+   "reliability_within": 0.10794026725930483,
+   "correlation": 0.5663571916464211,
+   "correlation_within": 0.032381499223586574,
+   "attained": 0.6422569611366195,
+   "attained_within": 0.09856102416240058,
+   "agreement_interval": [
+    0.014653325994196364,
+    0.19835749966053298
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.03269925885552419
+   ],
+   "reliability_interval": [
+    0.27330037881117014,
+    0.8631165151062
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.4728192354956248
+   ],
+   "correlation_interval": [
+    -0.35337571517170646,
+    0.8989139930562285
+   ],
+   "correlation_within_interval": [
+    -0.28166190708572797,
+    0.3874782862802699
+   ],
+   "attained_interval": [
+    -0.4842397137781664,
+    1.0229037120126392
+   ],
+   "attained_within_interval": [
+    -0.6545123390881619,
+    1.153739618506675
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_second_definition_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "alone",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.09365637372091415,
+   "agreement_within": 0.06725421413350079,
+   "reliability": 0.7267599983037181,
+   "reliability_within": 0.6499438731502345,
+   "correlation": 0.24029793448990358,
+   "correlation_within": 0.5139238979965385,
+   "attained": 0.28187368306669097,
+   "attained_within": 0.6374716659850101,
+   "agreement_interval": [
+    0.013978263823816232,
+    0.1576184780107289
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.18519440398850237
+   ],
+   "reliability_interval": [
+    0.2714599531187895,
+    0.8274479875957222
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.8534580918388123
+   ],
+   "correlation_interval": [
+    -0.4126070097890636,
+    0.8915795072844626
+   ],
+   "correlation_within_interval": [
+    0.3012605315202611,
+    0.8808506591553248
+   ],
+   "attained_interval": [
+    -0.5344914026034955,
+    1.4179359780989436
+   ],
+   "attained_within_interval": [
+    0.35909732661453136,
+    2.267621070904999
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "oliver_second_definition_rt_log_milliseconds",
+   "source": "oliver",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "clean_mean",
+   "model": "together-half",
+   "units": 16,
+   "families": 8,
+   "families_with_several_units": 8,
+   "readers_per_unit": 26.0,
+   "agreement": 0.09365637372091415,
+   "agreement_within": 0.06725421413350079,
+   "reliability": 0.7267599983037181,
+   "reliability_within": 0.6499438731502345,
+   "correlation": 0.27011580506535005,
+   "correlation_within": 0.4567728893912977,
+   "attained": 0.3168505671508117,
+   "attained_within": 0.5665815034330599,
+   "agreement_interval": [
+    0.013978263823816232,
+    0.1576184780107289
+   ],
+   "agreement_within_interval": [
+    0.0,
+    0.18519440398850237
+   ],
+   "reliability_interval": [
+    0.2714599531187895,
+    0.8274479875957222
+   ],
+   "reliability_within_interval": [
+    0.0,
+    0.8534580918388123
+   ],
+   "correlation_interval": [
+    -0.44422620941420143,
+    0.8667592409660194
+   ],
+   "correlation_within_interval": [
+    0.23030648046636154,
+    0.8351607413110802
+   ],
+   "attained_interval": [
+    -0.5778781612490175,
+    1.3259265360925179
+   ],
+   "attained_within_interval": [
+    0.27940944235378185,
+    1.9455890581426767
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "textcomplexityde_complexity",
+   "source": "textcomplexityde",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 125,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 10.0,
+   "agreement": 0.3956412763255484,
+   "agreement_within": 0.3490769379539688,
+   "reliability": 0.8727263723529164,
+   "reliability_within": 0.8505979024769703,
+   "correlation": 0.7062072419973617,
+   "correlation_within": 0.6565850442876686,
+   "attained": 0.7559500792984726,
+   "attained_within": 0.7119161291592145,
+   "agreement_interval": [
+    0.2863851562885208,
+    0.4363404362827644
+   ],
+   "agreement_within_interval": [
+    0.2845987141729107,
+    0.4250769118875756
+   ],
+   "reliability_interval": [
+    0.7948319308226304,
+    0.8974758889237159
+   ],
+   "reliability_within_interval": [
+    0.7988218777939856,
+    0.8953793132910175
+   ],
+   "correlation_interval": [
+    0.6139447660877234,
+    0.7517464636004683
+   ],
+   "correlation_within_interval": [
+    0.5924103990626162,
+    0.6936139001117348
+   ],
+   "attained_interval": [
+    0.6674039529155456,
+    0.815859800423822
+   ],
+   "attained_within_interval": [
+    0.6603952526420644,
+    0.7463368360084908
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "textcomplexityde_complexity",
+   "source": "textcomplexityde",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 125,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 10.0,
+   "agreement": 0.3956412763255484,
+   "agreement_within": 0.3490769379539688,
+   "reliability": 0.8727263723529164,
+   "reliability_within": 0.8505979024769703,
+   "correlation": 0.6978508460698429,
+   "correlation_within": 0.6503586304303707,
+   "attained": 0.7470050872502589,
+   "attained_within": 0.7051650091171188,
+   "agreement_interval": [
+    0.2863851562885208,
+    0.4363404362827644
+   ],
+   "agreement_within_interval": [
+    0.2845987141729107,
+    0.4250769118875756
+   ],
+   "reliability_interval": [
+    0.7948319308226304,
+    0.8974758889237159
+   ],
+   "reliability_within_interval": [
+    0.7988218777939856,
+    0.8953793132910175
+   ],
+   "correlation_interval": [
+    0.610979303207908,
+    0.7323902577887689
+   ],
+   "correlation_within_interval": [
+    0.5999357339388377,
+    0.6937098621878705
+   ],
+   "attained_interval": [
+    0.6757526417917363,
+    0.7826609144662459
+   ],
+   "attained_within_interval": [
+    0.6623168145575897,
+    0.7331187729010965
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "textcomplexityde_lexical_difficulty",
+   "source": "textcomplexityde",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 125,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 10.0,
+   "agreement": 0.3125699503076852,
+   "agreement_within": 0.2659701793467921,
+   "reliability": 0.8277237787487949,
+   "reliability_within": 0.7937429204539855,
+   "correlation": 0.6550523742531066,
+   "correlation_within": 0.5930343896304953,
+   "attained": 0.7200013474954138,
+   "attained_within": 0.6656408187754128,
+   "agreement_interval": [
+    0.23928545093441417,
+    0.3391690024112249
+   ],
+   "agreement_within_interval": [
+    0.2133741391863996,
+    0.2946130463116017
+   ],
+   "reliability_interval": [
+    0.7459394871952445,
+    0.8514580746935936
+   ],
+   "reliability_within_interval": [
+    0.7254171285104941,
+    0.8308278265079172
+   ],
+   "correlation_interval": [
+    0.5600096541143166,
+    0.6850934366511365
+   ],
+   "correlation_within_interval": [
+    0.5495989308903314,
+    0.6444895517099892
+   ],
+   "attained_interval": [
+    0.6343103655337002,
+    0.7699655388325908
+   ],
+   "attained_within_interval": [
+    0.6153261235432597,
+    0.7265166925413913
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "textcomplexityde_lexical_difficulty",
+   "source": "textcomplexityde",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 125,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 10.0,
+   "agreement": 0.3125699503076852,
+   "agreement_within": 0.2659701793467921,
+   "reliability": 0.8277237787487949,
+   "reliability_within": 0.7937429204539855,
+   "correlation": 0.6567706150284482,
+   "correlation_within": 0.5947172755848511,
+   "attained": 0.7218899532347306,
+   "attained_within": 0.6675297439442567,
+   "agreement_interval": [
+    0.23928545093441417,
+    0.3391690024112249
+   ],
+   "agreement_within_interval": [
+    0.2133741391863996,
+    0.2946130463116017
+   ],
+   "reliability_interval": [
+    0.7459394871952445,
+    0.8514580746935936
+   ],
+   "reliability_within_interval": [
+    0.7254171285104941,
+    0.8308278265079172
+   ],
+   "correlation_interval": [
+    0.5647410674106524,
+    0.6854012744381781
+   ],
+   "correlation_within_interval": [
+    0.5609748512431653,
+    0.6386983814448337
+   ],
+   "attained_interval": [
+    0.6444549730180589,
+    0.7694594947948286
+   ],
+   "attained_within_interval": [
+    0.6314790598264125,
+    0.7115815154414306
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "textcomplexityde_understandability",
+   "source": "textcomplexityde",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 125,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 10.0,
+   "agreement": 0.3087831525464277,
+   "agreement_within": 0.26617172145040385,
+   "reliability": 0.8348612723018362,
+   "reliability_within": 0.8079483552609036,
+   "correlation": 0.664582718876938,
+   "correlation_within": 0.6033932833132286,
+   "attained": 0.7273473928304623,
+   "attained_within": 0.671287670982737,
+   "agreement_interval": [
+    0.2336521207838905,
+    0.3274914023509638
+   ],
+   "agreement_within_interval": [
+    0.21891705849356416,
+    0.3081507366733721
+   ],
+   "reliability_interval": [
+    0.7895915428809047,
+    0.8428702481159962
+   ],
+   "reliability_within_interval": [
+    0.7773219208067864,
+    0.8343139614586048
+   ],
+   "correlation_interval": [
+    0.5981947132101996,
+    0.7031165290268959
+   ],
+   "correlation_within_interval": [
+    0.5704025260402109,
+    0.6444365566375562
+   ],
+   "attained_interval": [
+    0.6584617252385229,
+    0.7794246153506275
+   ],
+   "attained_within_interval": [
+    0.6328540851446472,
+    0.7193452530069853
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "textcomplexityde_understandability",
+   "source": "textcomplexityde",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 125,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 10.0,
+   "agreement": 0.3087831525464277,
+   "agreement_within": 0.26617172145040385,
+   "reliability": 0.8348612723018362,
+   "reliability_within": 0.8079483552609036,
+   "correlation": 0.6705654615854544,
+   "correlation_within": 0.6156063222612933,
+   "attained": 0.7338951591015571,
+   "attained_within": 0.6848749327203058,
+   "agreement_interval": [
+    0.2336521207838905,
+    0.3274914023509638
+   ],
+   "agreement_within_interval": [
+    0.21891705849356416,
+    0.3081507366733721
+   ],
+   "reliability_interval": [
+    0.7895915428809047,
+    0.8428702481159962
+   ],
+   "reliability_within_interval": [
+    0.7773219208067864,
+    0.8343139614586048
+   ],
+   "correlation_interval": [
+    0.610364689057642,
+    0.7149335889320995
+   ],
+   "correlation_within_interval": [
+    0.5900313596344328,
+    0.6464247740015332
+   ],
+   "attained_interval": [
+    0.6712399091265697,
+    0.789412794362947
+   ],
+   "attained_within_interval": [
+    0.654632017323461,
+    0.7218474060924952
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "yadav_full_sentence_difficulty",
+   "source": "yadav",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 32,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 9.0,
+   "agreement": 0.627960913641178,
+   "agreement_within": 0.6283937460478279,
+   "reliability": 0.9290018565482234,
+   "reliability_within": 0.9264279990525202,
+   "correlation": 0.703206434975946,
+   "correlation_within": 0.7301197147146006,
+   "attained": 0.7295827301530006,
+   "attained_within": 0.758557033172909,
+   "agreement_interval": [
+    0.5698512682155079,
+    0.6769760317319047
+   ],
+   "agreement_within_interval": [
+    0.582533031804351,
+    0.6812467152147963
+   ],
+   "reliability_interval": [
+    0.9040030688852677,
+    0.9443731496616142
+   ],
+   "reliability_within_interval": [
+    0.9089340421102229,
+    0.9405902379794269
+   ],
+   "correlation_interval": [
+    0.5170077318534324,
+    0.8787968266524789
+   ],
+   "correlation_within_interval": [
+    0.5090872958966096,
+    0.9495527359892089
+   ],
+   "attained_interval": [
+    0.538188341120274,
+    0.918802370781159
+   ],
+   "attained_within_interval": [
+    0.5281864438992736,
+    0.9883437168844014
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "yadav_full_sentence_difficulty",
+   "source": "yadav",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 32,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 9.0,
+   "agreement": 0.627960913641178,
+   "agreement_within": 0.6283937460478279,
+   "reliability": 0.9290018565482234,
+   "reliability_within": 0.9264279990525202,
+   "correlation": 0.6701036585646643,
+   "correlation_within": 0.7140167684358764,
+   "attained": 0.6952383146463174,
+   "attained_within": 0.7418268957607087,
+   "agreement_interval": [
+    0.5698512682155079,
+    0.6769760317319047
+   ],
+   "agreement_within_interval": [
+    0.582533031804351,
+    0.6812467152147963
+   ],
+   "reliability_interval": [
+    0.9040030688852677,
+    0.9443731496616142
+   ],
+   "reliability_within_interval": [
+    0.9089340421102229,
+    0.9405902379794269
+   ],
+   "correlation_interval": [
+    0.48209842959983606,
+    0.84778535934221
+   ],
+   "correlation_within_interval": [
+    0.4858494276622318,
+    0.9339523731416062
+   ],
+   "attained_interval": [
+    0.5055088048052145,
+    0.8883245847958697
+   ],
+   "attained_within_interval": [
+    0.504076773346802,
+    0.9721060504366474
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "yadav_paced_words_difficulty",
+   "source": "yadav",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 32,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 33.0,
+   "agreement": 0.499507270280526,
+   "agreement_within": 0.477614844759468,
+   "reliability": 0.9694676471146121,
+   "reliability_within": 0.9663832190185768,
+   "correlation": 0.6523302147695046,
+   "correlation_within": 0.6707007424974687,
+   "attained": 0.6625228089431283,
+   "attained_within": 0.6822665780266258,
+   "agreement_interval": [
+    0.4038521241150202,
+    0.5532666852231554
+   ],
+   "agreement_within_interval": [
+    0.41777084836576844,
+    0.5115973655072369
+   ],
+   "reliability_interval": [
+    0.9565449567938792,
+    0.9749307987816471
+   ],
+   "reliability_within_interval": [
+    0.9595527228720968,
+    0.9699204948142202
+   ],
+   "correlation_interval": [
+    0.5761492751417182,
+    0.7691507522182929
+   ],
+   "correlation_within_interval": [
+    0.5569366941456946,
+    0.8239530309969261
+   ],
+   "attained_interval": [
+    0.585347315892183,
+    0.7818912160807576
+   ],
+   "attained_within_interval": [
+    0.5655012505631068,
+    0.8404747885196493
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "yadav_paced_words_difficulty",
+   "source": "yadav",
+   "score": "mean reported value",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 32,
+   "families": 4,
+   "families_with_several_units": 4,
+   "readers_per_unit": 33.0,
+   "agreement": 0.499507270280526,
+   "agreement_within": 0.477614844759468,
+   "reliability": 0.9694676471146121,
+   "reliability_within": 0.9663832190185768,
+   "correlation": 0.5962151634524441,
+   "correlation_within": 0.6300515139371271,
+   "attained": 0.6055309655778733,
+   "attained_within": 0.6409163776883712,
+   "agreement_interval": [
+    0.4038521241150202,
+    0.5532666852231554
+   ],
+   "agreement_within_interval": [
+    0.41777084836576844,
+    0.5115973655072369
+   ],
+   "reliability_interval": [
+    0.9565449567938792,
+    0.9749307987816471
+   ],
+   "reliability_within_interval": [
+    0.9595527228720968,
+    0.9699204948142202
+   ],
+   "correlation_interval": [
+    0.5239493639195332,
+    0.7104059621181307
+   ],
+   "correlation_within_interval": [
+    0.5154923640199783,
+    0.7870371862093045
+   ],
+   "attained_interval": [
+    0.5335233117546221,
+    0.7240281830374505
+   ],
+   "attained_within_interval": [
+    0.5241971939970844,
+    0.8028187138725785
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "zhan_reference_form",
+   "source": "zhan",
+   "score": "choice among 3 categories",
+   "primary": true,
+   "tier": "mostly_noise",
+   "model": "alone",
+   "units": 7,
+   "families": 7,
+   "families_with_several_units": 0,
+   "readers_per_unit": 23.0,
+   "agreement": 0.04026286115455863,
+   "agreement_within": null,
+   "reliability": 0.42231412667971885,
+   "reliability_within": null,
+   "correlation": 0.8847383219470428,
+   "correlation_within": null,
+   "attained": 1.361435385662441,
+   "attained_within": null,
+   "agreement_interval": [
+    0.0,
+    0.1114698549105664
+   ],
+   "agreement_within_interval": null,
+   "reliability_interval": [
+    0.0,
+    0.7199683036808853
+   ],
+   "reliability_within_interval": null,
+   "correlation_interval": [
+    0.4825685788430901,
+    0.9801082653367981
+   ],
+   "correlation_within_interval": null,
+   "attained_interval": [
+    1.0998061408485533,
+    3.1145404722413725
+   ],
+   "attained_within_interval": null,
+   "counted": false
+  },
+  {
+   "endpoint": "zhan_reference_form",
+   "source": "zhan",
+   "score": "choice among 3 categories",
+   "primary": true,
+   "tier": "mostly_noise",
+   "model": "together-half",
+   "units": 7,
+   "families": 7,
+   "families_with_several_units": 0,
+   "readers_per_unit": 23.0,
+   "agreement": 0.04026286115455863,
+   "agreement_within": null,
+   "reliability": 0.42231412667971885,
+   "reliability_within": null,
+   "correlation": 0.8859698095735619,
+   "correlation_within": null,
+   "attained": 1.363330398899868,
+   "attained_within": null,
+   "agreement_interval": [
+    0.0,
+    0.1114698549105664
+   ],
+   "agreement_within_interval": null,
+   "reliability_interval": [
+    0.0,
+    0.7199683036808853
+   ],
+   "reliability_within_interval": null,
+   "correlation_interval": [
+    0.47749217839535796,
+    0.9784060671905974
+   ],
+   "correlation_within_interval": null,
+   "attained_interval": [
+    1.1072023799278452,
+    2.990011926322442
+   ],
+   "attained_within_interval": null,
+   "counted": false
+  },
+  {
+   "endpoint": "zhan_remention",
+   "source": "zhan",
+   "score": "chose 'np2' over 'np1'",
+   "primary": true,
+   "tier": "agree",
+   "model": "alone",
+   "units": 14,
+   "families": 7,
+   "families_with_several_units": 7,
+   "readers_per_unit": 23.0,
+   "agreement": 0.4042843090501474,
+   "agreement_within": 0.18868228332106815,
+   "reliability": 0.934018159844042,
+   "reliability_within": 0.8318159314300672,
+   "correlation": 0.5944057838311033,
+   "correlation_within": 0.8063193560190448,
+   "attained": 0.6150428393254408,
+   "attained_within": 0.8840838727639412,
+   "agreement_interval": [
+    0.15530707549087958,
+    0.49753883592117004
+   ],
+   "agreement_within_interval": [
+    0.14107379725707464,
+    0.21683623949592143
+   ],
+   "reliability_interval": [
+    0.8078179384634966,
+    0.9550793591539188
+   ],
+   "reliability_within_interval": [
+    0.7574060220608292,
+    0.8614915927470486
+   ],
+   "correlation_interval": [
+    0.39160639255674823,
+    0.9015503187635459
+   ],
+   "correlation_within_interval": [
+    0.5937331281534223,
+    0.9816317666193783
+   ],
+   "attained_interval": [
+    0.4053337309198154,
+    0.9843866516994356
+   ],
+   "attained_within_interval": [
+    0.6596791613409616,
+    1.0702082021117594
+   ],
+   "counted": true
+  },
+  {
+   "endpoint": "zhan_remention",
+   "source": "zhan",
+   "score": "chose 'np2' over 'np1'",
+   "primary": true,
+   "tier": "agree",
+   "model": "together-half",
+   "units": 14,
+   "families": 7,
+   "families_with_several_units": 7,
+   "readers_per_unit": 23.0,
+   "agreement": 0.4042843090501474,
+   "agreement_within": 0.18868228332106815,
+   "reliability": 0.934018159844042,
+   "reliability_within": 0.8318159314300672,
+   "correlation": 0.5943471338955021,
+   "correlation_within": 0.788257377370681,
+   "attained": 0.6149821531344587,
+   "attained_within": 0.864279927944777,
+   "agreement_interval": [
+    0.15530707549087958,
+    0.49753883592117004
+   ],
+   "agreement_within_interval": [
+    0.14107379725707464,
+    0.21683623949592143
+   ],
+   "reliability_interval": [
+    0.8078179384634966,
+    0.9550793591539188
+   ],
+   "reliability_within_interval": [
+    0.7574060220608292,
+    0.8614915927470486
+   ],
+   "correlation_interval": [
+    0.32108271874720545,
+    0.9000480113281079
+   ],
+   "correlation_within_interval": [
+    0.5597045955722568,
+    0.9709858287290095
+   ],
+   "attained_interval": [
+    0.3321313972482854,
+    0.9584238107341627
+   ],
+   "attained_within_interval": [
+    0.6276424881336321,
+    1.0625562094327994
+   ],
+   "counted": true
+  }
+ ]
+}

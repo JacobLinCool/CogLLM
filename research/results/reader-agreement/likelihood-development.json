@@ -1,0 +1,763 @@
+{
+  "reference": "released",
+  "summary": {
+    "agree": {
+      "endpoints": 14,
+      "mean_nll": {
+        "released": 1.4707689024909756,
+        "l4-layers-1729": 0.9451127712658254,
+        "l4-layers-2718": 0.928493926350655
+      },
+      "lower_than_first": {
+        "l4-layers-1729": 14,
+        "l4-layers-2718": 14
+      }
+    },
+    "clean_mean": {
+      "endpoints": 13,
+      "mean_nll": {
+        "released": 1.320704969374502,
+        "l4-layers-1729": 1.1713573369202153,
+        "l4-layers-2718": 1.1661959750959179
+      },
+      "lower_than_first": {
+        "l4-layers-1729": 12,
+        "l4-layers-2718": 12
+      }
+    },
+    "half_noise": {
+      "endpoints": 8,
+      "mean_nll": {
+        "released": 1.253532254794269,
+        "l4-layers-1729": 1.1368385716510623,
+        "l4-layers-2718": 1.1440545118670853
+      },
+      "lower_than_first": {
+        "l4-layers-1729": 6,
+        "l4-layers-2718": 5
+      }
+    },
+    "mostly_noise": {
+      "endpoints": 18,
+      "mean_nll": {
+        "released": 1.0747324569334153,
+        "l4-layers-1729": 0.8666294764047934,
+        "l4-layers-2718": 0.8692565871597177
+      },
+      "lower_than_first": {
+        "l4-layers-1729": 17,
+        "l4-layers-2718": 17
+      }
+    },
+    "unknown": {
+      "endpoints": 4,
+      "mean_nll": {
+        "released": 1.1766105841782177,
+        "l4-layers-1729": 0.9522098610744871,
+        "l4-layers-2718": 0.9444366988967027
+      },
+      "lower_than_first": {
+        "l4-layers-1729": 4,
+        "l4-layers-2718": 4
+      }
+    },
+    "all": {
+      "endpoints": 57,
+      "mean_nll": {
+        "released": 1.2603476111686083,
+        "l4-layers-1729": 0.9993351363241593,
+        "l4-layers-2718": 0.9953730544658688
+      },
+      "lower_than_first": {
+        "l4-layers-1729": 53,
+        "l4-layers-2718": 52
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "endpoint": "ambistory_joint",
+      "source": "ambistory",
+      "likelihood": "ordinal_binary",
+      "tier": "agree",
+      "rows": 804,
+      "nll": {
+        "released": 1.707113338985246,
+        "l4-layers-1729": 1.6324237682277407,
+        "l4-layers-2718": 1.6187266272239786
+      }
+    },
+    {
+      "endpoint": "blott_2021_sentence_end_sense",
+      "source": "blott",
+      "likelihood": "categorical",
+      "tier": "agree",
+      "rows": 48,
+      "nll": {
+        "released": 0.7036019477572655,
+        "l4-layers-1729": 0.6267912981187186,
+        "l4-layers-2718": 0.6348767136229159
+      }
+    },
+    {
+      "endpoint": "blott_2023_sense_response_log_milliseconds",
+      "source": "blott",
+      "likelihood": "gaussian",
+      "tier": "half_noise",
+      "rows": 12,
+      "nll": {
+        "released": 1.4836996757760803,
+        "l4-layers-1729": 1.4853699759612744,
+        "l4-layers-2718": 1.4897427368337288
+      }
+    },
+    {
+      "endpoint": "blott_2023_sentence_end_sense",
+      "source": "blott",
+      "likelihood": "categorical",
+      "tier": "clean_mean",
+      "rows": 12,
+      "nll": {
+        "released": 0.44794246144896904,
+        "l4-layers-1729": 0.3082364309348481,
+        "l4-layers-2718": 0.3056580992001731
+      }
+    },
+    {
+      "endpoint": "clear_excerpt_easiness",
+      "source": "clear",
+      "likelihood": "known_error_gaussian",
+      "tier": "clean_mean",
+      "rows": 204,
+      "nll": {
+        "released": 1.1029513594721285,
+        "l4-layers-1729": 1.0688742688596637,
+        "l4-layers-2718": 1.060917217778574
+      }
+    },
+    {
+      "endpoint": "complex_word_difficulty",
+      "source": "complex",
+      "likelihood": "gaussian",
+      "tier": "unknown",
+      "rows": 2037,
+      "nll": {
+        "released": 1.304287482744131,
+        "l4-layers-1729": 1.023406854261999,
+        "l4-layers-2718": 1.0216548096627398
+      }
+    },
+    {
+      "endpoint": "context_first_readback",
+      "source": "context-readback",
+      "likelihood": "categorical",
+      "tier": "agree",
+      "rows": 494,
+      "nll": {
+        "released": 0.13675150959280938,
+        "l4-layers-1729": 0.1134809934795258,
+        "l4-layers-2718": 0.1146355684565208
+      }
+    },
+    {
+      "endpoint": "currie_end_coherence_report",
+      "source": "currie",
+      "likelihood": "categorical",
+      "tier": "clean_mean",
+      "rows": 8,
+      "nll": {
+        "released": 0.6405480788455381,
+        "l4-layers-1729": 0.6488443144747517,
+        "l4-layers-2718": 0.6157001046593081
+      }
+    },
+    {
+      "endpoint": "cwi_native_marked",
+      "source": "cwi",
+      "likelihood": "categorical",
+      "tier": "agree",
+      "rows": 1548,
+      "nll": {
+        "released": 0.3157414242227683,
+        "l4-layers-1729": 0.24801583012465794,
+        "l4-layers-2718": 0.24527238646560318
+      }
+    },
+    {
+      "endpoint": "cwi_nonnative_marked",
+      "source": "cwi",
+      "likelihood": "categorical",
+      "tier": "agree",
+      "rows": 1548,
+      "nll": {
+        "released": 0.2974632307965752,
+        "l4-layers-1729": 0.2400422161994351,
+        "l4-layers-2718": 0.23642997240019534
+      }
+    },
+    {
+      "endpoint": "czech_exp2_qcor",
+      "source": "czech",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 36,
+      "nll": {
+        "released": 0.7460503554510697,
+        "l4-layers-1729": 0.3537428798188708,
+        "l4-layers-2718": 0.3529148534766658
+      }
+    },
+    {
+      "endpoint": "czech_exp2_qmis",
+      "source": "czech",
+      "likelihood": "categorical",
+      "tier": "half_noise",
+      "rows": 36,
+      "nll": {
+        "released": 0.7691761786636887,
+        "l4-layers-1729": 0.5014594985598337,
+        "l4-layers-2718": 0.502345010889599
+      }
+    },
+    {
+      "endpoint": "czech_exp2_qpos",
+      "source": "czech",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 36,
+      "nll": {
+        "released": 0.7142817796277976,
+        "l4-layers-1729": 0.37535079886039807,
+        "l4-layers-2718": 0.3773139843750371
+      }
+    },
+    {
+      "endpoint": "czech_exp3_qcor",
+      "source": "czech",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 36,
+      "nll": {
+        "released": 0.7469837181428567,
+        "l4-layers-1729": 0.3840968039384239,
+        "l4-layers-2718": 0.38573154675479515
+      }
+    },
+    {
+      "endpoint": "czech_exp3_qmis",
+      "source": "czech",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 36,
+      "nll": {
+        "released": 0.8366893268065829,
+        "l4-layers-1729": 0.5890814466772989,
+        "l4-layers-2718": 0.5898425112480092
+      }
+    },
+    {
+      "endpoint": "czech_exp3_qpos",
+      "source": "czech",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 36,
+      "nll": {
+        "released": 0.7618160888128792,
+        "l4-layers-1729": 0.38555756486860887,
+        "l4-layers-2718": 0.3867885462543451
+      }
+    },
+    {
+      "endpoint": "first_readback_end_acceptability",
+      "source": "first-readback",
+      "likelihood": "categorical",
+      "tier": "clean_mean",
+      "rows": 8,
+      "nll": {
+        "released": 0.6337628752483178,
+        "l4-layers-1729": 0.6179956412338001,
+        "l4-layers-2718": 0.6358001062400891
+      }
+    },
+    {
+      "endpoint": "first_readback_risk",
+      "source": "first-readback",
+      "likelihood": "categorical",
+      "tier": "agree",
+      "rows": 415,
+      "nll": {
+        "released": 0.1820266609261528,
+        "l4-layers-1729": 0.17252890924037487,
+        "l4-layers-2718": 0.17227098513228925
+      }
+    },
+    {
+      "endpoint": "frick_after_first_report",
+      "source": "frick",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 95,
+      "nll": {
+        "released": 0.3972621247718141,
+        "l4-layers-1729": 0.3127051093208949,
+        "l4-layers-2718": 0.31089998305737027
+      }
+    },
+    {
+      "endpoint": "frick_first_report",
+      "source": "frick",
+      "likelihood": "first_event",
+      "tier": "agree",
+      "rows": 8,
+      "nll": {
+        "released": 7.372498747515152,
+        "l4-layers-1729": 1.246886241949728,
+        "l4-layers-2718": 1.2181420320276726
+      }
+    },
+    {
+      "endpoint": "frick_log_keypress_seconds",
+      "source": "frick",
+      "likelihood": "gaussian",
+      "tier": "clean_mean",
+      "rows": 118,
+      "nll": {
+        "released": 1.4484599215728404,
+        "l4-layers-1729": 1.423120822820999,
+        "l4-layers-2718": 1.411040004702364
+      }
+    },
+    {
+      "endpoint": "kerwer_comprehensibility",
+      "source": "kerwer",
+      "likelihood": "ordinal",
+      "tier": "agree",
+      "rows": 6,
+      "nll": {
+        "released": 1.9978851965641724,
+        "l4-layers-1729": 1.8027883809956737,
+        "l4-layers-2718": 1.8338304788251527
+      }
+    },
+    {
+      "endpoint": "kerwer_confusion",
+      "source": "kerwer",
+      "likelihood": "ordinal",
+      "tier": "clean_mean",
+      "rows": 6,
+      "nll": {
+        "released": 1.4467385394279626,
+        "l4-layers-1729": 1.1637707772449444,
+        "l4-layers-2718": 1.1779857601368608
+      }
+    },
+    {
+      "endpoint": "kerwer_frustration",
+      "source": "kerwer",
+      "likelihood": "ordinal",
+      "tier": "clean_mean",
+      "rows": 6,
+      "nll": {
+        "released": 1.3137874560900715,
+        "l4-layers-1729": 0.9669039485113322,
+        "l4-layers-2718": 0.9736743028664878
+      }
+    },
+    {
+      "endpoint": "oliver_first_confirmation_rt_log_milliseconds",
+      "source": "oliver",
+      "likelihood": "gaussian",
+      "tier": "half_noise",
+      "rows": 16,
+      "nll": {
+        "released": 1.388811065158856,
+        "l4-layers-1729": 1.3887564391951779,
+        "l4-layers-2718": 1.3958444170935325
+      }
+    },
+    {
+      "endpoint": "oliver_first_definition_rt_log_milliseconds",
+      "source": "oliver",
+      "likelihood": "gaussian",
+      "tier": "clean_mean",
+      "rows": 16,
+      "nll": {
+        "released": 1.3899898972745972,
+        "l4-layers-1729": 1.3707111090633448,
+        "l4-layers-2718": 1.365031745623987
+      }
+    },
+    {
+      "endpoint": "oliver_first_delay_rt_log_milliseconds",
+      "source": "oliver",
+      "likelihood": "gaussian",
+      "tier": "mostly_noise",
+      "rows": 14,
+      "nll": {
+        "released": 1.3917793395442413,
+        "l4-layers-1729": 1.362930637693237,
+        "l4-layers-2718": 1.3816282137863773
+      }
+    },
+    {
+      "endpoint": "oliver_retest_initial_state",
+      "source": "oliver",
+      "likelihood": "categorical",
+      "tier": "clean_mean",
+      "rows": 16,
+      "nll": {
+        "released": 0.9143519425677881,
+        "l4-layers-1729": 0.804787145205199,
+        "l4-layers-2718": 0.825791247003039
+      }
+    },
+    {
+      "endpoint": "oliver_retest_target_confirmation",
+      "source": "oliver",
+      "likelihood": "categorical",
+      "tier": "clean_mean",
+      "rows": 16,
+      "nll": {
+        "released": 0.5650809473050215,
+        "l4-layers-1729": 0.5031313917665746,
+        "l4-layers-2718": 0.5115148720714381
+      }
+    },
+    {
+      "endpoint": "oliver_retrieval_protocol_path",
+      "source": "oliver",
+      "likelihood": "categorical",
+      "tier": "half_noise",
+      "rows": 16,
+      "nll": {
+        "released": 2.039513657863432,
+        "l4-layers-1729": 1.7996409825204522,
+        "l4-layers-2718": 1.8066139947319935
+      }
+    },
+    {
+      "endpoint": "oliver_second_confirmation_rt_log_milliseconds",
+      "source": "oliver",
+      "likelihood": "gaussian",
+      "tier": "half_noise",
+      "rows": 16,
+      "nll": {
+        "released": 1.4347858056728893,
+        "l4-layers-1729": 1.368929647806509,
+        "l4-layers-2718": 1.3746253606357206
+      }
+    },
+    {
+      "endpoint": "oliver_second_definition_rt_log_milliseconds",
+      "source": "oliver",
+      "likelihood": "gaussian",
+      "tier": "clean_mean",
+      "rows": 16,
+      "nll": {
+        "released": 1.3978788831160291,
+        "l4-layers-1729": 1.3814968290906129,
+        "l4-layers-2718": 1.3771806298178597
+      }
+    },
+    {
+      "endpoint": "onestop_answer_choice",
+      "source": "onestop",
+      "likelihood": "choice",
+      "tier": "unknown",
+      "rows": 328,
+      "nll": {
+        "released": 1.3823152371985639,
+        "l4-layers-1729": 1.2791834442843504,
+        "l4-layers-2718": 1.2816995114887064
+      }
+    },
+    {
+      "endpoint": "onestop_rereading_first_read_correct",
+      "source": "onestop-rereading",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 88,
+      "nll": {
+        "released": 0.5485218731833131,
+        "l4-layers-1729": 0.5752216128638576,
+        "l4-layers-2718": 0.5716738704577081
+      }
+    },
+    {
+      "endpoint": "onestop_rereading_reread_correct",
+      "source": "onestop-rereading",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 88,
+      "nll": {
+        "released": 0.48619742338242483,
+        "l4-layers-1729": 0.4677406171501658,
+        "l4-layers-2718": 0.46817979649688735
+      }
+    },
+    {
+      "endpoint": "plaba_issue_set",
+      "source": "plaba",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 44,
+      "nll": {
+        "released": 2.720007590742132,
+        "l4-layers-1729": 1.9252731998871806,
+        "l4-layers-2718": 1.994974679120613
+      }
+    },
+    {
+      "endpoint": "plaba_open_book_accuracy",
+      "source": "plaba",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 64,
+      "nll": {
+        "released": 0.45740715882303257,
+        "l4-layers-1729": 0.3862140361877729,
+        "l4-layers-2718": 0.3910482481139384
+      }
+    },
+    {
+      "endpoint": "plaba_overall_perceived_understanding",
+      "source": "plaba",
+      "likelihood": "ordinal",
+      "tier": "mostly_noise",
+      "rows": 16,
+      "nll": {
+        "released": 1.6873536224211396,
+        "l4-layers-1729": 1.3844125505195723,
+        "l4-layers-2718": 1.3246312120090467
+      }
+    },
+    {
+      "endpoint": "plaba_overall_processing_ease",
+      "source": "plaba",
+      "likelihood": "ordinal",
+      "tier": "mostly_noise",
+      "rows": 16,
+      "nll": {
+        "released": 1.7014810074523055,
+        "l4-layers-1729": 1.387112211794781,
+        "l4-layers-2718": 1.3468649547321283
+      }
+    },
+    {
+      "endpoint": "plaba_perceived_understanding",
+      "source": "plaba",
+      "likelihood": "ordinal",
+      "tier": "half_noise",
+      "rows": 133,
+      "nll": {
+        "released": 1.403522539625781,
+        "l4-layers-1729": 1.2190548154495895,
+        "l4-layers-2718": 1.2337544944183172
+      }
+    },
+    {
+      "endpoint": "plaba_processing_ease",
+      "source": "plaba",
+      "likelihood": "ordinal",
+      "tier": "half_noise",
+      "rows": 133,
+      "nll": {
+        "released": 1.4462090944527208,
+        "l4-layers-1729": 1.2671097638456275,
+        "l4-layers-2718": 1.2855980244937713
+      }
+    },
+    {
+      "endpoint": "plaba_quiz_confidence",
+      "source": "plaba",
+      "likelihood": "ordinal",
+      "tier": "mostly_noise",
+      "rows": 64,
+      "nll": {
+        "released": 1.5344292034908218,
+        "l4-layers-1729": 1.3844770244800568,
+        "l4-layers-2718": 1.383713589903964
+      }
+    },
+    {
+      "endpoint": "plaba_quiz_effort",
+      "source": "plaba",
+      "likelihood": "ordinal",
+      "tier": "mostly_noise",
+      "rows": 64,
+      "nll": {
+        "released": 1.6717063364564322,
+        "l4-layers-1729": 1.6200195738753667,
+        "l4-layers-2718": 1.653746748757808
+      }
+    },
+    {
+      "endpoint": "race_answer_choice",
+      "source": "race",
+      "likelihood": "choice",
+      "tier": "unknown",
+      "rows": 367,
+      "nll": {
+        "released": 1.3373948263007116,
+        "l4-layers-1729": 0.847450925475239,
+        "l4-layers-2718": 0.8093278593869608
+      }
+    },
+    {
+      "endpoint": "rodger_paired_effectiveness",
+      "source": "rodger",
+      "likelihood": "paired_gaussian",
+      "tier": "clean_mean",
+      "rows": 301,
+      "nll": {
+        "released": 2.891432494604493,
+        "l4-layers-1729": 2.550995883114141,
+        "l4-layers-2718": 2.52517902262589
+      }
+    },
+    {
+      "endpoint": "rodger_paired_support",
+      "source": "rodger",
+      "likelihood": "paired_gaussian",
+      "tier": "clean_mean",
+      "rows": 301,
+      "nll": {
+        "released": 2.976239744894772,
+        "l4-layers-1729": 2.41877681764259,
+        "l4-layers-2718": 2.375074563520863
+      }
+    },
+    {
+      "endpoint": "scarecrow_retrospective_contradiction_mark_ordinal",
+      "source": "scarecrow",
+      "likelihood": "hurdle_ordinal",
+      "tier": "half_noise",
+      "rows": 22091,
+      "nll": {
+        "released": 0.06254002114070556,
+        "l4-layers-1729": 0.06438744987003411,
+        "l4-layers-2718": 0.06391205584001952
+      }
+    },
+    {
+      "endpoint": "studentannotations_comprehension_difficulty",
+      "source": "studentannotations",
+      "likelihood": "ordinal",
+      "tier": "mostly_noise",
+      "rows": 229,
+      "nll": {
+        "released": 1.3038990887481916,
+        "l4-layers-1729": 1.1937061095771953,
+        "l4-layers-2718": 1.2068278638036654
+      }
+    },
+    {
+      "endpoint": "textcomplexityde_complexity",
+      "source": "textcomplexityde",
+      "likelihood": "gaussian",
+      "tier": "agree",
+      "rows": 125,
+      "nll": {
+        "released": 1.4094639726930431,
+        "l4-layers-1729": 1.2725591491536368,
+        "l4-layers-2718": 1.2568942176697602
+      }
+    },
+    {
+      "endpoint": "textcomplexityde_lexical_difficulty",
+      "source": "textcomplexityde",
+      "likelihood": "gaussian",
+      "tier": "agree",
+      "rows": 125,
+      "nll": {
+        "released": 1.4163443751619618,
+        "l4-layers-1729": 1.3204640167771724,
+        "l4-layers-2718": 1.308507154327387
+      }
+    },
+    {
+      "endpoint": "textcomplexityde_understandability",
+      "source": "textcomplexityde",
+      "likelihood": "gaussian",
+      "tier": "agree",
+      "rows": 125,
+      "nll": {
+        "released": 1.3944787382141501,
+        "l4-layers-1729": 1.285578828711517,
+        "l4-layers-2718": 1.2738154080798005
+      }
+    },
+    {
+      "endpoint": "turkish_comprehension_correct",
+      "source": "turkish",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 395,
+      "nll": {
+        "released": 0.6854380127886823,
+        "l4-layers-1729": 0.6752888644736139,
+        "l4-layers-2718": 0.674841787615376
+      }
+    },
+    {
+      "endpoint": "turkish_sentence_comparison",
+      "source": "turkish",
+      "likelihood": "ordered_choice",
+      "tier": "unknown",
+      "rows": 307,
+      "nll": {
+        "released": 0.6824447904694644,
+        "l4-layers-1729": 0.6587982202763605,
+        "l4-layers-2718": 0.6650646150484033
+      }
+    },
+    {
+      "endpoint": "yadav_full_sentence_difficulty",
+      "source": "yadav",
+      "likelihood": "gaussian",
+      "tier": "agree",
+      "rows": 32,
+      "nll": {
+        "released": 1.5174529025830856,
+        "l4-layers-1729": 1.4082867799227108,
+        "l4-layers-2718": 1.2785713309989049
+      }
+    },
+    {
+      "endpoint": "yadav_paced_words_difficulty",
+      "source": "yadav",
+      "likelihood": "gaussian",
+      "tier": "agree",
+      "rows": 32,
+      "nll": {
+        "released": 1.4675732865930706,
+        "l4-layers-1729": 1.3005340542244188,
+        "l4-layers-2718": 1.2508715834175506
+      }
+    },
+    {
+      "endpoint": "zhan_reference_form",
+      "source": "zhan",
+      "likelihood": "categorical",
+      "tier": "mostly_noise",
+      "rows": 7,
+      "nll": {
+        "released": 0.9538801741557567,
+        "l4-layers-1729": 0.8363995332989864,
+        "l4-layers-2718": 0.8449961789111837
+      }
+    },
+    {
+      "endpoint": "zhan_remention",
+      "source": "zhan",
+      "likelihood": "categorical",
+      "tier": "agree",
+      "rows": 14,
+      "nll": {
+        "released": 0.6723693032682041,
+        "l4-layers-1729": 0.5611983305962444,
+        "l4-layers-2718": 0.5560705102614392
+      }
+    }
+  ]
+}

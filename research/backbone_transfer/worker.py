@@ -14,7 +14,17 @@ import traceback
 
 
 CHUNK_BYTES = 12 * 1024 * 1024
+FOURHOUR_PAIR = 'reading-validation-fourhour-token-pair'
+FOURHOUR_CANDIDATES = ('qwen4b', 'qwen')
+FOURHOUR_FILES = {'features.npz', 'coordinates.jsonl', 'causality.json'}
 EXTRACTIONS = {
+    'reading-validation-fourhour-token-features': ('research.reading_validation.fourhour_scale_extract', ()),
+    FOURHOUR_PAIR: ('research.reading_validation.fourhour_scale_extract', ()),
+    'reading-validation-human-surprisal': ('research.reading_validation.human_surprisal_l4', ()),
+    'reading-validation-human-surprisal-controls': ('research.reading_validation.human_surprisal_controls_l4', ()),
+    'reading-validation-human-surprisal-residual': ('research.reading_validation.human_surprisal_residual_l4', ()),
+    'reading-validation-clause-pool': ('research.reading_validation.clause_pool_l4', ()),
+    'reading-validation-writing-joint': ('research.reading_validation.writing_joint_l4', ()),
     'stops': ('research.backbone_transfer.extract', ('--targets', 'targets.jsonl')),
     'load-curve': ('research.semantic_tracking.load_curve_extract', ()),
     'expository-lora': ('research.expository_lora.run_l4', ()),
@@ -29,6 +39,7 @@ EXTRACTIONS = {
                                                                       '--settings', 'settings.json')),
     'portable-token-ui': ('research.token_readout.portable_live', ('--checkpoint', 'checkpoint.pt')),
     'adaptive-joint': ('research.adaptive_joint.fit', ('--settings', 'settings.json')),
+    'reader-agreement-joint': ('research.reader_agreement.train_l4', ('--settings', 'settings.json')),
     'reading-validation': ('research.reading_validation.identity_run_l4', ()),
     'reading-validation-memory': ('research.reading_validation.memory_l4', ()),
     'reading-validation-architecture': ('research.reading_validation.architecture_l4', ()),
@@ -92,12 +103,36 @@ def unpack(path, destination, expected):
                 raise ValueError(f'Model bundle checksum mismatch: {item.name}')
 
 
+def verify_fourhour_extraction(path, candidate, spec, plan):
+    seal = json.loads((path / 'seal.json').read_text(encoding='utf-8'))
+    if (seal['documents'] != plan['input_documents'] or seal['revision'] != spec['revision']
+            or seal['candidate'] != candidate or seal['gpu'] != 'NVIDIA L4'
+            or seal['tokenizer_sha256'] != spec['sha256']['tokenizer.json']
+            or seal['content_forward_per_document'] != 1 or seal['protocol_sha256'] != plan['protocol_sha256']
+            or seal['input_sha256'] != plan['payload_members_sha256']['stimuli.jsonl']
+            or seal['files_sha256'].keys() != FOURHOUR_FILES):
+        raise ValueError(f'Unexpected checkpoint, corpus or files for {candidate}')
+    for name, checksum in seal['files_sha256'].items():
+        if digest(path / name) != checksum:
+            raise ValueError(f'Invalid {candidate} feature digest for {name}')
+    return digest(path / 'seal.json')
+
+
 def archive_results(root, kind):
     artifact = root / 'results.tar.gz'
     files = [path for path in (root / 'extraction').rglob('*') if path.is_file()]
     names = {item.relative_to(root).as_posix() for item in files}
     required = {'seal.json', 'causality.json'}
-    if kind == 'expository-lora':
+    if kind == FOURHOUR_PAIR:
+        seal = json.loads((root / 'extraction' / 'seal.json').read_text(encoding='utf-8'))
+        completed = tuple(seal['completed_candidates'])
+        if completed not in (FOURHOUR_CANDIDATES, FOURHOUR_CANDIDATES[:1]):
+            raise ValueError('Invalid paired extraction candidate inventory')
+        required = {'seal.json', *(f'{candidate}/{name}' for candidate in completed
+                                   for name in FOURHOUR_FILES | {'seal.json'})}
+        if names != {f'extraction/{name}' for name in required}:
+            raise ValueError('Paired extraction contains an unexpected result file')
+    elif kind == 'expository-lora':
         required.update(('predictions.jsonl', 'convergence.json', 'checkpoints.npz'))
     elif kind == 'union-training':
         required.update(('heads.npz', 'predictions.npz', 'fitting.json', 'extraction.json', 'development-effects.json'))
@@ -120,6 +155,15 @@ def archive_results(root, kind):
                 required.update(f'{mode}-{seed}/{name}' for name in ('curve.pt', 'adapter_weight.npy', 'heads.npz',
                                                                      'fitting.json', 'predictions.npz',
                                                                      'token-forecast.json'))
+    elif kind == 'reader-agreement-joint':
+        settings = json.loads((root / 'settings.json').read_text(encoding='utf-8'))
+        if 'frozen' in settings.get('phases', ['frozen', 'adapt']):
+            for arm, spec in settings['arms'].items():
+                if not spec.get('optional'):
+                    required.update(f'{arm}-{seed}/{name}' for seed in spec['seeds']
+                                    for name in ('predictions.npz', 'fitting.json', 'reader.pt'))
+        else:
+            required.update(f'adapted/{name}' for name in ('predictions.npz', 'fitting.json', 'adapted.pt'))
     elif kind not in ('observation-formal-stops', 'reading-validation') and not (
         kind in EXTRACTIONS and kind.startswith('reading-validation-')
     ):
@@ -169,6 +213,7 @@ def run(root, seconds, payload_sha256, worker_sha256):
     try:
         unpack(root.with_suffix('.tar.gz'), root, plan['payload_members_sha256'])
         registry = json.loads((root / 'research/backbone_transfer/models.json').read_text(encoding='utf-8'))
+        kind = plan['extraction_kind']
         if plan['extraction_kind'] in ('reading-validation-t5','reading-validation-t5-adapter','reading-validation-t5-decision'):
             if plan['candidate']!='t5' or plan['model']!='google-t5/t5-large':
                 raise ValueError('Unexpected noncausal external comparison')
@@ -179,6 +224,11 @@ def run(root, seconds, payload_sha256, worker_sha256):
             version = registry['transformers']
         else:
             version = registry['models'][plan['candidate']].get('transformers', registry['transformers'])
+        if kind == FOURHOUR_PAIR:
+            if (tuple(plan['paired_candidates']) != FOURHOUR_CANDIDATES or plan['candidate'] != FOURHOUR_CANDIDATES[0]
+                    or any(registry['models'][candidate].get('transformers', registry['transformers']) != version
+                           for candidate in FOURHOUR_CANDIDATES)):
+                raise ValueError('The paired L4 job requires the registered candidates and a common Transformers version')
         update('dependencies')
         dependencies = [f'transformers=={version}', 'accelerate==1.13.0']
         if plan['extraction_kind'] in ('token-readout-ui', 'portable-token-ui'):
@@ -186,8 +236,11 @@ def run(root, seconds, payload_sha256, worker_sha256):
         if plan['candidate'] in ('t5', 'seahorse'):
             dependencies.append('sentencepiece==0.2.1')
         invoke('-m', 'pip', 'install', '--quiet', *dependencies)
-        update('model-download')
-        invoke('-c', '''import json
+
+        def extract(candidate, target):
+            suffix = f'-{candidate}' if kind == FOURHOUR_PAIR else ''
+            update('model-download' + suffix)
+            invoke('-c', '''import json
 from pathlib import Path
 import sys
 from huggingface_hub import snapshot_download
@@ -203,16 +256,39 @@ else:
 location = snapshot_download(repo_id=spec['repo'], revision=spec['revision'], allow_patterns=spec['files'],
                              max_workers=6, token=False)
 Path('snapshot-path.txt').write_text(location, encoding='utf-8')
-''', plan['candidate'])
-        snapshot = (root / 'snapshot-path.txt').read_text(encoding='utf-8')
-        update('extraction')
-        module, extra = EXTRACTIONS[plan['extraction_kind']]
-        stimuli = 'token/stimuli.jsonl' if plan['extraction_kind'] == 'adaptive-joint' else 'stimuli.jsonl'
-        invoke('-m', module, '--candidate', plan['candidate'], '--model', snapshot,
-               '--stimuli', stimuli, '--output', 'extraction',
-               '--protocol-sha256', plan['protocol_sha256'], *extra)
+''', candidate)
+            snapshot = (root / 'snapshot-path.txt').read_text(encoding='utf-8')
+            update('extraction' + suffix)
+            module, extra = EXTRACTIONS[kind]
+            stimuli = 'token/stimuli.jsonl' if kind == 'adaptive-joint' else 'stimuli.jsonl'
+            invoke('-m', module, '--candidate', candidate, '--model', snapshot,
+                   '--stimuli', stimuli, '--output', target, '--protocol-sha256', plan['protocol_sha256'], *extra)
+
+        if kind == FOURHOUR_PAIR:
+            seals, second_arm_error = {}, None
+            for candidate in FOURHOUR_CANDIDATES:
+                target = f'extraction/{candidate}'
+                try:
+                    extract(candidate, target)
+                except (subprocess.CalledProcessError, subprocess.TimeoutExpired, TimeoutError) as error:
+                    if not seals or (root / target).exists():
+                        raise
+                    with (root / 'worker.log').open('a', encoding='utf-8') as log:
+                        traceback.print_exc(file=log)
+                    second_arm_error = type(error).__name__
+                    break
+                seals[candidate] = verify_fourhour_extraction(root / target, candidate,
+                                                            registry['models'][candidate], plan)
+            write_json(root / 'extraction' / 'seal.json', {
+                'protocol_sha256': plan['protocol_sha256'],
+                'input_sha256': plan['payload_members_sha256']['stimuli.jsonl'],
+                'paired_candidates': list(FOURHOUR_CANDIDATES), 'completed_candidates': list(seals),
+                'candidate_seals_sha256': seals, 'second_arm_error': second_arm_error,
+            })
+        else:
+            extract(plan['candidate'], 'extraction')
         update('archive')
-        status['result'] = archive_results(root, plan['extraction_kind'])
+        status['result'] = archive_results(root, kind)
         status['finished'] = True
         update('finished')
     except BaseException as error:

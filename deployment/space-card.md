@@ -1,5 +1,5 @@
 ---
-title: CogLLM Writing Review
+title: CogLLM Reader
 emoji: 📖
 colorFrom: green
 colorTo: blue
@@ -8,7 +8,7 @@ sdk_version: 6.17.3
 python_version: "3.12"
 app_file: app.py
 suggested_hardware: cpu-basic
-short_description: See which words and sentence connections may slow a reader
+short_description: Estimate how groups of readers respond to an English passage
 license: mit
 models:
   - __MODEL_ID__
@@ -17,10 +17,10 @@ preload_from_hub:
   - Qwen/Qwen3.5-2B __BASE_FILES__ __BASE_REVISION__
 ---
 
-# CogLLM Writing Review
+# CogLLM Reader
 
-Paste a short English passage and select **Review draft**. The background color estimates the reading ease of each completed sentence. Underlines mark wording that may need explanation. A dashed outline flags a sentence whose connection to the preceding text deserves a second look. The experimental token curves are available under the marked draft.
+Paste an English passage and select **Analyze**. Underlines show which words native or non-native readers would mark as hard. Shading shows at which sentence a reader would first say that something does not fit, or how long a reader would take to read and judge each sentence. The cards above the text give the ease of the whole passage.
 
-This Space accepts up to 512 model tokens per passage and processes one passage at a time on CPU. The first analysis after a restart may take longer. All scores for a passage share one causal forward through Qwen3.5-2B.
+Each estimate repeats a measurement from a published reading study, on that study's scale, and describes a group of readers rather than one person. The model card gives the studies, how closely each estimate followed held-out readers, and the limits. [CogLLM model card](https://huggingface.co/__MODEL_ID__/blob/__MODEL_REVISION__/README.md)
 
-The reading-ease and wording heads learned from readers of biomedical texts. The connection head learned from readers marking short stories and detected fewer breaks when applied to student essays. Individual confusion, understanding and moment of resolution remain unverified. The model card describes the observed human outcomes and the held-out evaluations. [CogLLM model card](https://huggingface.co/__MODEL_ID__/blob/__MODEL_REVISION__/README.md)
+This Space accepts up to 512 model tokens per passage and processes one passage at a time on CPU. All estimates for a passage share one causal pass through Qwen3.5-2B.

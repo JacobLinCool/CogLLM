@@ -1,0 +1,131 @@
+{
+  "depths": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "development_rows_used_for_fitting_or_selection": false,
+  "documents": 27167,
+  "files_sha256": {
+    "causality.json": "915a09f56026d07bc24b17214732a89a4fe152c0292fc6fdccfcd2ea25f742b5",
+    "layers-reliability-1729/fitting.json": "613b7581e98f03ce95de15d1eec3c7be2de1e380b790b889996162cb97d9b11a",
+    "layers-reliability-1729/predictions.npz": "525cbca9e40a19504f259f7acb1af9c128317f37f69e0712f31b7cb113d5a8ec",
+    "layers-reliability-1729/reader.pt": "028d65c7efe127d422a5b1d35cb3bcc436cb7447ceb80535e122eaa225e7318f",
+    "layers-reliability-2718/fitting.json": "0eff7775eecab889417184be28be4913f99837112f52f4c1a1e432d1f21e5f34",
+    "layers-reliability-2718/predictions.npz": "47a5ee9846ce5609cf8fc2c7c63a0e2640711ca30f636039877d69c2c1e7c760",
+    "layers-reliability-2718/reader.pt": "71b4c27132f5db7468c42cc76b65874b73d7ce344b314f66d25382ac3d2ed6c8",
+    "layers-tokens-reliability-1729/fitting.json": "40d13b611a529fe9c777a40fbd58b0072a93ff41a3a686a0b33b15509b9d0c77",
+    "layers-tokens-reliability-1729/predictions.npz": "1c191442666923bc746b89e0f6c8468d7b67259ec4063dcfeadb3cb7fe6d13ba",
+    "layers-tokens-reliability-1729/reader.pt": "b79b8cc982ad3dd6405d252f32663e32a35eaeef41874e655d53196368de2e7c",
+    "layers-tokens-reliability-2718/fitting.json": "6cdd11b06e6de5ab5ad93712427b47e25ddfbcb5fe39213fc2899f1d82b6bf87",
+    "layers-tokens-reliability-2718/predictions.npz": "19dc2aa65829660fa5f12d4c2cb4fd534d409159b42e7aec9941f9781af47b25",
+    "layers-tokens-reliability-2718/reader.pt": "e9fa1e99e6a8cc36ba69c6fa73c3feed96a0ffa60bc0cfe902a8cf8197374631",
+    "wide-reliability-1729/fitting.json": "44034ee5124f170b0e16113897d9fc4f5b60e986403abcbb1a3fc064d7c3773f",
+    "wide-reliability-1729/predictions.npz": "f0bcc03874bc21346076d95518acee78e887c065c4bfb8a31f6d66fb0870d6e8",
+    "wide-reliability-1729/reader.pt": "c1063c7bdafdf273b3ac68d8f04b4df930990dc0f2a20008090023379f6987b8",
+    "wide-tokens-reliability-1729/fitting.json": "c5501818c947267bb97b1a0e3b7fb1a7c399365ceb2d4690322120c98d96347b",
+    "wide-tokens-reliability-1729/predictions.npz": "7596e57cba65c3b523abde6fe3c4af7ce29e49697495ab40aec3c6868f1eaf71",
+    "wide-tokens-reliability-1729/reader.pt": "098d663793aea3aacfb474ff603eb2b5d161dffed3bcf5b1f4dd356b2a00b09b",
+    "wide-tokens-reliability-2718/fitting.json": "59941ebdce7758b65df86bcfe0749ed679a28de32e1996d9b389fa46f8465356",
+    "wide-tokens-reliability-2718/predictions.npz": "27feaae002ca20d270ac0422bdc1f03d9f4052c0237f25af3b7a1903e0b28d65",
+    "wide-tokens-reliability-2718/reader.pt": "e1625a4f9c380b921fadf71eb8b08c23c53dacfeb66c64f46a8a91a9c1720462"
+  },
+  "gpu": "NVIDIA L4",
+  "index_sha256": "67dfe1912d6544a010caf9262564f1c1a6a38526bc1093ed7fe0b9911fb35d78",
+  "positions": 164220,
+  "precision": "float32 backbone and readers; cached states stored as bfloat16",
+  "protocol_sha256": "b864c9830c272a81ce8829610c6b266cbc608c61ba8c2c510e05221e04875ec3",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "seconds": 4219.060989005,
+  "settings": {
+    "adapt": {
+      "accumulate": 4,
+      "alpha": 16,
+      "clip": 1.0,
+      "documents": 64,
+      "epochs": 3,
+      "lr": 0.0001,
+      "rank": 8,
+      "reader_lr": 0.0001,
+      "seconds": 4800,
+      "seed": 1729,
+      "start_arm": "layers-reliability",
+      "start_seed": 1729,
+      "tokens": 2048,
+      "warmup": 20,
+      "weight_decay": 0.01
+    },
+    "arms": {
+      "layers-reliability": {
+        "depths": "all",
+        "seeds": [
+          1729,
+          2718
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      },
+      "layers-tokens-reliability": {
+        "depths": "all+tokens",
+        "optional": true,
+        "seeds": [
+          1729,
+          2718
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      },
+      "wide-reliability": {
+        "depths": "final",
+        "optional": true,
+        "seeds": [
+          1729
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      },
+      "wide-tokens-reliability": {
+        "depths": "final+tokens",
+        "optional": true,
+        "seeds": [
+          1729,
+          2718
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      }
+    },
+    "budget_seconds": 5400,
+    "closing_seconds": 2400,
+    "depths": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "fit": {
+      "batch": 128,
+      "check_every": 100,
+      "dropout": 0.6,
+      "floor": 0.1,
+      "head_weight_decay": 4.0,
+      "input_dropout": 0.5,
+      "lr": 0.001,
+      "min_validation_families": 5,
+      "patience": 10,
+      "steps": 4000,
+      "validation_folds": 5,
+      "weight_decay": 1.0,
+      "width": 64
+    },
+    "phases": [
+      "frozen"
+    ],
+    "read_documents": 128,
+    "read_tokens": 6000
+  },
+  "stimuli_sha256": "498b2caf6cb53173edd4a473b8e9c20ca21830fc066ba52760cecc08c88e0e40",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.17.0"
+}

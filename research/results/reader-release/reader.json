@@ -1,0 +1,1924 @@
+{
+  "backbone": {
+    "files": {
+      "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+      "model.safetensors-00001-of-00001.safetensors": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+      "model.safetensors.index.json": "aca8afed9da75b0f050b408d270766fd77627f1af401e240f61c3b47d0db02f9",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+    },
+    "precision": "float32; states rounded to bfloat16 before the projection, as in training",
+    "repo_id": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+  },
+  "depths": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "endpoints": {
+    "ambistory_joint": {
+      "agreement": 0.5063044692418451,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9145037304877054,
+        "attained": 0.47666077197000145,
+        "correlation": 0.4359080541437158,
+        "counted": true,
+        "families": 71,
+        "units": 804
+      },
+      "labels": [
+        "1|0",
+        "1|1",
+        "2|0",
+        "2|1",
+        "3|0",
+        "3|1",
+        "4|0",
+        "4|1",
+        "5|0",
+        "5|1"
+      ],
+      "likelihood": "ordinal_binary",
+      "readers_per_unit": 5.0,
+      "reliability": 0.8374364374628355,
+      "source": "ambistory",
+      "spread": 1.0,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "blott_2021_sentence_end_sense": {
+      "agreement": 0.5078950493289449,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.973043344992694,
+        "attained": 0.6327221951386756,
+        "correlation": 0.6156661212088569,
+        "counted": true,
+        "families": 12,
+        "units": 48
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 24.0,
+      "reliability": 0.9611953153612431,
+      "source": "blott",
+      "spread": 1.0,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "blott_2023_sense_response_log_milliseconds": {
+      "agreement": 0.04353165704509189,
+      "center": 6.69981845952033,
+      "development": {
+        "attainable": 0.7896209943295361,
+        "attained": 0.10319453088997325,
+        "correlation": 0.08148456809071071,
+        "counted": true,
+        "families": 6,
+        "units": 12
+      },
+      "labels": [
+        "blott_2023_sense_response_log_milliseconds"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 35.0,
+      "reliability": 0.6193804446767328,
+      "source": "blott",
+      "spread": 0.5365319718023914,
+      "tier": "half_noise",
+      "training_stops": "point"
+    },
+    "blott_2023_sentence_end_sense": {
+      "agreement": 0.21252218523231906,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9583026601113074,
+        "attained": 0.9010179573642959,
+        "correlation": 0.8634479053502613,
+        "counted": true,
+        "families": 6,
+        "units": 12
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 35.0,
+      "reliability": 0.9063725741198458,
+      "source": "blott",
+      "spread": 1.0,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "clear_excerpt_easiness": {
+      "agreement": null,
+      "center": -0.6657663952791563,
+      "development": {
+        "attainable": 0.8504203740162682,
+        "attained": 0.8300085635444865,
+        "correlation": 0.7058561930462077,
+        "counted": true,
+        "families": 200,
+        "units": 204
+      },
+      "fitting_quantiles": [
+        -3.549190203,
+        -3.13647417835,
+        -2.9168411833000003,
+        -2.68978044255,
+        -2.5361436100000003,
+        -2.44691771,
+        -2.2953686247,
+        -2.2473221905,
+        -2.196587123,
+        -2.13981508405,
+        -2.1108582145000003,
+        -2.0779983662,
+        -1.9842931706,
+        -1.91410333035,
+        -1.8776072441,
+        -1.83977194675,
+        -1.8053200839999999,
+        -1.7695829316999998,
+        -1.7211952168,
+        -1.68069169485,
+        -1.652496145,
+        -1.5895261906,
+        -1.5614816883,
+        -1.5048729299499999,
+        -1.4741160466,
+        -1.42850884075,
+        -1.3965131391999999,
+        -1.3578258564499996,
+        -1.3371577497999996,
+        -1.2593512112000003,
+        -1.2059979295,
+        -1.1449806980999997,
+        -1.1136265112,
+        -1.06865974235,
+        -1.0407506274,
+        -0.98094037125,
+        -0.94865152,
+        -0.92861443385,
+        -0.9027133449,
+        -0.8750277265,
+        -0.842188983,
+        -0.8102054483,
+        -0.7807410846000002,
+        -0.7505855298000002,
+        -0.7216582166000001,
+        -0.70140892975,
+        -0.6732934722,
+        -0.6538590679999999,
+        -0.6347355444,
+        -0.6140967793,
+        -0.58456862,
+        -0.5671765975999999,
+        -0.5524925023999999,
+        -0.53552279315,
+        -0.5153211966999999,
+        -0.4660314147499999,
+        -0.4251693043999999,
+        -0.38691301055,
+        -0.3570463687000001,
+        -0.3199931136,
+        -0.291865363,
+        -0.27698704365,
+        -0.2545602901,
+        -0.21737234595000005,
+        -0.19522179779999996,
+        -0.1677188,
+        -0.1220241537999998,
+        -0.10128947694999998,
+        -0.08023145519999976,
+        -0.05530319939999992,
+        -0.025114960999999998,
+        0.004417389849999884,
+        0.02438029920000011,
+        0.05352480665,
+        0.09081509320000053,
+        0.11291303650000001,
+        0.1332156839999998,
+        0.1683283360000001,
+        0.1890285087999999,
+        0.2271521413500003,
+        0.263195041,
+        0.30075657715,
+        0.3244578621000001,
+        0.3557903941000001,
+        0.3806162889999993,
+        0.42292922975,
+        0.44815013459999925,
+        0.48945076715000013,
+        0.5429394812,
+        0.5732518873500001,
+        0.6196624285000001,
+        0.6566306178500003,
+        0.7099557750000004,
+        0.7743509798500013,
+        0.8556746446000003,
+        0.8991457995000001,
+        0.980462566199998,
+        1.0606326409500002,
+        1.1919123730999994,
+        1.3776396619500004,
+        1.711389827
+      ],
+      "labels": [
+        "clear_excerpt_easiness"
+      ],
+      "likelihood": "known_error_gaussian",
+      "readers_per_unit": null,
+      "reliability": 0.7641460016894909,
+      "source": "clear",
+      "spread": 1.0361226242494461,
+      "stops": "passage_end",
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "complex_word_difficulty": {
+      "agreement": null,
+      "center": 0.3201769179099236,
+      "development": {
+        "attainable": null,
+        "attained": null,
+        "correlation": 0.7218845199334631,
+        "counted": false,
+        "families": 1833,
+        "units": 2037
+      },
+      "labels": [
+        "complex_word_difficulty"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 1.0,
+      "reliability": null,
+      "source": "complex",
+      "spread": 0.1423268878966317,
+      "tier": "unknown",
+      "training_stops": "target_and_document_end"
+    },
+    "context_first_readback": {
+      "agreement": 0.3452401581663272,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9959137542656654,
+        "attained": 0.9582075690307508,
+        "correlation": 0.9542920974391917,
+        "counted": true,
+        "families": 7,
+        "units": 494
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 44.0,
+      "reliability": 0.992914802292231,
+      "source": "context-readback",
+      "spread": 1.0,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "currie_end_coherence_report": {
+      "agreement": 0.13121121440130057,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9769304586904224,
+        "attained": 0.9515832406225061,
+        "correlation": 0.9296306517434635,
+        "counted": true,
+        "families": 4,
+        "units": 8
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 89.0,
+      "reliability": 0.930370863185124,
+      "source": "currie",
+      "spread": 1.0,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "cwi_native_marked": {
+      "agreement": 0.34280703711373434,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9335180141432274,
+        "attained": 0.7535898260122358,
+        "correlation": 0.7034896778574826,
+        "counted": true,
+        "families": 7,
+        "units": 1548
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 10.0,
+      "reliability": 0.8733221300010823,
+      "source": "cwi",
+      "spread": 1.0,
+      "stops": "word_and_passage_end",
+      "tier": "agree",
+      "training_stops": "target_and_document_end"
+    },
+    "cwi_nonnative_marked": {
+      "agreement": 0.30364121094387336,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9256931096222195,
+        "attained": 0.7513137926846591,
+        "correlation": 0.6954860010523257,
+        "counted": true,
+        "families": 7,
+        "units": 1548
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 10.0,
+      "reliability": 0.8513755090114514,
+      "source": "cwi",
+      "spread": 1.0,
+      "stops": "word_and_passage_end",
+      "tier": "agree",
+      "training_stops": "target_and_document_end"
+    },
+    "czech_exp2_qcor": {
+      "agreement": 0.025830106444496168,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.48018149991850323,
+        "attained": 0.29514061255132046,
+        "correlation": 0.14172106202175888,
+        "counted": true,
+        "families": 9,
+        "units": 36
+      },
+      "labels": [
+        "no",
+        "yes",
+        "unsure"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 14.5,
+      "reliability": 0.2552744843102222,
+      "source": "czech",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "czech_exp2_qmis": {
+      "agreement": 0.08112740215490126,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.7153280607419231,
+        "attained": 0.2952866572446844,
+        "correlation": 0.211226831889805,
+        "counted": true,
+        "families": 9,
+        "units": 36
+      },
+      "labels": [
+        "no",
+        "yes",
+        "unsure"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 14.5,
+      "reliability": 0.5301699687320021,
+      "source": "czech",
+      "spread": 1.0,
+      "tier": "half_noise",
+      "training_stops": "point"
+    },
+    "czech_exp2_qpos": {
+      "agreement": 0.03908243404983524,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.5922878415411199,
+        "attained": -0.34555895838854406,
+        "correlation": -0.20467036958914844,
+        "counted": true,
+        "families": 9,
+        "units": 36
+      },
+      "labels": [
+        "no",
+        "yes",
+        "unsure"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 14.5,
+      "reliability": 0.3312517142646422,
+      "source": "czech",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "czech_exp3_qcor": {
+      "agreement": 0.024058115630265796,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.5961818887369988,
+        "attained": -0.14072870774019955,
+        "correlation": -0.08389990678006927,
+        "counted": true,
+        "families": 9,
+        "units": 36
+      },
+      "labels": [
+        "no",
+        "yes",
+        "unsure"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 12.5,
+      "reliability": 0.2495638674672874,
+      "source": "czech",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "czech_exp3_qmis": {
+      "agreement": 0.07575703508624242,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.7131721535206651,
+        "attained": 0.12899361322737488,
+        "correlation": 0.0919946529357787,
+        "counted": true,
+        "families": 9,
+        "units": 36
+      },
+      "labels": [
+        "no",
+        "yes",
+        "unsure"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 12.5,
+      "reliability": 0.4995751912576516,
+      "source": "czech",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "czech_exp3_qpos": {
+      "agreement": 0.041671492389387985,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.22026339231858674,
+        "attained": null,
+        "correlation": -0.10823550920692715,
+        "counted": false,
+        "families": 9,
+        "units": 36
+      },
+      "labels": [
+        "no",
+        "yes",
+        "unsure"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 12.5,
+      "reliability": 0.3773238738437434,
+      "source": "czech",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "first_readback_end_acceptability": {
+      "agreement": 0.2061385929103799,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9762543254731505,
+        "attained": 0.2527525770253862,
+        "correlation": 0.24675079659551893,
+        "counted": true,
+        "families": 4,
+        "units": 8
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 43.5,
+      "reliability": 0.9192946985093213,
+      "source": "first-readback",
+      "spread": 1.0,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "first_readback_risk": {
+      "agreement": 0.25434016603439885,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9813112773641347,
+        "attained": 0.8878937189252597,
+        "correlation": 0.8713001194821386,
+        "counted": true,
+        "families": 16,
+        "units": 415
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 19.0,
+      "reliability": 0.9678831046534478,
+      "source": "first-readback",
+      "spread": 1.0,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "frick_after_first_report": {
+      "agreement": 0.13470376405133316,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.6437379511349469,
+        "attained": 0.2954100937441563,
+        "correlation": 0.19016668849144575,
+        "counted": true,
+        "families": 4,
+        "units": 95
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 4.0,
+      "reliability": 0.25080296455030054,
+      "source": "frick",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "frick_first_report": {
+      "agreement": 0.35484844017611544,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9679878470982988,
+        "attained": 0.6299744523539783,
+        "correlation": 0.6098076138610573,
+        "counted": true,
+        "families": 4,
+        "units": 118
+      },
+      "labels": [],
+      "likelihood": "first_event",
+      "readers_per_unit": 39.0,
+      "reliability": 0.9517752119315717,
+      "source": "frick",
+      "spread": 1.0,
+      "stops": "sentence_path",
+      "tier": "agree",
+      "training_stops": "trajectory"
+    },
+    "frick_log_keypress_seconds": {
+      "agreement": 0.15938531426530056,
+      "center": 0.7005045403674266,
+      "development": {
+        "attainable": 0.9486420420031338,
+        "attained": 0.779793323569075,
+        "correlation": 0.7397447308109778,
+        "counted": true,
+        "families": 4,
+        "units": 118
+      },
+      "labels": [
+        "frick_log_keypress_seconds"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 40.0,
+      "reliability": 0.8929112503223166,
+      "source": "frick",
+      "spread": 0.7411879123068564,
+      "stops": "sentence",
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "kerwer_comprehensibility": {
+      "agreement": 0.2613365873243845,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9844894147561432,
+        "attained": 0.7530517952262047,
+        "correlation": 0.7413715211633092,
+        "counted": false,
+        "families": 2,
+        "units": 6
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 55.0,
+      "reliability": 0.9515902095847796,
+      "source": "kerwer",
+      "spread": 1.0,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "kerwer_confusion": {
+      "agreement": 0.17680993839696807,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9572939921754432,
+        "attained": 0.5008509652238512,
+        "correlation": 0.47946161998406456,
+        "counted": false,
+        "families": 2,
+        "units": 6
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 55.0,
+      "reliability": 0.9174402154746236,
+      "source": "kerwer",
+      "spread": 1.0,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "kerwer_frustration": {
+      "agreement": 0.06989663502929568,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.8693857364062764,
+        "attained": 0.07534659657082242,
+        "correlation": 0.06550525634543107,
+        "counted": false,
+        "families": 2,
+        "units": 6
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 55.0,
+      "reliability": 0.7810819157004415,
+      "source": "kerwer",
+      "spread": 1.0,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "oliver_first_confirmation_rt_log_milliseconds": {
+      "agreement": 0.07153998522554308,
+      "center": 7.645827335272204,
+      "development": {
+        "attainable": 0.6966331535225999,
+        "attained": 0.13082280700504795,
+        "correlation": 0.09113550459660504,
+        "counted": true,
+        "families": 8,
+        "units": 16
+      },
+      "labels": [
+        "oliver_first_confirmation_rt_log_milliseconds"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 26.0,
+      "reliability": 0.6670395776376475,
+      "source": "oliver",
+      "spread": 0.533571763387975,
+      "tier": "half_noise",
+      "training_stops": "point"
+    },
+    "oliver_first_definition_rt_log_milliseconds": {
+      "agreement": 0.1546961700970009,
+      "center": 9.048114445206002,
+      "development": {
+        "attainable": 0.8976804833771113,
+        "attained": 0.5105415906563521,
+        "correlation": 0.45830322188451345,
+        "counted": true,
+        "families": 8,
+        "units": 16
+      },
+      "labels": [
+        "oliver_first_definition_rt_log_milliseconds"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 26.0,
+      "reliability": 0.826333752845478,
+      "source": "oliver",
+      "spread": 0.5323115238661746,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "oliver_first_delay_rt_log_milliseconds": {
+      "agreement": 0.0,
+      "center": 8.752975212866978,
+      "development": {
+        "attainable": 0.10694766980257257,
+        "attained": null,
+        "correlation": -0.07763552228805248,
+        "counted": false,
+        "families": 8,
+        "units": 14
+      },
+      "labels": [
+        "oliver_first_delay_rt_log_milliseconds"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 3.0,
+      "reliability": 0.0,
+      "source": "oliver",
+      "spread": 0.5985985956755249,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "oliver_retest_initial_state": {
+      "agreement": 0.12174687852069103,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.8904363286161223,
+        "attained": 0.467741636966817,
+        "correlation": 0.41649414596162765,
+        "counted": true,
+        "families": 8,
+        "units": 16
+      },
+      "labels": [
+        "know",
+        "dont_know",
+        "tot"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 26.0,
+      "reliability": 0.7804827686420072,
+      "source": "oliver",
+      "spread": 1.0,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "oliver_retest_target_confirmation": {
+      "agreement": 0.15834210067500584,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.9299305455446398,
+        "attained": 0.6795739874086042,
+        "correlation": 0.6319566088488295,
+        "counted": true,
+        "families": 8,
+        "units": 16
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 26.0,
+      "reliability": 0.8294621483521354,
+      "source": "oliver",
+      "spread": 1.0,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "oliver_retrieval_protocol_path": {
+      "agreement": 0.09542337178388682,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.8938531209170862,
+        "attained": 0.3182912593653122,
+        "correlation": 0.2845056355443141,
+        "counted": true,
+        "families": 8,
+        "units": 16
+      },
+      "labels": [
+        "know|delay_None|confirmation_False",
+        "know|delay_None|confirmation_True",
+        "dont_know|delay_False|confirmation_False",
+        "dont_know|delay_False|confirmation_True",
+        "dont_know|delay_True|confirmation_False",
+        "dont_know|delay_True|confirmation_True",
+        "tot|delay_False|confirmation_False",
+        "tot|delay_False|confirmation_True",
+        "tot|delay_True|confirmation_False",
+        "tot|delay_True|confirmation_True"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 26.0,
+      "reliability": 0.7328152101663316,
+      "source": "oliver",
+      "spread": 1.0,
+      "tier": "half_noise",
+      "training_stops": "point"
+    },
+    "oliver_second_confirmation_rt_log_milliseconds": {
+      "agreement": 0.09433728251328474,
+      "center": 7.215944221144352,
+      "development": {
+        "attainable": 0.8818233603013402,
+        "attained": 0.665847191390496,
+        "correlation": 0.5871596077591767,
+        "counted": true,
+        "families": 8,
+        "units": 16
+      },
+      "labels": [
+        "oliver_second_confirmation_rt_log_milliseconds"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 26.0,
+      "reliability": 0.7305030566111598,
+      "source": "oliver",
+      "spread": 0.5532445805059649,
+      "tier": "half_noise",
+      "training_stops": "point"
+    },
+    "oliver_second_definition_rt_log_milliseconds": {
+      "agreement": 0.1476706556378749,
+      "center": 8.441996894467676,
+      "development": {
+        "attainable": 0.8525021984157684,
+        "attained": 0.4874851156183642,
+        "correlation": 0.4155821327596205,
+        "counted": true,
+        "families": 8,
+        "units": 16
+      },
+      "labels": [
+        "oliver_second_definition_rt_log_milliseconds"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 26.0,
+      "reliability": 0.8168966598247408,
+      "source": "oliver",
+      "spread": 0.5724981030499342,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "onestop_answer_choice": {
+      "agreement": null,
+      "center": 0.0,
+      "development": {
+        "attainable": null,
+        "attained": null,
+        "correlation": 0.11959415960939886,
+        "counted": false,
+        "families": 4,
+        "units": 328
+      },
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "likelihood": "choice",
+      "readers_per_unit": 1.0,
+      "reliability": null,
+      "source": "onestop",
+      "spread": 1.0,
+      "tier": "unknown",
+      "training_stops": "point"
+    },
+    "onestop_rereading_first_read_correct": {
+      "agreement": 0.05568498331948689,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.6520287782631242,
+        "attained": -0.05752279798058122,
+        "correlation": -0.03750651968955488,
+        "counted": true,
+        "families": 7,
+        "units": 88
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 6.0,
+      "reliability": 0.27106328828838017,
+      "source": "onestop-rereading",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "onestop_rereading_reread_correct": {
+      "agreement": 0.06549677440757828,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.33270553840520506,
+        "attained": 0.6288218641687521,
+        "correlation": 0.20921251687922937,
+        "counted": true,
+        "families": 7,
+        "units": 88
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 6.0,
+      "reliability": 0.199238044732318,
+      "source": "onestop-rereading",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "plaba_issue_set": {
+      "agreement": 0.21898716845317268,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.46727026790496057,
+        "attained": 0.9076408799677174,
+        "correlation": 0.4241135971440094,
+        "counted": false,
+        "families": 3,
+        "units": 44
+      },
+      "labels": [
+        [],
+        [
+          "awkward_wordy_vague"
+        ],
+        [
+          "other"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other"
+        ],
+        [
+          "too_dense"
+        ],
+        [
+          "awkward_wordy_vague",
+          "too_dense"
+        ],
+        [
+          "other",
+          "too_dense"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "too_dense"
+        ],
+        [
+          "unclear_reference"
+        ],
+        [
+          "awkward_wordy_vague",
+          "unclear_reference"
+        ],
+        [
+          "other",
+          "unclear_reference"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "unclear_reference"
+        ],
+        [
+          "too_dense",
+          "unclear_reference"
+        ],
+        [
+          "awkward_wordy_vague",
+          "too_dense",
+          "unclear_reference"
+        ],
+        [
+          "other",
+          "too_dense",
+          "unclear_reference"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "too_dense",
+          "unclear_reference"
+        ],
+        [
+          "unclear_takeaway"
+        ],
+        [
+          "awkward_wordy_vague",
+          "unclear_takeaway"
+        ],
+        [
+          "other",
+          "unclear_takeaway"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "unclear_takeaway"
+        ],
+        [
+          "too_dense",
+          "unclear_takeaway"
+        ],
+        [
+          "awkward_wordy_vague",
+          "too_dense",
+          "unclear_takeaway"
+        ],
+        [
+          "other",
+          "too_dense",
+          "unclear_takeaway"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "too_dense",
+          "unclear_takeaway"
+        ],
+        [
+          "unclear_reference",
+          "unclear_takeaway"
+        ],
+        [
+          "awkward_wordy_vague",
+          "unclear_reference",
+          "unclear_takeaway"
+        ],
+        [
+          "other",
+          "unclear_reference",
+          "unclear_takeaway"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "unclear_reference",
+          "unclear_takeaway"
+        ],
+        [
+          "too_dense",
+          "unclear_reference",
+          "unclear_takeaway"
+        ],
+        [
+          "awkward_wordy_vague",
+          "too_dense",
+          "unclear_reference",
+          "unclear_takeaway"
+        ],
+        [
+          "other",
+          "too_dense",
+          "unclear_reference",
+          "unclear_takeaway"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "too_dense",
+          "unclear_reference",
+          "unclear_takeaway"
+        ],
+        [
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "unclear_term"
+        ],
+        [
+          "other",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "unclear_term"
+        ],
+        [
+          "too_dense",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "too_dense",
+          "unclear_term"
+        ],
+        [
+          "other",
+          "too_dense",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "too_dense",
+          "unclear_term"
+        ],
+        [
+          "unclear_reference",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "unclear_reference",
+          "unclear_term"
+        ],
+        [
+          "other",
+          "unclear_reference",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "unclear_reference",
+          "unclear_term"
+        ],
+        [
+          "too_dense",
+          "unclear_reference",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "too_dense",
+          "unclear_reference",
+          "unclear_term"
+        ],
+        [
+          "other",
+          "too_dense",
+          "unclear_reference",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "too_dense",
+          "unclear_reference",
+          "unclear_term"
+        ],
+        [
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "other",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "too_dense",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "too_dense",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "other",
+          "too_dense",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "too_dense",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "unclear_reference",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "unclear_reference",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "other",
+          "unclear_reference",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "unclear_reference",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "too_dense",
+          "unclear_reference",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "too_dense",
+          "unclear_reference",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "other",
+          "too_dense",
+          "unclear_reference",
+          "unclear_takeaway",
+          "unclear_term"
+        ],
+        [
+          "awkward_wordy_vague",
+          "other",
+          "too_dense",
+          "unclear_reference",
+          "unclear_takeaway",
+          "unclear_term"
+        ]
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 3.0,
+      "reliability": 0.4568659457253625,
+      "source": "plaba",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "target_and_document_end"
+    },
+    "plaba_open_book_accuracy": {
+      "agreement": 0.1718012310007124,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.5596901035825009,
+        "attained": 0.2965695391164301,
+        "correlation": 0.16598703606748932,
+        "counted": true,
+        "families": 5,
+        "units": 64
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 3.0,
+      "reliability": 0.37621362977782463,
+      "source": "plaba",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "plaba_overall_perceived_understanding": {
+      "agreement": 0.21253007906497068,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.8434008207759623,
+        "attained": 0.8470190629650012,
+        "correlation": 0.7143765729175685,
+        "counted": true,
+        "families": 5,
+        "units": 16
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 3.0,
+      "reliability": 0.4474128573151612,
+      "source": "plaba",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "plaba_overall_processing_ease": {
+      "agreement": 0.1226410878922831,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.6118654628166946,
+        "attained": 1.158303036766406,
+        "correlation": 0.7087256236730599,
+        "counted": true,
+        "families": 5,
+        "units": 16
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 3.0,
+      "reliability": 0.2954537299508416,
+      "source": "plaba",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "plaba_perceived_understanding": {
+      "agreement": 0.3652982937176895,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.7900657071763408,
+        "attained": 0.8628114751295444,
+        "correlation": 0.6816777582580853,
+        "counted": true,
+        "families": 5,
+        "units": 133
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 3.0,
+      "reliability": 0.6306578523133931,
+      "source": "plaba",
+      "spread": 1.0,
+      "tier": "half_noise",
+      "training_stops": "target_and_document_end"
+    },
+    "plaba_processing_ease": {
+      "agreement": 0.2917374195319337,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.7657231412205189,
+        "attained": 0.7871930637725911,
+        "correlation": 0.6027719455389527,
+        "counted": true,
+        "families": 5,
+        "units": 133
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 3.0,
+      "reliability": 0.5527287691166916,
+      "source": "plaba",
+      "spread": 1.0,
+      "tier": "half_noise",
+      "training_stops": "target_and_document_end"
+    },
+    "plaba_quiz_confidence": {
+      "agreement": 0.15466435141473894,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.5713503485592635,
+        "attained": 0.7942669964165863,
+        "correlation": 0.4538047252517358,
+        "counted": true,
+        "families": 5,
+        "units": 64
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 3.0,
+      "reliability": 0.34336318091345813,
+      "source": "plaba",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "plaba_quiz_effort": {
+      "agreement": 0.19353120695118298,
+      "center": 0.0,
+      "development": {
+        "attainable": null,
+        "attained": null,
+        "correlation": -0.02440958962909122,
+        "counted": false,
+        "families": 5,
+        "units": 64
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 3.0,
+      "reliability": 0.4096578473543994,
+      "source": "plaba",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "qiao_confidence": {
+      "agreement": 0.05672874666317874,
+      "center": 58.71451229183188,
+      "labels": [
+        "qiao_confidence"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 86.0,
+      "reliability": 0.7730074008192194,
+      "source": "qiao",
+      "spread": 25.00352432612746,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "qiao_evidence_likelihood_if_guilty": {
+      "agreement": 0.3825444557448659,
+      "center": 66.05154639175258,
+      "labels": [
+        "qiao_evidence_likelihood_if_guilty"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 86.0,
+      "reliability": 0.9782509736193908,
+      "source": "qiao",
+      "spread": 29.221998186658002,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "qiao_evidence_likelihood_if_not_guilty": {
+      "agreement": 0.23605237584237473,
+      "center": 53.687549563838225,
+      "labels": [
+        "qiao_evidence_likelihood_if_not_guilty"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 86.0,
+      "reliability": 0.9452931352621456,
+      "source": "qiao",
+      "spread": 30.960373416164096,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "qiao_final_verdict": {
+      "agreement": 0.034981562437012045,
+      "center": 0.0,
+      "labels": [
+        "not_guilty",
+        "guilty"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 125.5,
+      "reliability": 0.8198115040808409,
+      "source": "qiao",
+      "spread": 1.0,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "qiao_guilt_rating": {
+      "agreement": 0.24640695336539925,
+      "center": 56.116574147501986,
+      "labels": [
+        "qiao_guilt_rating"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 86.0,
+      "reliability": 0.9381547586177356,
+      "source": "qiao",
+      "spread": 26.386618932402765,
+      "tier": "clean_mean",
+      "training_stops": "point"
+    },
+    "race_answer_choice": {
+      "agreement": null,
+      "center": 0.0,
+      "development": {
+        "attainable": null,
+        "attained": null,
+        "correlation": 0.2520898459815747,
+        "counted": false,
+        "families": 43,
+        "units": 367
+      },
+      "labels": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "likelihood": "choice",
+      "readers_per_unit": 1.0,
+      "reliability": null,
+      "source": "race",
+      "spread": 1.0,
+      "tier": "unknown",
+      "training_stops": "point"
+    },
+    "rodger_paired_effectiveness": {
+      "agreement": 0.09962200978989208,
+      "center": 54.91428571428571,
+      "development": {
+        "attainable": 0.652355621913664,
+        "attained": 1.0211445619215689,
+        "correlation": 0.6661493957561011,
+        "counted": false,
+        "families": 1,
+        "units": 6
+      },
+      "labels": [
+        "before",
+        "after"
+      ],
+      "likelihood": "paired_gaussian",
+      "readers_per_unit": 50.0,
+      "reliability": 0.8478251940769982,
+      "source": "rodger",
+      "spread": 31.27619904149402,
+      "tier": "clean_mean",
+      "training_stops": "pair"
+    },
+    "rodger_paired_support": {
+      "agreement": 0.14625703680648863,
+      "center": 55.60830564784053,
+      "development": {
+        "attainable": null,
+        "attained": null,
+        "correlation": 0.8259922247025718,
+        "counted": false,
+        "families": 1,
+        "units": 6
+      },
+      "labels": [
+        "before",
+        "after"
+      ],
+      "likelihood": "paired_gaussian",
+      "readers_per_unit": 50.0,
+      "reliability": 0.8960589607418298,
+      "source": "rodger",
+      "spread": 34.50070629716042,
+      "tier": "clean_mean",
+      "training_stops": "pair"
+    },
+    "scarecrow_retrospective_contradiction_mark_ordinal": {
+      "agreement": 0.10849571584705833,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.814726148022825,
+        "attained": 0.010282542262405136,
+        "correlation": 0.00837745604933124,
+        "counted": true,
+        "families": 237,
+        "units": 22091
+      },
+      "labels": [
+        "unmarked",
+        "severity_1",
+        "severity_2",
+        "severity_3"
+      ],
+      "likelihood": "hurdle_ordinal",
+      "readers_per_unit": 10.0,
+      "reliability": 0.5490438500245395,
+      "source": "scarecrow",
+      "spread": 1.0,
+      "tier": "half_noise",
+      "training_stops": "target_and_document_end"
+    },
+    "studentannotations_comprehension_difficulty": {
+      "agreement": 0.16077318429785856,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.524624668940145,
+        "attained": 0.5907134315393577,
+        "correlation": 0.3099028384598326,
+        "counted": true,
+        "families": 226,
+        "units": 229
+      },
+      "labels": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "likelihood": "ordinal",
+      "readers_per_unit": 2.0,
+      "reliability": 0.2699234344220986,
+      "source": "studentannotations",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "textcomplexityde_complexity": {
+      "agreement": 0.3824899332276785,
+      "center": 3.229115479115479,
+      "development": {
+        "attainable": 0.9341982510971193,
+        "attained": 0.7782530825204439,
+        "correlation": 0.7270426686015408,
+        "counted": true,
+        "families": 4,
+        "units": 125
+      },
+      "labels": [
+        "textcomplexityde_complexity"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 10.0,
+      "reliability": 0.870596866019448,
+      "source": "textcomplexityde",
+      "spread": 1.5715021855990867,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "textcomplexityde_lexical_difficulty": {
+      "agreement": 0.3074428086706398,
+      "center": 3.6125018965255653,
+      "development": {
+        "attainable": 0.90979326154286,
+        "attained": 0.7684902257881716,
+        "correlation": 0.6991672289836296,
+        "counted": true,
+        "families": 4,
+        "units": 125
+      },
+      "labels": [
+        "textcomplexityde_lexical_difficulty"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 10.0,
+      "reliability": 0.8298703664588526,
+      "source": "textcomplexityde",
+      "spread": 1.6688498753625782,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "textcomplexityde_understandability": {
+      "agreement": 0.2686449174884968,
+      "center": 2.975201582230336,
+      "development": {
+        "attainable": 0.9137074325525847,
+        "attained": 0.7863564581295336,
+        "correlation": 0.7184997404286801,
+        "counted": true,
+        "families": 4,
+        "units": 125
+      },
+      "labels": [
+        "textcomplexityde_understandability"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 10.0,
+      "reliability": 0.8007878982842854,
+      "source": "textcomplexityde",
+      "spread": 1.6624909438642004,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "turkish_comprehension_correct": {
+      "agreement": 0.0839480042932959,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.6440508300566965,
+        "attained": 0.4413817369712151,
+        "correlation": 0.28427227406817757,
+        "counted": true,
+        "families": 9,
+        "units": 395
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 7.0,
+      "reliability": 0.375283968373571,
+      "source": "turkish",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "turkish_sentence_comparison": {
+      "agreement": null,
+      "center": 0.0,
+      "development": {
+        "attainable": null,
+        "attained": null,
+        "correlation": 0.22992370367773618,
+        "counted": false,
+        "families": 9,
+        "units": 307
+      },
+      "labels": [
+        0,
+        1
+      ],
+      "likelihood": "ordered_choice",
+      "readers_per_unit": 1.0,
+      "reliability": null,
+      "source": "turkish",
+      "spread": 1.0,
+      "tier": "unknown",
+      "training_stops": "pair"
+    },
+    "yadav_full_sentence_difficulty": {
+      "agreement": 0.5468176015846604,
+      "center": 34.531245595489786,
+      "development": {
+        "attainable": 0.9638474238945827,
+        "attained": 0.7893573540067799,
+        "correlation": 0.7608200521916789,
+        "counted": true,
+        "families": 4,
+        "units": 32
+      },
+      "labels": [
+        "yadav_full_sentence_difficulty"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 9.0,
+      "reliability": 0.9103094154608975,
+      "source": "yadav",
+      "spread": 28.82918892490328,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "yadav_paced_words_difficulty": {
+      "agreement": 0.4551046960340131,
+      "center": 33.4985140745241,
+      "development": {
+        "attainable": 0.9846154818580765,
+        "attained": 0.8000589085576533,
+        "correlation": 0.7877503877643405,
+        "counted": true,
+        "families": 4,
+        "units": 32
+      },
+      "labels": [
+        "yadav_paced_words_difficulty"
+      ],
+      "likelihood": "gaussian",
+      "readers_per_unit": 33.0,
+      "reliability": 0.959055654380196,
+      "source": "yadav",
+      "spread": 27.513600716657578,
+      "tier": "agree",
+      "training_stops": "point"
+    },
+    "zhan_reference_form": {
+      "agreement": 0.0420558749754849,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.6498570047939153,
+        "attained": 1.2498749610304087,
+        "correlation": 0.812239998542133,
+        "counted": false,
+        "families": 7,
+        "units": 7
+      },
+      "labels": [
+        "name",
+        "overtPro",
+        "nullPro"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 22.0,
+      "reliability": 0.4865580827495438,
+      "source": "zhan",
+      "spread": 1.0,
+      "tier": "mostly_noise",
+      "training_stops": "point"
+    },
+    "zhan_remention": {
+      "agreement": 0.3746296208386107,
+      "center": 0.0,
+      "development": {
+        "attainable": 0.96644614947965,
+        "attained": 0.8000627984223894,
+        "correlation": 0.7732176108772316,
+        "counted": true,
+        "families": 7,
+        "units": 14
+      },
+      "labels": [
+        "np1",
+        "np2"
+      ],
+      "likelihood": "categorical",
+      "readers_per_unit": 23.0,
+      "reliability": 0.9335839633526531,
+      "source": "zhan",
+      "spread": 1.0,
+      "tier": "agree",
+      "training_stops": "point"
+    }
+  },
+  "schema": "cogllm-reader-v2",
+  "shown": {
+    "passage": "clear_excerpt_easiness",
+    "path": "frick_first_report",
+    "time": "frick_log_keypress_seconds",
+    "word": [
+      "cwi_native_marked",
+      "cwi_nonnative_marked"
+    ]
+  },
+  "training": {
+    "arm": "layers-reliability",
+    "endpoint_weighting": "reliability",
+    "job": "cogllm-reader-agreement-frozen-20261127T003001Z-85bd24",
+    "parameters": 541999,
+    "seed": 2718,
+    "selected_step": {
+      "all": 1700
+    },
+    "source_reader_sha256": "71b4c27132f5db7468c42cc76b65874b73d7ce344b314f66d25382ac3d2ed6c8",
+    "sources": [
+      "ambistory",
+      "blott",
+      "clear",
+      "complex",
+      "context-readback",
+      "currie",
+      "cwi",
+      "czech",
+      "first-readback",
+      "frick",
+      "kerwer",
+      "oliver",
+      "onestop",
+      "onestop-rereading",
+      "plaba",
+      "qiao",
+      "race",
+      "rodger",
+      "scarecrow",
+      "studentannotations",
+      "textcomplexityde",
+      "turkish",
+      "yadav",
+      "zhan"
+    ],
+    "validation_loss": 0.9000172433086256
+  },
+  "width": 64
+}

@@ -1,0 +1,67 @@
+{
+ "arm": "wide-reliability",
+ "seed": 1729,
+ "folds": 5,
+ "settings": {
+  "width": 64,
+  "dropout": 0.6,
+  "input_dropout": 0.5,
+  "lr": 0.001,
+  "weight_decay": 1.0,
+  "head_weight_decay": 4.0,
+  "batch": 128,
+  "steps": 4000,
+  "check_every": 100,
+  "patience": 10,
+  "floor": 0.1,
+  "validation_folds": 5,
+  "min_validation_families": 5
+ },
+ "runs": [
+  {
+   "fold": 0,
+   "steps": 1800,
+   "selected_step": {
+    "all": 800
+   },
+   "validation": 0.8142023402849348,
+   "seconds": 99.3827535000164
+  },
+  {
+   "fold": 1,
+   "steps": 2400,
+   "selected_step": {
+    "all": 1400
+   },
+   "validation": 0.9263104114639563,
+   "seconds": 192.59676129103173
+  },
+  {
+   "fold": 2,
+   "steps": 3900,
+   "selected_step": {
+    "all": 2900
+   },
+   "validation": 0.9192598110213829,
+   "seconds": 295.4793760839966
+  },
+  {
+   "fold": 3,
+   "steps": 3700,
+   "selected_step": {
+    "all": 2700
+   },
+   "validation": 0.8114929879311538,
+   "seconds": 288.23685929196654
+  },
+  {
+   "fold": 4,
+   "steps": 2500,
+   "selected_step": {
+    "all": 1500
+   },
+   "validation": 0.9036566982487657,
+   "seconds": 255.98546729102964
+  }
+ ]
+}

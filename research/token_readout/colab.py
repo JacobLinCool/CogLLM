@@ -48,11 +48,12 @@ def split_inputs(design):
     return training, validation
 
 
-def pack_job(output, protocol, purpose, kind, code_paths, members, json_files, budget, provenance, *, candidate='qwen',model_spec=None):
+def pack_job(output, protocol, purpose, kind, code_paths, members, json_files, budget, provenance, *,
+             candidate='qwen', model_spec=None, model_registry=None):
     output.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     job = output / f'cogllm-{purpose}-{stamp}-{uuid4().hex[:6]}'
-    model_path = MODEL_SOURCE / 'models.json'
+    model_path = MODEL_SOURCE / 'models.json' if model_registry is None else model_registry
     model = read_json(model_path)['models'][candidate] if model_spec is None else model_spec
     with TemporaryDirectory(prefix='.readout-', dir=output) as temporary:
         stage = Path(temporary) / job.name

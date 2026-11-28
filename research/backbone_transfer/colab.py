@@ -6,6 +6,7 @@ import json
 from pathlib import Path, PurePosixPath
 import shutil
 import signal
+import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 from time import monotonic, sleep
@@ -148,7 +149,31 @@ def collect(machine, status, deadline):
     plan['verified_outputs'] = True
 
 
-def run(job, protocol=PROTOCOL):
+def touch_kernel(machine):
+    """Run one short cell in the kernel and record the worker's latest progress.
+
+    The worker runs detached, so the kernel itself stays idle, and Colab reclaimed every such runtime
+    after about 22 minutes. A short cell every few minutes keeps the runtime assigned.
+    """
+    script = machine.job / 'keepalive.py'
+    if not script.exists():
+        script.write_text(f'''from pathlib import Path
+import subprocess
+log = Path({machine.remote + '/worker.log'!r})
+print(log.read_bytes()[-700:].decode('utf-8', 'replace') if log.is_file() else 'no worker log yet')
+try:
+    print(subprocess.run(['nvidia-smi', '--query-gpu=utilization.gpu,memory.used,memory.total',
+                          '--format=csv,noheader'], capture_output=True, text=True).stdout.strip())
+except OSError:
+    print('no nvidia-smi')
+''', encoding='utf-8')
+    try:
+        machine.cli('exec', '-s', machine.job.name, '-f', script, '--timeout', '25', timeout=45, check=False)
+    except subprocess.TimeoutExpired:
+        pass
+
+
+def run(job, protocol=PROTOCOL, keepalive_seconds=None):
     plan = read_json(job / 'manifest.json')
     machine = Colab(job, plan)
     if (plan['phase'] != 'prepared' or plan['run_id'] != job.name
@@ -188,6 +213,7 @@ def run(job, protocol=PROTOCOL):
             machine.launch(deadline - 150)
             machine.update('worker-running')
             usage_at = monotonic() + 600
+            touch_at = monotonic() + (keepalive_seconds or 0)
             while monotonic() + 60 < deadline:
                 if machine.download('/status.json', 'remote-status.json', timeout=20):
                     status = read_json(job / 'remote-status.json')
@@ -204,6 +230,9 @@ def run(job, protocol=PROTOCOL):
                 if monotonic() >= usage_at:
                     machine.usage('periodic')
                     usage_at = monotonic() + 600
+                if keepalive_seconds and monotonic() >= touch_at:
+                    touch_kernel(machine)
+                    touch_at = monotonic() + keepalive_seconds
                 sleep(12)
             if not plan.get('verified_outputs'):
                 machine.download('/worker.log', 'remote-worker.log', timeout=15)

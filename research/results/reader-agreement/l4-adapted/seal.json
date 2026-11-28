@@ -1,0 +1,114 @@
+{
+  "depths": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "development_rows_used_for_fitting_or_selection": false,
+  "documents": 27167,
+  "files_sha256": {
+    "adapted/adapted.pt": "2d9e8faa2ede84a1e40a66cae4f25ae789bd8158976e2469dffe04e28a3e2142",
+    "adapted/fitting.json": "5d1a6fe2ff582f368de7a0cc1e716437f703c5aed29821fdd0f90c63796857b1",
+    "adapted/predictions.npz": "beaa58d232c8c0ff68adb68b5c1a611ca8583cb6ec7c9184b7b2f1846a0cc2aa",
+    "causality.json": "aadf6b2fd3f2e4495317e85a7991ae2aa9973ad9ad8a033e817a8fa626d50fc4"
+  },
+  "gpu": "NVIDIA L4",
+  "index_sha256": "67dfe1912d6544a010caf9262564f1c1a6a38526bc1093ed7fe0b9911fb35d78",
+  "positions": 164220,
+  "precision": "float32 backbone and readers; cached states stored as bfloat16",
+  "protocol_sha256": "b864c9830c272a81ce8829610c6b266cbc608c61ba8c2c510e05221e04875ec3",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "seconds": 6286.690484158,
+  "settings": {
+    "adapt": {
+      "accumulate": 4,
+      "alpha": 16,
+      "clip": 1.0,
+      "documents": 64,
+      "epochs": 3,
+      "lr": 0.0001,
+      "rank": 8,
+      "reader": "start/reader.pt",
+      "reader_lr": 0.0001,
+      "seconds": 4800,
+      "seed": 1729,
+      "start_arm": "layers-reliability",
+      "start_seed": 1729,
+      "tokens": 2048,
+      "warmup": 20,
+      "weight_decay": 0.01
+    },
+    "arms": {
+      "layers-reliability": {
+        "depths": "all",
+        "seeds": [
+          1729,
+          2718
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      },
+      "layers-tokens-reliability": {
+        "depths": "all+tokens",
+        "optional": true,
+        "seeds": [
+          1729,
+          2718
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      },
+      "wide-reliability": {
+        "depths": "final",
+        "optional": true,
+        "seeds": [
+          1729
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      },
+      "wide-tokens-reliability": {
+        "depths": "final+tokens",
+        "optional": true,
+        "seeds": [
+          1729,
+          2718
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      }
+    },
+    "budget_seconds": 8400,
+    "closing_seconds": 2400,
+    "depths": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "fit": {
+      "batch": 128,
+      "check_every": 100,
+      "dropout": 0.6,
+      "floor": 0.1,
+      "head_weight_decay": 4.0,
+      "input_dropout": 0.5,
+      "lr": 0.001,
+      "min_validation_families": 5,
+      "patience": 10,
+      "steps": 4000,
+      "validation_folds": 5,
+      "weight_decay": 1.0,
+      "width": 64
+    },
+    "phases": [
+      "adapt"
+    ],
+    "read_documents": 128,
+    "read_tokens": 6000
+  },
+  "stimuli_sha256": "498b2caf6cb53173edd4a473b8e9c20ca21830fc066ba52760cecc08c88e0e40",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.17.0"
+}

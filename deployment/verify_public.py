@@ -1,92 +1,74 @@
-"""Compare the public editor's Gradio response to the sealed L4 editor output."""
+"""Compare the public app's answers with the same passages analysed locally from the staged release."""
 
 import argparse
 import json
-import re
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 
-REFERENCE = Path(__file__).resolve().parents[1] / "research/results/reading-validation-writer/responses.json"
-PUBLIC = "https://jacoblincool-cogllm.hf.space"
+REFERENCE = Path(__file__).resolve().parents[1] / 'research/results/reader-release/local-analysis.json'
+PUBLIC = 'https://jacoblincool-cogllm.hf.space'
+LABELS = ['Native English readers would mark the word as hard',
+          'A reader first reports that the sentence does not fit']
+TOLERANCE = 2e-3     # largest difference allowed in a share, a chance, a time in seconds or the ease value
 
 
-def review(server, text):
-    url = server.rstrip("/") + "/gradio_api/call/review_english"
-    request = Request(url, data=json.dumps({"data": [text]}).encode(), headers={"Content-Type": "application/json"})
+def analyze(server, text):
+    url = server.rstrip('/') + '/gradio_api/call/analyze'
+    request = Request(url, data=json.dumps({'data': [text, *LABELS]}).encode(), headers={'Content-Type': 'application/json'})
     with urlopen(request, timeout=240) as response:
-        event = json.load(response)["event_id"]
-    with urlopen(f"{url}/{event}", timeout=600) as response:
+        event = json.load(response)['event_id']
+    with urlopen(f'{url}/{event}', timeout=900) as response:
         kind = None
         for raw in response:
-            line = raw.decode().rstrip("\r\n")
-            if line.startswith("event: "):
+            line = raw.decode().rstrip('\r\n')
+            if line.startswith('event: '):
                 kind = line[7:]
-            if line.startswith("data: ") and kind in {"complete", "error"}:
+            if line.startswith('data: ') and kind in {'complete', 'error'}:
                 payload = json.loads(line[6:])
-                if kind == "error":
-                    raise RuntimeError(f"The public Gradio queue returned an error: {payload}")
-                (html,) = payload
-                return html
-    raise RuntimeError("Gradio closed the event stream before completing the review.")
+                if kind == 'error':
+                    raise RuntimeError(f'The public Gradio queue returned an error: {payload}')
+                return payload
+    raise RuntimeError('Gradio closed the event stream before the analysis completed.')
 
 
-class MarkedDraft(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.in_draft = False
-        self.words = []
-        self.ratings = []
-        self.underlines = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        classes = attrs.get("class", "").split()
-        if tag == "div" and "draft" in classes:
-            self.in_draft = True
-        if self.in_draft and tag == "mark":
-            match = re.search(r"Estimated ease ([\d.]+) of 5", attrs["title"])
-            if match:
-                self.ratings.append(float(match[1]))
-        if self.in_draft and "phrase" in classes:
-            self.underlines.append((int(attrs["data-start"]), int(attrs["data-end"])))
-
-    def handle_endtag(self, tag):
-        if self.in_draft and tag == "div":
-            self.in_draft = False
-
-    def handle_data(self, data):
-        if self.in_draft:
-            self.words.append(data)
+def largest_difference(expected, got):
+    worst = 0.0
+    for part in ('words', 'sentences'):
+        if [(a['start'], a['end']) for a in expected[part]] != [(b['start'], b['end']) for b in got[part]]:
+            raise AssertionError(f'The public {part} have other character offsets.')
+        for a, b in zip(expected[part], got[part]):
+            for key, value in a.items():
+                if isinstance(value, float):
+                    worst = max(worst, abs(value - b[key]))
+    for key, value in expected['passage'].items():
+        if isinstance(value, float) and not key.endswith('percentile'):
+            worst = max(worst, abs(value - got['passage'][key]))
+    return worst
 
 
 def verify(server):
-    records = json.loads(REFERENCE.read_text())
+    reference = json.loads(REFERENCE.read_text(encoding='utf-8'))
     samples = []
-    for record in records.values():
-        text = record["text"]
-        result = review(server, text)
-        draft = MarkedDraft()
-        draft.feed(result)
-        draft.close()
-        if "".join(draft.words) != text:
-            raise AssertionError("The public editor changed the submitted passage.")
-        sentences = record["english"]["sentences"]
-        expected = [(s["phrases"][0]["start"], s["phrases"][0]["end"]) for s in sentences if s["phrases"]]
-        if expected != draft.underlines:
-            raise AssertionError("The public underlines differ from the measured L4 output.")
-        scores = [s["rating"]["ease"] for s in sentences if s["rating"]]
-        error = max(abs(a - b) for a, b in zip(scores, draft.ratings, strict=True))
-        if error > 0.02:
-            raise AssertionError(f"Displayed sentence ease differs from the L4 reference by {error}.")
-        samples.append({"sentences": len(scores), "matching_underlines": len(expected),
-                        "max_error_on_displayed_ease": round(error, 6)})
-    return {"server": server, "route": "/review_english", "reference_passages": samples}
+    for case in reference['cases']:
+        payload = analyze(server, case['text'])
+        result = payload[-1]       # the raw output, last of the click outputs
+        if result['tokens'] != case['result']['tokens']:
+            raise AssertionError('The public app tokenized the passage differently.')
+        error = largest_difference(case['result'], result)
+        if error > TOLERANCE:
+            raise AssertionError(f'The public values differ from the local analysis by {error}.')
+        samples.append({'words': len(result['words']), 'sentences': len(result['sentences']),
+                        'max_absolute_difference': error})
+    return {'server': server, 'route': '/analyze', 'tolerance': TOLERANCE, 'passages': samples}
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--url", default=PUBLIC)
+    parser.add_argument('--url', default=PUBLIC)
+    parser.add_argument('--out', type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify(args.url), indent=2))
+    record = verify(args.url)
+    print(json.dumps(record, indent=2))
+    if args.out:
+        args.out.write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')

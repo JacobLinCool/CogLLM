@@ -1,0 +1,131 @@
+{
+  "run_id": "cogllm-reader-agreement-adapt-20261127T020823Z-a9cc60",
+  "model": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "requested_gpu": "L4",
+  "cli_version": "0.7.4",
+  "timeline": {
+    "prepared": "2026-11-27T02:08:24.249354+00:00",
+    "allocating": "2026-11-27T02:08:27.668265+00:00",
+    "allocated": "2026-11-27T02:08:34.617000+00:00",
+    "worker-running": "2026-11-27T02:08:42.313841+00:00",
+    "remote-dependencies": "2026-11-27T02:08:42.646148+00:00",
+    "remote-model-download": "2026-11-27T02:09:12.476824+00:00",
+    "remote-extraction": "2026-11-27T02:09:24.851131+00:00",
+    "releasing": "2026-11-27T03:54:23.171815+00:00",
+    "finished": "2026-11-27T03:54:32.221699+00:00"
+  },
+  "release_verified": true,
+  "payload_sha256": "5b825a4fc912fd6308afa3c16fa28bf7de958d3624ea45e0d5838b67514fb9bf",
+  "protocol_sha256": "b864c9830c272a81ce8829610c6b266cbc608c61ba8c2c510e05221e04875ec3",
+  "account_usage": [
+    {
+      "recorded_at_utc": "2026-11-27T02:08:27.639623+00:00",
+      "phase": "before-allocation",
+      "account_balance_cu": 702.04,
+      "account_rate_cu_per_hour": 0.0,
+      "account_active_assignments": 0
+    },
+    {
+      "recorded_at_utc": "2026-11-27T02:08:36.674980+00:00",
+      "phase": "after-allocation",
+      "account_balance_cu": 702.04,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T02:18:50.955975+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 701.85,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T02:29:08.528584+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 701.46,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T02:39:34.855425+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 700.87,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T02:49:38.203434+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 700.49,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T02:59:43.560073+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 700.1,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T03:09:54.298006+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 699.71,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T03:20:07.365809+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 699.32,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T03:30:14.513242+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 698.93,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T03:40:25.549474+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 698.54,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T03:50:27.952933+00:00",
+      "phase": "periodic",
+      "account_balance_cu": 698.16,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T03:54:24.388886+00:00",
+      "phase": "before-stop",
+      "account_balance_cu": 697.96,
+      "account_rate_cu_per_hour": 2.33,
+      "account_active_assignments": 1
+    },
+    {
+      "recorded_at_utc": "2026-11-27T03:54:32.209106+00:00",
+      "phase": "after-stop",
+      "account_balance_cu": 697.96,
+      "account_rate_cu_per_hour": 0.0,
+      "account_active_assignments": 0
+    }
+  ],
+  "account_balance_change_cu": 4.08,
+  "only_assignment_on_account_at_every_snapshot": true,
+  "kernel_keepalive_seconds": 120,
+  "start_reader": "l4-frozen/layers-reliability-1729/reader.pt",
+  "adapted_weights": {
+    "file": "adapted/adapted.pt",
+    "bytes": 11783429,
+    "sha256": "2d9e8faa2ede84a1e40a66cae4f25ae789bd8158976e2469dffe04e28a3e2142",
+    "stored_in_repository": false
+  }
+}

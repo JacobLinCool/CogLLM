@@ -1,0 +1,3116 @@
+[
+ {
+  "endpoint": "ambistory_joint",
+  "source": "ambistory",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "not covered",
+  "raw_files": [],
+  "units": null,
+  "readers": null,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "packet_reliability": 0.8374364374628355,
+  "difference": null,
+  "flag": false,
+  "note": "ambistory/source/*.json and causal-v3 list the five ratings of a story by position only; no annotator identifier is released."
+ },
+ {
+  "endpoint": "blott_2021_sentence_end_sense",
+  "source": "blott",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/reading-trace-source-audit/blott-holdout/model_input/stimuli.jsonl",
+   ".cache/cogllm/reading-trace-source-audit/blott-holdout/scoring/human_trials.jsonl"
+  ],
+  "units": 188,
+  "readers": 96,
+  "responses": 4512,
+  "readers_per_unit": 24.0,
+  "readers_per_unit_range": [
+   24,
+   24
+  ],
+  "units_with_several_readers": 188,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 188,
+  "units_matching_packet": 188,
+  "design": "Four lists of 24 readers; each reader judged one version of each sentence frame. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.961995543877217,
+  "split_half_interval": [
+   0.9515644424519566,
+   0.9711747425206685
+  ],
+  "covariance_reliability": 0.9618161830400498,
+  "covariance_reliability_interval": [
+   0.9512786149483504,
+   0.9709659683438963
+  ],
+  "reader_weighted_split_half": 0.961995543877217,
+  "half_correlation": 0.9268176672832265,
+  "units_in_both_halves": 188.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9611953153612431,
+  "packet_agreement": 0.5078950493289449,
+  "packet_formula_reliability": 0.9611953153612431,
+  "packet_formula_interval": [
+   0.9540613503226374,
+   0.9671315712690263
+  ],
+  "packet_formula_agreement": 0.5078950493289449,
+  "equal_weight_reliability": 0.9611953153612431,
+  "reader_offset_share": 0.05483275753450773,
+  "count_mean_correlation": null,
+  "difference": 0.0008002285159738332,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "blott_2023_sense_response_log_milliseconds",
+  "source": "blott",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/blott-ambiguity/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/blott-ambiguity/prepared/outcomes.jsonl"
+  ],
+  "units": 88,
+  "readers": 108,
+  "responses": 3139,
+  "readers_per_unit": 35.0,
+  "readers_per_unit_range": [
+   32,
+   38
+  ],
+  "units_with_several_readers": 88,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 88,
+  "units_matching_packet": 88,
+  "design": "Three groups of readers judged three separate sets of sentences, both versions of each frame. Readers are split within the set they judged.",
+  "split_groups": 3,
+  "splits": 1000,
+  "split_half_reliability": 0.6476895382870985,
+  "split_half_interval": [
+   0.45944703333986353,
+   0.7659750146878288
+  ],
+  "covariance_reliability": 0.6443354309173636,
+  "covariance_reliability_interval": [
+   0.4569493633213945,
+   0.7651045142057646
+  ],
+  "reader_weighted_split_half": 0.645568425274887,
+  "half_correlation": 0.48358923993776953,
+  "units_in_both_halves": 88.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.6193804446767328,
+  "packet_agreement": 0.04353165704509189,
+  "packet_formula_reliability": 0.6193804446767328,
+  "packet_formula_interval": [
+   0.42122754174205695,
+   0.7168022581379817
+  ],
+  "packet_formula_agreement": 0.04353165704509189,
+  "equal_weight_reliability": 0.6214836766346624,
+  "reader_offset_share": 0.2269957728226046,
+  "count_mean_correlation": -0.10670769123152653,
+  "difference": 0.02830909361036571,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "blott_2023_sentence_end_sense",
+  "source": "blott",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/blott-ambiguity/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/blott-ambiguity/prepared/outcomes.jsonl"
+  ],
+  "units": 88,
+  "readers": 108,
+  "responses": 3139,
+  "readers_per_unit": 35.0,
+  "readers_per_unit_range": [
+   32,
+   38
+  ],
+  "units_with_several_readers": 88,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 88,
+  "units_matching_packet": 88,
+  "design": "Three groups of readers judged three separate sets of sentences, both versions of each frame. Readers are split within the set they judged.",
+  "split_groups": 3,
+  "splits": 1000,
+  "split_half_reliability": 0.9109794746037813,
+  "split_half_interval": [
+   0.8726624489783672,
+   0.9423974711315561
+  ],
+  "covariance_reliability": 0.9081445369815521,
+  "covariance_reliability_interval": [
+   0.8668699590375354,
+   0.9425945410228372
+  ],
+  "reader_weighted_split_half": 0.9108585002715501,
+  "half_correlation": 0.8370181541786235,
+  "units_in_both_halves": 88.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9063725741198458,
+  "packet_agreement": 0.21252218523231906,
+  "packet_formula_reliability": 0.9063725741198458,
+  "packet_formula_interval": [
+   0.8404737110291716,
+   0.9369335478003944
+  ],
+  "packet_formula_agreement": 0.21252218523231906,
+  "equal_weight_reliability": 0.905411953762633,
+  "reader_offset_share": 0.05791322231585315,
+  "count_mean_correlation": -0.09496691261694797,
+  "difference": 0.004606900483935417,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "clear_excerpt_easiness",
+  "source": "clear",
+  "score": "published coefficient",
+  "primary": true,
+  "status": "not covered",
+  "raw_files": [],
+  "units": null,
+  "readers": null,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "packet_reliability": 0.7641460016894909,
+  "difference": null,
+  "flag": false,
+  "note": "clear-reading-ease/raw/CLEAR_corpus_final.xlsx holds one easiness coefficient and its standard error per excerpt; the pairwise comparisons behind it are not there."
+ },
+ {
+  "endpoint": "complex_word_difficulty",
+  "source": "complex",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "not covered",
+  "raw_files": [],
+  "units": null,
+  "readers": null,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "packet_reliability": null,
+  "difference": null,
+  "flag": false,
+  "note": "raw/complex/{train,trial,test-labels}/*.tsv hold one published mean per target (columns id, corpus, sentence, token, complexity). No per-annotator rating, vote count or spread exists locally, so no estimate is possible."
+ },
+ {
+  "endpoint": "context_first_readback",
+  "source": "context-readback",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/context-6uv37-source/alt_stim.txt",
+   ".cache/cogllm/semantic-tracking/context-6uv37-source/fixations.Rda"
+  ],
+  "units": 2541,
+  "readers": 319,
+  "responses": 108791,
+  "readers_per_unit": 44.0,
+  "readers_per_unit_range": [
+   1,
+   66
+  ],
+  "units_with_several_readers": 2531,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 2541,
+  "units_matching_packet": 2541,
+  "design": "Six lists; each reader read one version of each of 36 items. Readers are split within lists.",
+  "split_groups": 6,
+  "splits": 1000,
+  "split_half_reliability": 0.9932141909637222,
+  "split_half_interval": [
+   0.9924686878984373,
+   0.9938906472722465
+  ],
+  "covariance_reliability": 0.9932358792411253,
+  "covariance_reliability_interval": [
+   0.9924788730006542,
+   0.9939111742253305
+  ],
+  "reader_weighted_split_half": 0.9604240121620765,
+  "half_correlation": 0.9865201129729173,
+  "units_in_both_halves": 2509.578,
+  "valid_splits": 1000,
+  "packet_reliability": 0.992914802292231,
+  "packet_agreement": 0.3452401581663272,
+  "packet_formula_reliability": 0.992914802292231,
+  "packet_formula_interval": [
+   0.9920854907851889,
+   0.9936667698917484
+  ],
+  "packet_formula_agreement": 0.345240158166327,
+  "equal_weight_reliability": 0.9872129003025107,
+  "reader_offset_share": 0.018771413495281088,
+  "count_mean_correlation": -0.8195224639411519,
+  "difference": 0.000299388671491263,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "currie_end_coherence_report",
+  "source": "currie",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/larrc-consistency/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/larrc-consistency/prepared/outcomes.jsonl"
+  ],
+  "units": 48,
+  "readers": 179,
+  "responses": 4248,
+  "readers_per_unit": 89.0,
+  "readers_per_unit_range": [
+   87,
+   89
+  ],
+  "units_with_several_readers": 48,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 48,
+  "units_matching_packet": 48,
+  "design": "Two lists; each reader read one version of each of 24 texts. Readers are split within lists.",
+  "split_groups": 2,
+  "splits": 1000,
+  "split_half_reliability": 0.936536186185151,
+  "split_half_interval": [
+   0.901350583224891,
+   0.9603615308031243
+  ],
+  "covariance_reliability": 0.9350585192956189,
+  "covariance_reliability_interval": [
+   0.8989733763576254,
+   0.9591287497655119
+  ],
+  "reader_weighted_split_half": 0.9365492489248668,
+  "half_correlation": 0.8810360554691347,
+  "units_in_both_halves": 48.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.930370863185124,
+  "packet_agreement": 0.13121121440130057,
+  "packet_formula_reliability": 0.930370863185124,
+  "packet_formula_interval": [
+   0.8624702980367118,
+   0.9544421192682387
+  ],
+  "packet_formula_agreement": 0.13121121440130057,
+  "equal_weight_reliability": 0.9303951674982525,
+  "reader_offset_share": 0.1449791089858727,
+  "count_mean_correlation": 0.4210077128508638,
+  "difference": 0.006165323000027034,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "cwi_native_marked",
+  "source": "cwi",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "not covered",
+  "raw_files": [],
+  "units": null,
+  "readers": null,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "packet_reliability": 0.8733221300010823,
+  "difference": null,
+  "flag": false,
+  "note": "core-features/cwi and the released files in core-features/cwi-source hold only the number of annotators who marked each target."
+ },
+ {
+  "endpoint": "cwi_nonnative_marked",
+  "source": "cwi",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "not covered",
+  "raw_files": [],
+  "units": null,
+  "readers": null,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "packet_reliability": 0.8513755090114514,
+  "difference": null,
+  "flag": false,
+  "note": "core-features/cwi and the released files in core-features/cwi-source hold only the number of annotators who marked each target."
+ },
+ {
+  "endpoint": "czech_exp2_qcor",
+  "source": "czech",
+  "score": "choice among 3 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/outcomes.jsonl"
+  ],
+  "units": 192,
+  "readers": 174,
+  "responses": 2760,
+  "readers_per_unit": 14.5,
+  "readers_per_unit_range": [
+   8,
+   21
+  ],
+  "units_with_several_readers": 192,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 192,
+  "units_matching_packet": 192,
+  "design": "Four lists per experiment; each reader read one version of each sentence and got one of three question types per sentence. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.2476506035201886,
+  "split_half_interval": [
+   0.0899032182554358,
+   0.4011331087078236
+  ],
+  "covariance_reliability": 0.2600622076610614,
+  "covariance_reliability_interval": [
+   0.09498044495059849,
+   0.4329934783839757
+  ],
+  "reader_weighted_split_half": 0.25602926203176546,
+  "half_correlation": 0.14381832025334687,
+  "units_in_both_halves": 191.936,
+  "valid_splits": 1000,
+  "packet_reliability": 0.2552744843102222,
+  "packet_agreement": 0.025830106444496168,
+  "packet_formula_reliability": 0.2552744843102222,
+  "packet_formula_interval": [
+   0.10884392534057247,
+   0.3694721166931451
+  ],
+  "packet_formula_agreement": 0.025830106444496168,
+  "equal_weight_reliability": 0.28302593360671785,
+  "reader_offset_share": 0.044307162149513114,
+  "count_mean_correlation": null,
+  "difference": -0.007623880790033594,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "czech_exp2_qmis",
+  "source": "czech",
+  "score": "choice among 3 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/outcomes.jsonl"
+  ],
+  "units": 192,
+  "readers": 174,
+  "responses": 2770,
+  "readers_per_unit": 14.5,
+  "readers_per_unit_range": [
+   8,
+   21
+  ],
+  "units_with_several_readers": 192,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 192,
+  "units_matching_packet": 192,
+  "design": "Four lists per experiment; each reader read one version of each sentence and got one of three question types per sentence. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.5164257860668792,
+  "split_half_interval": [
+   0.40034417962639646,
+   0.6187373572813251
+  ],
+  "covariance_reliability": 0.5310826201898199,
+  "covariance_reliability_interval": [
+   0.415782384770596,
+   0.6402129676020532
+  ],
+  "reader_weighted_split_half": 0.543955384715593,
+  "half_correlation": 0.34994825812332625,
+  "units_in_both_halves": 191.965,
+  "valid_splits": 1000,
+  "packet_reliability": 0.5301699687320021,
+  "packet_agreement": 0.08112740215490126,
+  "packet_formula_reliability": 0.5301699687320021,
+  "packet_formula_interval": [
+   0.35178834338558673,
+   0.6503858000804068
+  ],
+  "packet_formula_agreement": 0.08112740215490126,
+  "equal_weight_reliability": 0.5353271535582438,
+  "reader_offset_share": 0.09226505377074073,
+  "count_mean_correlation": null,
+  "difference": -0.013744182665122895,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "czech_exp2_qpos",
+  "source": "czech",
+  "score": "choice among 3 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/outcomes.jsonl"
+  ],
+  "units": 192,
+  "readers": 174,
+  "responses": 2769,
+  "readers_per_unit": 14.5,
+  "readers_per_unit_range": [
+   8,
+   21
+  ],
+  "units_with_several_readers": 192,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 192,
+  "units_matching_packet": 192,
+  "design": "Four lists per experiment; each reader read one version of each sentence and got one of three question types per sentence. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.32396464896954436,
+  "split_half_interval": [
+   0.19521445554029382,
+   0.42820018920858316
+  ],
+  "covariance_reliability": 0.3354049515564712,
+  "covariance_reliability_interval": [
+   0.19593163503785224,
+   0.4504752680156662
+  ],
+  "reader_weighted_split_half": 0.3600842400959697,
+  "half_correlation": 0.19484095967257556,
+  "units_in_both_halves": 191.948,
+  "valid_splits": 1000,
+  "packet_reliability": 0.3312517142646422,
+  "packet_agreement": 0.03908243404983524,
+  "packet_formula_reliability": 0.3312517142646422,
+  "packet_formula_interval": [
+   0.04696982706266059,
+   0.5153809647003668
+  ],
+  "packet_formula_agreement": 0.03908243404983525,
+  "equal_weight_reliability": 0.3303830787551416,
+  "reader_offset_share": 0.06554260926148033,
+  "count_mean_correlation": null,
+  "difference": -0.007287065295097872,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "czech_exp3_qcor",
+  "source": "czech",
+  "score": "choice among 3 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/outcomes.jsonl"
+  ],
+  "units": 192,
+  "readers": 159,
+  "responses": 2536,
+  "readers_per_unit": 12.5,
+  "readers_per_unit_range": [
+   10,
+   18
+  ],
+  "units_with_several_readers": 192,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 192,
+  "units_matching_packet": 192,
+  "design": "Four lists per experiment; each reader read one version of each sentence and got one of three question types per sentence. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.24049952900058633,
+  "split_half_interval": [
+   0.09702693938003829,
+   0.3748741820084618
+  ],
+  "covariance_reliability": 0.25100743931094116,
+  "covariance_reliability_interval": [
+   0.10546726391345625,
+   0.3887637214959412
+  ],
+  "reader_weighted_split_half": 0.2528221642710719,
+  "half_correlation": 0.13855607966733402,
+  "units_in_both_halves": 191.968,
+  "valid_splits": 1000,
+  "packet_reliability": 0.2495638674672874,
+  "packet_agreement": 0.024058115630265796,
+  "packet_formula_reliability": 0.2495638674672874,
+  "packet_formula_interval": [
+   0.1018464955562142,
+   0.3547465185554115
+  ],
+  "packet_formula_agreement": 0.024058115630265813,
+  "equal_weight_reliability": 0.2172789215668408,
+  "reader_offset_share": 0.05494412206606911,
+  "count_mean_correlation": null,
+  "difference": -0.009064338466701072,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "czech_exp3_qmis",
+  "source": "czech",
+  "score": "choice among 3 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/outcomes.jsonl"
+  ],
+  "units": 192,
+  "readers": 159,
+  "responses": 2533,
+  "readers_per_unit": 12.5,
+  "readers_per_unit_range": [
+   10,
+   18
+  ],
+  "units_with_several_readers": 192,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 192,
+  "units_matching_packet": 192,
+  "design": "Four lists per experiment; each reader read one version of each sentence and got one of three question types per sentence. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.484689112031848,
+  "split_half_interval": [
+   0.34990589982868336,
+   0.5847758442727008
+  ],
+  "covariance_reliability": 0.4993549905927889,
+  "covariance_reliability_interval": [
+   0.36177030917457415,
+   0.6066250810200151
+  ],
+  "reader_weighted_split_half": 0.5044967954513279,
+  "half_correlation": 0.32185037077974593,
+  "units_in_both_halves": 191.984,
+  "valid_splits": 1000,
+  "packet_reliability": 0.4995751912576516,
+  "packet_agreement": 0.07575703508624242,
+  "packet_formula_reliability": 0.4995751912576539,
+  "packet_formula_interval": [
+   0.3988203082539764,
+   0.5767686701722103
+  ],
+  "packet_formula_agreement": 0.07575703508624272,
+  "equal_weight_reliability": 0.5010669289858026,
+  "reader_offset_share": 0.11701044647870698,
+  "count_mean_correlation": null,
+  "difference": -0.014886079225803595,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "czech_exp3_qpos",
+  "source": "czech",
+  "score": "choice among 3 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/czech-garden-path/prepared/outcomes.jsonl"
+  ],
+  "units": 192,
+  "readers": 159,
+  "responses": 2531,
+  "readers_per_unit": 12.5,
+  "readers_per_unit_range": [
+   10,
+   18
+  ],
+  "units_with_several_readers": 192,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 192,
+  "units_matching_packet": 192,
+  "design": "Four lists per experiment; each reader read one version of each sentence and got one of three question types per sentence. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.36529771468980365,
+  "split_half_interval": [
+   0.2352363885771538,
+   0.46926995757505247
+  ],
+  "covariance_reliability": 0.3783343440284782,
+  "covariance_reliability_interval": [
+   0.24411223607918084,
+   0.4912390599189999
+  ],
+  "reader_weighted_split_half": 0.36936352583059284,
+  "half_correlation": 0.22513861581157413,
+  "units_in_both_halves": 192.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.3773238738437434,
+  "packet_agreement": 0.041671492389387985,
+  "packet_formula_reliability": 0.3773238738437434,
+  "packet_formula_interval": [
+   0.18705379524860294,
+   0.49701808145340093
+  ],
+  "packet_formula_agreement": 0.041671492389387985,
+  "equal_weight_reliability": 0.3445235445455925,
+  "reader_offset_share": 0.06135850036653414,
+  "count_mean_correlation": null,
+  "difference": -0.01202615915393973,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "first_readback_end_acceptability",
+  "source": "first-readback",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/first-readback-v1/stimuli.jsonl",
+   ".cache/cogllm/core-features/readback/trials.jsonl"
+  ],
+  "units": 40,
+  "readers": 97,
+  "responses": 1743,
+  "readers_per_unit": 43.5,
+  "readers_per_unit_range": [
+   37,
+   50
+  ],
+  "units_with_several_readers": 40,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 40,
+  "units_matching_packet": 40,
+  "design": "English study only, two lists; each reader read one version of each item. Readers are split within lists.",
+  "split_groups": 2,
+  "splits": 1000,
+  "split_half_reliability": 0.9292796785981475,
+  "split_half_interval": [
+   0.8767934614664329,
+   0.959378104000522
+  ],
+  "covariance_reliability": 0.924590015601758,
+  "covariance_reliability_interval": [
+   0.867383827698119,
+   0.9603386229331761
+  ],
+  "reader_weighted_split_half": 0.9285076726277278,
+  "half_correlation": 0.8686724574133201,
+  "units_in_both_halves": 40.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9192946985093213,
+  "packet_agreement": 0.2061385929103799,
+  "packet_formula_reliability": 0.9192946985093213,
+  "packet_formula_interval": [
+   0.8936921197874457,
+   0.9361940407903163
+  ],
+  "packet_formula_agreement": 0.2061385929103799,
+  "equal_weight_reliability": 0.9197936734317587,
+  "reader_offset_share": 0.15098370694034993,
+  "count_mean_correlation": 0.20167332391926707,
+  "difference": 0.0099849800888262,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "first_readback_risk",
+  "source": "first-readback",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/first-readback-v1/stimuli.jsonl",
+   ".cache/cogllm/core-features/readback/outcomes.jsonl",
+   ".cache/cogllm/semantic-tracking/reanalysis/outcomes.jsonl"
+  ],
+  "units": 2156,
+  "readers": 197,
+  "responses": 44194,
+  "readers_per_unit": 19.0,
+  "readers_per_unit_range": [
+   1,
+   51
+  ],
+  "units_with_several_readers": 2126,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 2156,
+  "units_matching_packet": 2156,
+  "design": "An English study with two lists and a German study with four; each reader read one version of each item. Readers are split within lists.",
+  "split_groups": 6,
+  "splits": 1000,
+  "split_half_reliability": 0.9609781379375054,
+  "split_half_interval": [
+   0.9545054234052133,
+   0.9662065848758136
+  ],
+  "covariance_reliability": 0.9617694054623592,
+  "covariance_reliability_interval": [
+   0.9558498331825993,
+   0.9669759311357236
+  ],
+  "reader_weighted_split_half": 0.8611507855292294,
+  "half_correlation": 0.9249050226912534,
+  "units_in_both_halves": 2098.853,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9678831046534478,
+  "packet_agreement": 0.25434016603439885,
+  "packet_formula_reliability": 0.9678831046534478,
+  "packet_formula_interval": [
+   0.9631515077169345,
+   0.9723130172055016
+  ],
+  "packet_formula_agreement": 0.25434016603439885,
+  "equal_weight_reliability": 0.9573505490925047,
+  "reader_offset_share": 0.02152140329872655,
+  "count_mean_correlation": -0.4638014864129311,
+  "difference": -0.006904966715942429,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "frick_after_first_report",
+  "source": "frick",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/frick-consistency/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/frick-consistency/prepared/metadata.jsonl",
+   ".cache/cogllm/semantic-tracking/frick-consistency/prepared/outcomes.jsonl"
+  ],
+  "units": 372,
+  "readers": 166,
+  "responses": 2275,
+  "readers_per_unit": 4.0,
+  "readers_per_unit_range": [
+   1,
+   37
+  ],
+  "units_with_several_readers": 304,
+  "raw_responses_outside_packet": 591,
+  "packet_units": 372,
+  "units_matching_packet": 372,
+  "design": "Four lists; each reader read ten stories, one version each. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.2658260880786804,
+  "split_half_interval": [
+   0.043527502596394915,
+   0.45874543283699415
+  ],
+  "covariance_reliability": 0.2849009435360524,
+  "covariance_reliability_interval": [
+   0.04499518567710253,
+   0.49094198853553617
+  ],
+  "reader_weighted_split_half": 0.3990094466797212,
+  "half_correlation": 0.15733709234744606,
+  "units_in_both_halves": 264.007,
+  "valid_splits": 1000,
+  "packet_reliability": 0.25080296455030054,
+  "packet_agreement": 0.13470376405133316,
+  "packet_formula_reliability": 0.25080296455030054,
+  "packet_formula_interval": [
+   0.0,
+   0.4949911015934265
+  ],
+  "packet_formula_agreement": 0.13470376405133305,
+  "equal_weight_reliability": 0.38440996461534704,
+  "reader_offset_share": 0.19009611038094643,
+  "count_mean_correlation": -0.08482644892355645,
+  "difference": 0.015023123528379867,
+  "flag": false,
+  "note": "591 raw responses belong to materials that the packet leaves out and are not used. Only units with a reader in each half enter a split: on average 264 of 372, so the split-half value describes the units with several readers. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "frick_first_report",
+  "source": "frick",
+  "score": "first report among readers still at risk",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/frick-consistency/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/frick-consistency/prepared/metadata.jsonl",
+   ".cache/cogllm/semantic-tracking/frick-consistency/prepared/outcomes.jsonl"
+  ],
+  "units": 464,
+  "readers": 180,
+  "responses": 18305,
+  "readers_per_unit": 39.0,
+  "readers_per_unit_range": [
+   7,
+   52
+  ],
+  "units_with_several_readers": 464,
+  "raw_responses_outside_packet": 5169,
+  "packet_units": 464,
+  "units_matching_packet": 464,
+  "design": "Four lists; each reader read ten stories, one version each. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.9539714145573164,
+  "split_half_interval": [
+   0.9327168220067292,
+   0.9669407327068187
+  ],
+  "covariance_reliability": 0.9523880928765763,
+  "covariance_reliability_interval": [
+   0.9281374910729826,
+   0.9672144493079298
+  ],
+  "reader_weighted_split_half": 0.9569407404192227,
+  "half_correlation": 0.9121243207370469,
+  "units_in_both_halves": 463.982,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9517752119315717,
+  "packet_agreement": 0.35484844017611544,
+  "packet_formula_reliability": 0.9517752119315717,
+  "packet_formula_interval": [
+   0.9385315707549993,
+   0.9628977641392084
+  ],
+  "packet_formula_agreement": 0.35484844017611544,
+  "equal_weight_reliability": 0.9540325466487272,
+  "reader_offset_share": 0.014867422285567268,
+  "count_mean_correlation": -0.054400324906428245,
+  "difference": 0.0021962026257447143,
+  "flag": false,
+  "note": "5169 raw responses belong to materials that the packet leaves out and are not used. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "frick_log_keypress_seconds",
+  "source": "frick",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/frick-consistency/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/frick-consistency/prepared/metadata.jsonl",
+   ".cache/cogllm/semantic-tracking/frick-consistency/prepared/outcomes.jsonl"
+  ],
+  "units": 464,
+  "readers": 180,
+  "responses": 20580,
+  "readers_per_unit": 40.0,
+  "readers_per_unit_range": [
+   38,
+   52
+  ],
+  "units_with_several_readers": 464,
+  "raw_responses_outside_packet": 5760,
+  "packet_units": 464,
+  "units_matching_packet": 464,
+  "design": "Four lists; each reader read ten stories, one version each. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.906810599587237,
+  "split_half_interval": [
+   0.8373713655165825,
+   0.9403374827308316
+  ],
+  "covariance_reliability": 0.9053759795507403,
+  "covariance_reliability_interval": [
+   0.8328764488066378,
+   0.9399712200471319
+  ],
+  "reader_weighted_split_half": 0.9078217488262553,
+  "half_correlation": 0.8306330478510631,
+  "units_in_both_halves": 464.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.8929112503223166,
+  "packet_agreement": 0.15938531426530056,
+  "packet_formula_reliability": 0.8929112503223164,
+  "packet_formula_interval": [
+   0.8746454313296014,
+   0.9041494550015537
+  ],
+  "packet_formula_agreement": 0.15938531426530028,
+  "equal_weight_reliability": 0.8923778157833752,
+  "reader_offset_share": 0.45189554603103266,
+  "count_mean_correlation": 0.32541203257233636,
+  "difference": 0.013899349264920424,
+  "flag": false,
+  "note": "5760 raw responses belong to materials that the packet leaves out and are not used. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "kerwer_comprehensibility",
+  "source": "kerwer",
+  "score": "rating on 8 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/kerwer-2021/holdout/model_input/stimuli.jsonl",
+   ".cache/cogllm/kerwer-2021/holdout/scoring/public-study-ratings.jsonl"
+  ],
+  "units": 36,
+  "readers": 166,
+  "responses": 1947,
+  "readers_per_unit": 55.0,
+  "readers_per_unit_range": [
+   11,
+   67
+  ],
+  "units_with_several_readers": 36,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 36,
+  "units_matching_packet": 36,
+  "design": "Each reader rated one version of each of twelve abstracts. The sets of versions differ from reader to reader, so there are no lists and readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.9569106381504773,
+  "split_half_interval": [
+   0.9330266880135175,
+   0.9747127007948894
+  ],
+  "covariance_reliability": 0.9557250226634122,
+  "covariance_reliability_interval": [
+   0.9225435352528002,
+   0.9822694279797458
+  ],
+  "reader_weighted_split_half": 0.9565402965245171,
+  "half_correlation": 0.9175880496499724,
+  "units_in_both_halves": 35.998,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9515902095847796,
+  "packet_agreement": 0.2613365873243845,
+  "packet_formula_reliability": 0.9515902095847796,
+  "packet_formula_interval": [
+   0.9183680544445292,
+   0.9639183151788466
+  ],
+  "packet_formula_agreement": 0.26133658732438364,
+  "equal_weight_reliability": 0.947498752705175,
+  "reader_offset_share": 0.2735955768829013,
+  "count_mean_correlation": -0.08417358576632862,
+  "difference": 0.005320428565697699,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "kerwer_confusion",
+  "source": "kerwer",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/kerwer-2021/holdout/model_input/stimuli.jsonl",
+   ".cache/cogllm/kerwer-2021/holdout/scoring/public-study-ratings.jsonl"
+  ],
+  "units": 36,
+  "readers": 166,
+  "responses": 1947,
+  "readers_per_unit": 55.0,
+  "readers_per_unit_range": [
+   11,
+   67
+  ],
+  "units_with_several_readers": 36,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 36,
+  "units_matching_packet": 36,
+  "design": "Each reader rated one version of each of twelve abstracts. The sets of versions differ from reader to reader, so there are no lists and readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.924901780448623,
+  "split_half_interval": [
+   0.8794478461055285,
+   0.9579527722946651
+  ],
+  "covariance_reliability": 0.9225492688515089,
+  "covariance_reliability_interval": [
+   0.8693233781558521,
+   0.9654969602133006
+  ],
+  "reader_weighted_split_half": 0.9289306891095005,
+  "half_correlation": 0.8609169086805301,
+  "units_in_both_halves": 35.999,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9174402154746236,
+  "packet_agreement": 0.17680993839696807,
+  "packet_formula_reliability": 0.9174402154746236,
+  "packet_formula_interval": [
+   0.8694714806796172,
+   0.9354963623340208
+  ],
+  "packet_formula_agreement": 0.17680993839696807,
+  "equal_weight_reliability": 0.9144013962248458,
+  "reader_offset_share": 0.2497062121698013,
+  "count_mean_correlation": 0.023031580329642195,
+  "difference": 0.007461564973999413,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "kerwer_frustration",
+  "source": "kerwer",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/kerwer-2021/holdout/model_input/stimuli.jsonl",
+   ".cache/cogllm/kerwer-2021/holdout/scoring/public-study-ratings.jsonl"
+  ],
+  "units": 36,
+  "readers": 166,
+  "responses": 1947,
+  "readers_per_unit": 55.0,
+  "readers_per_unit_range": [
+   11,
+   67
+  ],
+  "units_with_several_readers": 36,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 36,
+  "units_matching_packet": 36,
+  "design": "Each reader rated one version of each of twelve abstracts. The sets of versions differ from reader to reader, so there are no lists and readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.8045428040309557,
+  "split_half_interval": [
+   0.6826800895271055,
+   0.8954451120000215
+  ],
+  "covariance_reliability": 0.8012605913283188,
+  "covariance_reliability_interval": [
+   0.670234347929814,
+   0.8982744950757541
+  ],
+  "reader_weighted_split_half": 0.8250156248818055,
+  "half_correlation": 0.6766175125873362,
+  "units_in_both_halves": 35.999,
+  "valid_splits": 1000,
+  "packet_reliability": 0.7810819157004415,
+  "packet_agreement": 0.06989663502929568,
+  "packet_formula_reliability": 0.7810819157004417,
+  "packet_formula_interval": [
+   0.6351707911172108,
+   0.8375376577427229
+  ],
+  "packet_formula_agreement": 0.06989663502929568,
+  "equal_weight_reliability": 0.7806225453020994,
+  "reader_offset_share": 0.3057986014271003,
+  "count_mean_correlation": -0.07895747701267541,
+  "difference": 0.023460888330514185,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "oliver_first_confirmation_rt_log_milliseconds",
+  "source": "oliver",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/layout.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/outcomes.jsonl"
+  ],
+  "units": 86,
+  "readers": 52,
+  "responses": 2236,
+  "readers_per_unit": 26.0,
+  "readers_per_unit_range": [
+   26,
+   26
+  ],
+  "units_with_several_readers": 86,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 86,
+  "units_matching_packet": 86,
+  "design": "Four lists of 13 readers; every reader saw all 43 words, in one of two definition versions. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.7029593620475911,
+  "split_half_interval": [
+   0.570539719072382,
+   0.7892748419296566
+  ],
+  "covariance_reliability": 0.7003741953041256,
+  "covariance_reliability_interval": [
+   0.562373391089268,
+   0.7873103101240152
+  ],
+  "reader_weighted_split_half": 0.7029593620475911,
+  "half_correlation": 0.5447141188991641,
+  "units_in_both_halves": 86.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.6670395776376475,
+  "packet_agreement": 0.07153998522554308,
+  "packet_formula_reliability": 0.6670395776376475,
+  "packet_formula_interval": [
+   0.47880980190179007,
+   0.7623732038116148
+  ],
+  "packet_formula_agreement": 0.07153998522554308,
+  "equal_weight_reliability": 0.6670395776378178,
+  "reader_offset_share": 0.1860203793867402,
+  "count_mean_correlation": null,
+  "difference": 0.03591978440994359,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "oliver_first_definition_rt_log_milliseconds",
+  "source": "oliver",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/layout.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/outcomes.jsonl"
+  ],
+  "units": 86,
+  "readers": 52,
+  "responses": 2236,
+  "readers_per_unit": 26.0,
+  "readers_per_unit_range": [
+   26,
+   26
+  ],
+  "units_with_several_readers": 86,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 86,
+  "units_matching_packet": 86,
+  "design": "Four lists of 13 readers; every reader saw all 43 words, in one of two definition versions. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.8560706533509537,
+  "split_half_interval": [
+   0.753562085844742,
+   0.9101713018801008
+  ],
+  "covariance_reliability": 0.8554861679169842,
+  "covariance_reliability_interval": [
+   0.750512308170151,
+   0.9077187525887647
+  ],
+  "reader_weighted_split_half": 0.8560706533509537,
+  "half_correlation": 0.7503127457188524,
+  "units_in_both_halves": 86.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.826333752845478,
+  "packet_agreement": 0.1546961700970009,
+  "packet_formula_reliability": 0.826333752845478,
+  "packet_formula_interval": [
+   0.7269545680763517,
+   0.8810414712922436
+  ],
+  "packet_formula_agreement": 0.1546961700970009,
+  "equal_weight_reliability": 0.8263337528453921,
+  "reader_offset_share": 0.3635350562223519,
+  "count_mean_correlation": null,
+  "difference": 0.029736900505475616,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "oliver_first_delay_rt_log_milliseconds",
+  "source": "oliver",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/layout.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/outcomes.jsonl"
+  ],
+  "units": 82,
+  "readers": 43,
+  "responses": 242,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   1,
+   5
+  ],
+  "units_with_several_readers": 69,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 82,
+  "units_matching_packet": 82,
+  "design": "Four lists of 13 readers; every reader saw all 43 words, in one of two definition versions. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": -0.12025024326290751,
+  "split_half_interval": [
+   -0.5421998878797358,
+   0.19529294135423395
+  ],
+  "covariance_reliability": -0.12954816781808673,
+  "covariance_reliability_interval": [
+   -0.558312071154858,
+   0.21638544305400112
+  ],
+  "reader_weighted_split_half": -0.037737352054458176,
+  "half_correlation": -0.04985904379220884,
+  "units_in_both_halves": 52.949,
+  "valid_splits": 1000,
+  "packet_reliability": 0.0,
+  "packet_agreement": 0.0,
+  "packet_formula_reliability": 0.0,
+  "packet_formula_interval": [
+   0.0,
+   0.17165262924321514
+  ],
+  "packet_formula_agreement": 0.0,
+  "equal_weight_reliability": 0.0,
+  "reader_offset_share": 0.10057417942815529,
+  "count_mean_correlation": 0.046113398416116315,
+  "difference": -0.12025024326290751,
+  "flag": true,
+  "note": "Only units with a reader in each half enter a split: on average 53 of 82, so the split-half value describes the units with several readers. The packet value lies inside the range of the random splits, so the gap is within the noise of the split."
+ },
+ {
+  "endpoint": "oliver_retest_initial_state",
+  "source": "oliver",
+  "score": "choice among 3 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/layout.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/outcomes.jsonl"
+  ],
+  "units": 86,
+  "readers": 52,
+  "responses": 2236,
+  "readers_per_unit": 26.0,
+  "readers_per_unit_range": [
+   25,
+   27
+  ],
+  "units_with_several_readers": 86,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 86,
+  "units_matching_packet": 86,
+  "design": "Four lists of 13 readers; every reader saw all 43 words, in one of two definition versions. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.7992667977404696,
+  "split_half_interval": [
+   0.7117623766632141,
+   0.8539200533858899
+  ],
+  "covariance_reliability": 0.7958022049563214,
+  "covariance_reliability_interval": [
+   0.7069805738559074,
+   0.8532562962657223
+  ],
+  "reader_weighted_split_half": 0.8003839087883,
+  "half_correlation": 0.6670159235041813,
+  "units_in_both_halves": 86.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.7804827686420072,
+  "packet_agreement": 0.12174687852069103,
+  "packet_formula_reliability": 0.7804827686420072,
+  "packet_formula_interval": [
+   0.6886072056861986,
+   0.8343261152742397
+  ],
+  "packet_formula_agreement": 0.12174687852069103,
+  "equal_weight_reliability": 0.7821120273578879,
+  "reader_offset_share": 0.15224858905735092,
+  "count_mean_correlation": null,
+  "difference": 0.01878402909846244,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "oliver_retest_target_confirmation",
+  "source": "oliver",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/layout.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/outcomes.jsonl"
+  ],
+  "units": 86,
+  "readers": 52,
+  "responses": 2236,
+  "readers_per_unit": 26.0,
+  "readers_per_unit_range": [
+   25,
+   27
+  ],
+  "units_with_several_readers": 86,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 86,
+  "units_matching_packet": 86,
+  "design": "Four lists of 13 readers; every reader saw all 43 words, in one of two definition versions. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.8478824161794669,
+  "split_half_interval": [
+   0.7673988304932648,
+   0.8991578702873384
+  ],
+  "covariance_reliability": 0.842143103358392,
+  "covariance_reliability_interval": [
+   0.749628336660659,
+   0.900366801757084
+  ],
+  "reader_weighted_split_half": 0.8474729417253447,
+  "half_correlation": 0.7374383353066379,
+  "units_in_both_halves": 86.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.8294621483521354,
+  "packet_agreement": 0.15834210067500584,
+  "packet_formula_reliability": 0.8294621483521354,
+  "packet_formula_interval": [
+   0.7635194484716632,
+   0.8674677709651022
+  ],
+  "packet_formula_agreement": 0.15834210067500584,
+  "equal_weight_reliability": 0.8310064389050845,
+  "reader_offset_share": 0.1390320904102487,
+  "count_mean_correlation": 0.20367386238916368,
+  "difference": 0.018420267827331527,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "oliver_retrieval_protocol_path",
+  "source": "oliver",
+  "score": "choice among 10 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/layout.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/outcomes.jsonl"
+  ],
+  "units": 86,
+  "readers": 52,
+  "responses": 2236,
+  "readers_per_unit": 26.0,
+  "readers_per_unit_range": [
+   26,
+   26
+  ],
+  "units_with_several_readers": 86,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 86,
+  "units_matching_packet": 86,
+  "design": "Four lists of 13 readers; every reader saw all 43 words, in one of two definition versions. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.7424358224678986,
+  "split_half_interval": [
+   0.6962202625150137,
+   0.7793384734055148
+  ],
+  "covariance_reliability": 0.7423728567354535,
+  "covariance_reliability_interval": [
+   0.6949520304307907,
+   0.7800035848872484
+  ],
+  "reader_weighted_split_half": 0.7424358224678985,
+  "half_correlation": 0.5907924807594898,
+  "units_in_both_halves": 86.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.7328152101663316,
+  "packet_agreement": 0.09542337178388682,
+  "packet_formula_reliability": 0.7328152101663316,
+  "packet_formula_interval": [
+   0.622015162091076,
+   0.8001059679105722
+  ],
+  "packet_formula_agreement": 0.09542337178388682,
+  "equal_weight_reliability": 0.7328152101663319,
+  "reader_offset_share": 0.08382127808872004,
+  "count_mean_correlation": null,
+  "difference": 0.009620612301567077,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "oliver_second_confirmation_rt_log_milliseconds",
+  "source": "oliver",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/layout.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/outcomes.jsonl"
+  ],
+  "units": 86,
+  "readers": 52,
+  "responses": 2236,
+  "readers_per_unit": 26.0,
+  "readers_per_unit_range": [
+   25,
+   27
+  ],
+  "units_with_several_readers": 86,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 86,
+  "units_matching_packet": 86,
+  "design": "Four lists of 13 readers; every reader saw all 43 words, in one of two definition versions. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.7691866400994898,
+  "split_half_interval": [
+   0.6056981633692288,
+   0.8490141799714505
+  ],
+  "covariance_reliability": 0.7639379245509624,
+  "covariance_reliability_interval": [
+   0.5947156525781989,
+   0.8507850158110024
+  ],
+  "reader_weighted_split_half": 0.7704747763369096,
+  "half_correlation": 0.6291456798856202,
+  "units_in_both_halves": 86.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.7305030566111598,
+  "packet_agreement": 0.09433728251328474,
+  "packet_formula_reliability": 0.7305030566111598,
+  "packet_formula_interval": [
+   0.6223463062449435,
+   0.7900645623490281
+  ],
+  "packet_formula_agreement": 0.09433728251328474,
+  "equal_weight_reliability": 0.7284530678476757,
+  "reader_offset_share": 0.26797064272953725,
+  "count_mean_correlation": 0.1753346394273765,
+  "difference": 0.03868358348833001,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "oliver_second_definition_rt_log_milliseconds",
+  "source": "oliver",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/layout.jsonl",
+   ".cache/cogllm/semantic-tracking/oliver-retrieval/prepared/outcomes.jsonl"
+  ],
+  "units": 86,
+  "readers": 52,
+  "responses": 2236,
+  "readers_per_unit": 26.0,
+  "readers_per_unit_range": [
+   25,
+   27
+  ],
+  "units_with_several_readers": 86,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 86,
+  "units_matching_packet": 86,
+  "design": "Four lists of 13 readers; every reader saw all 43 words, in one of two definition versions. Readers are split within lists.",
+  "split_groups": 4,
+  "splits": 1000,
+  "split_half_reliability": 0.8563102092709408,
+  "split_half_interval": [
+   0.7248309460532761,
+   0.913849866827666
+  ],
+  "covariance_reliability": 0.8550868857007661,
+  "covariance_reliability_interval": [
+   0.7241308527442708,
+   0.9139138125392807
+  ],
+  "reader_weighted_split_half": 0.857816878154037,
+  "half_correlation": 0.7516459793656302,
+  "units_in_both_halves": 86.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.8168966598247408,
+  "packet_agreement": 0.1476706556378749,
+  "packet_formula_reliability": 0.8168966598247408,
+  "packet_formula_interval": [
+   0.7030495766586138,
+   0.8729877139141182
+  ],
+  "packet_formula_agreement": 0.1476706556378749,
+  "equal_weight_reliability": 0.816703175483522,
+  "reader_offset_share": 0.338112170056461,
+  "count_mean_correlation": -0.10990570350537482,
+  "difference": 0.039413549446200014,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "onestop_answer_choice",
+  "source": "onestop",
+  "score": "answered correctly",
+  "primary": true,
+  "status": "regrouped units",
+  "raw_files": [
+   ".cache/cogllm/stage2/onestop/stimuli.jsonl",
+   ".cache/cogllm/stage2/onestop/trials.jsonl"
+  ],
+  "units": 648,
+  "readers": 970,
+  "responses": 1940,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   2,
+   3
+  ],
+  "units_with_several_readers": 648,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 1872,
+  "units_matching_packet": null,
+  "design": "About three readers answered the same two OneStopQA items. Readers are split within the pair of items they answered.",
+  "split_groups": 324,
+  "splits": 1000,
+  "split_half_reliability": 0.2711807989119534,
+  "split_half_interval": [
+   0.2004702735711775,
+   0.33807960766959905
+  ],
+  "covariance_reliability": 0.2945306401955553,
+  "covariance_reliability_interval": [
+   0.21216207878718005,
+   0.37577822965945995
+  ],
+  "reader_weighted_split_half": 0.27495912055124827,
+  "half_correlation": 0.15735677145685995,
+  "units_in_both_halves": 648.0,
+  "valid_splits": 1000,
+  "packet_reliability": null,
+  "packet_agreement": null,
+  "packet_formula_reliability": 0.29334758324316423,
+  "packet_formula_interval": [
+   0.1298447341770921,
+   0.41805752614679337
+  ],
+  "packet_formula_agreement": 0.12590219083525986,
+  "equal_weight_reliability": 0.3009220764581372,
+  "reader_offset_share": 0.082183683154468,
+  "count_mean_correlation": 0.056427309819715804,
+  "difference": null,
+  "flag": false,
+  "note": "Answers are grouped by the released item (article, paragraph, question and level), which ignores the random order of the four options. A packet row is one displayed order and mostly holds one answer. The packet has no estimate for this endpoint. Over all 648 regrouped units the reader-blind packet formula gives 0.29."
+ },
+ {
+  "endpoint": "onestop_rereading_first_read_correct",
+  "source": "onestop-rereading",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/onestop-rereading/raw/ia_Paragraph_ordinary.csv.zip",
+   ".cache/cogllm/onestop-rereading/raw/ia_Paragraph_repeated.csv.zip"
+  ],
+  "units": 371,
+  "readers": 180,
+  "responses": 1941,
+  "readers_per_unit": 6.0,
+  "readers_per_unit_range": [
+   1,
+   6
+  ],
+  "units_with_several_readers": 357,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 371,
+  "units_matching_packet": 371,
+  "design": "Each reader reread two articles and answered one question per paragraph. A unit is one paragraph of one released article text. No lists, so readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.21828710408592347,
+  "split_half_interval": [
+   0.043487556436667484,
+   0.35622384724419337
+  ],
+  "covariance_reliability": 0.2486314037664286,
+  "covariance_reliability_interval": [
+   0.04983788127280121,
+   0.40832466518965815
+  ],
+  "reader_weighted_split_half": 0.1941807383935024,
+  "half_correlation": 0.1246415935507139,
+  "units_in_both_halves": 330.066,
+  "valid_splits": 1000,
+  "packet_reliability": 0.27106328828838017,
+  "packet_agreement": 0.05568498331948689,
+  "packet_formula_reliability": 0.27106328828838017,
+  "packet_formula_interval": [
+   0.06984083613452137,
+   0.40647887408797134
+  ],
+  "packet_formula_agreement": 0.05568498331948689,
+  "equal_weight_reliability": 0.2553536844697948,
+  "reader_offset_share": 0.028313670135363143,
+  "count_mean_correlation": 0.09671100613975538,
+  "difference": -0.052776184202456694,
+  "flag": false,
+  "note": "Only units with a reader in each half enter a split: on average 330 of 371, so the split-half value describes the units with several readers. Units have few readers, so the two halves of a unit are often uneven, which pulls the Spearman-Brown value down; the covariance form gives 0.25. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "onestop_rereading_reread_correct",
+  "source": "onestop-rereading",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/onestop-rereading/raw/ia_Paragraph_ordinary.csv.zip",
+   ".cache/cogllm/onestop-rereading/raw/ia_Paragraph_repeated.csv.zip"
+  ],
+  "units": 371,
+  "readers": 180,
+  "responses": 1941,
+  "readers_per_unit": 6.0,
+  "readers_per_unit_range": [
+   1,
+   6
+  ],
+  "units_with_several_readers": 357,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 371,
+  "units_matching_packet": 371,
+  "design": "Each reader reread two articles and answered one question per paragraph. A unit is one paragraph of one released article text. No lists, so readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.19087137033498844,
+  "split_half_interval": [
+   0.05947046328481351,
+   0.3059068031663056
+  ],
+  "covariance_reliability": 0.21706737675325535,
+  "covariance_reliability_interval": [
+   0.06606713543478744,
+   0.3551976896932771
+  ],
+  "reader_weighted_split_half": 0.2281185410563762,
+  "half_correlation": 0.10682514810014142,
+  "units_in_both_halves": 329.093,
+  "valid_splits": 1000,
+  "packet_reliability": 0.199238044732318,
+  "packet_agreement": 0.06549677440757828,
+  "packet_formula_reliability": 0.199238044732318,
+  "packet_formula_interval": [
+   0.07216403398872627,
+   0.3242714934082395
+  ],
+  "packet_formula_agreement": 0.06549677440757828,
+  "equal_weight_reliability": 0.24332507856914584,
+  "reader_offset_share": 0.05655099763183972,
+  "count_mean_correlation": 0.0780910337384578,
+  "difference": -0.008366674397329549,
+  "flag": false,
+  "note": "Only units with a reader in each half enter a split: on average 329 of 371, so the split-half value describes the units with several readers. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "plaba_issue_set",
+  "source": "plaba",
+  "score": "choice among 64 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/plaba/stimuli.jsonl",
+   ".cache/cogllm/stage2/plaba/trials.jsonl"
+  ],
+  "units": 286,
+  "readers": 108,
+  "responses": 858,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   3,
+   3
+  ],
+  "units_with_several_readers": 286,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 286,
+  "units_matching_packet": 286,
+  "design": "Readers are nested in documents: about three readers rated every sentence and question of one document version. Readers are split within the set of documents they rated, so each half holds one or two readers of a unit.",
+  "split_groups": 43,
+  "splits": 1000,
+  "split_half_reliability": 0.4369555817124624,
+  "split_half_interval": [
+   0.39020736618404556,
+   0.48246518673916017
+  ],
+  "covariance_reliability": 0.46473223644361683,
+  "covariance_reliability_interval": [
+   0.41304119057335265,
+   0.5139622526015102
+  ],
+  "reader_weighted_split_half": 0.4369555817124624,
+  "half_correlation": 0.2798496433386268,
+  "units_in_both_halves": 283.129,
+  "valid_splits": 1000,
+  "packet_reliability": 0.4568659457253625,
+  "packet_agreement": 0.21898716845317268,
+  "packet_formula_reliability": 0.45686594572536265,
+  "packet_formula_interval": [
+   0.33189403490237923,
+   0.54849964721543
+  ],
+  "packet_formula_agreement": 0.2189871684531726,
+  "equal_weight_reliability": 0.4568659457253609,
+  "reader_offset_share": 0.1739161935819319,
+  "count_mean_correlation": null,
+  "difference": -0.019910364012900084,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "plaba_open_book_accuracy",
+  "source": "plaba",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/plaba/stimuli.jsonl",
+   ".cache/cogllm/stage2/plaba/trials.jsonl"
+  ],
+  "units": 312,
+  "readers": 220,
+  "responses": 935,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   2,
+   3
+  ],
+  "units_with_several_readers": 312,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 312,
+  "units_matching_packet": 312,
+  "design": "Readers are nested in documents: about three readers rated every sentence and question of one document version. Readers are split within the set of documents they rated, so each half holds one or two readers of a unit.",
+  "split_groups": 90,
+  "splits": 1000,
+  "split_half_reliability": 0.33432352904711454,
+  "split_half_interval": [
+   0.2319821560635371,
+   0.42958047603645627
+  ],
+  "covariance_reliability": 0.3539956585355943,
+  "covariance_reliability_interval": [
+   0.23662331965770658,
+   0.4660779608554275
+  ],
+  "reader_weighted_split_half": 0.3362331231988088,
+  "half_correlation": 0.20183116406593382,
+  "units_in_both_halves": 309.582,
+  "valid_splits": 1000,
+  "packet_reliability": 0.37621362977782463,
+  "packet_agreement": 0.1718012310007124,
+  "packet_formula_reliability": 0.37621362977782147,
+  "packet_formula_interval": [
+   0.18302023073072318,
+   0.48501463117820004
+  ],
+  "packet_formula_agreement": 0.1718012310007132,
+  "equal_weight_reliability": 0.38386337618400884,
+  "reader_offset_share": 0.1746509325169245,
+  "count_mean_correlation": 0.08562575151214893,
+  "difference": -0.04189010073071009,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "plaba_overall_perceived_understanding",
+  "source": "plaba",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/plaba/stimuli.jsonl",
+   ".cache/cogllm/stage2/plaba/trials.jsonl"
+  ],
+  "units": 78,
+  "readers": 220,
+  "responses": 234,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   3,
+   3
+  ],
+  "units_with_several_readers": 78,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 78,
+  "units_matching_packet": 78,
+  "design": "Readers are nested in documents: about three readers rated every sentence and question of one document version. Readers are split within the set of documents they rated, so each half holds one or two readers of a unit.",
+  "split_groups": 90,
+  "splits": 1000,
+  "split_half_reliability": 0.411169642262278,
+  "split_half_interval": [
+   0.26647936783389325,
+   0.533675021457779
+  ],
+  "covariance_reliability": 0.42541693012954046,
+  "covariance_reliability_interval": [
+   0.2631740180265682,
+   0.575884607734048
+  ],
+  "reader_weighted_split_half": 0.411169642262278,
+  "half_correlation": 0.26107192832681575,
+  "units_in_both_halves": 77.5,
+  "valid_splits": 1000,
+  "packet_reliability": 0.4474128573151612,
+  "packet_agreement": 0.21253007906497068,
+  "packet_formula_reliability": 0.4474128573151612,
+  "packet_formula_interval": [
+   0.17818483567495438,
+   0.5856662179302592
+  ],
+  "packet_formula_agreement": 0.21253007906497068,
+  "equal_weight_reliability": 0.44741285731516145,
+  "reader_offset_share": 0.5106417371625626,
+  "count_mean_correlation": null,
+  "difference": -0.03624321505288325,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "plaba_overall_processing_ease",
+  "source": "plaba",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/plaba/stimuli.jsonl",
+   ".cache/cogllm/stage2/plaba/trials.jsonl"
+  ],
+  "units": 78,
+  "readers": 220,
+  "responses": 234,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   3,
+   3
+  ],
+  "units_with_several_readers": 78,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 78,
+  "units_matching_packet": 78,
+  "design": "Readers are nested in documents: about three readers rated every sentence and question of one document version. Readers are split within the set of documents they rated, so each half holds one or two readers of a unit.",
+  "split_groups": 90,
+  "splits": 1000,
+  "split_half_reliability": 0.2502432059566175,
+  "split_half_interval": [
+   0.046421497269125825,
+   0.42450043412599353
+  ],
+  "covariance_reliability": 0.27200068695673096,
+  "covariance_reliability_interval": [
+   0.0464629157845635,
+   0.4807882414151925
+  ],
+  "reader_weighted_split_half": 0.2502432059566175,
+  "half_correlation": 0.1464413693847185,
+  "units_in_both_halves": 77.535,
+  "valid_splits": 1000,
+  "packet_reliability": 0.2954537299508416,
+  "packet_agreement": 0.1226410878922831,
+  "packet_formula_reliability": 0.2954537299508416,
+  "packet_formula_interval": [
+   0.0,
+   0.5110867025007846
+  ],
+  "packet_formula_agreement": 0.1226410878922831,
+  "equal_weight_reliability": 0.2954537299508421,
+  "reader_offset_share": 0.5414609615018114,
+  "count_mean_correlation": null,
+  "difference": -0.04521052399422415,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "plaba_perceived_understanding",
+  "source": "plaba",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/plaba/stimuli.jsonl",
+   ".cache/cogllm/stage2/plaba/trials.jsonl"
+  ],
+  "units": 609,
+  "readers": 220,
+  "responses": 1826,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   2,
+   3
+  ],
+  "units_with_several_readers": 609,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 609,
+  "units_matching_packet": 609,
+  "design": "Readers are nested in documents: about three readers rated every sentence and question of one document version. Readers are split within the set of documents they rated, so each half holds one or two readers of a unit.",
+  "split_groups": 90,
+  "splits": 1000,
+  "split_half_reliability": 0.5997499856828323,
+  "split_half_interval": [
+   0.5437147192816559,
+   0.6537537365312782
+  ],
+  "covariance_reliability": 0.6224799271891821,
+  "covariance_reliability_interval": [
+   0.5488141097445025,
+   0.6944061589368571
+  ],
+  "reader_weighted_split_half": 0.6006414462063374,
+  "half_correlation": 0.4289490557674317,
+  "units_in_both_halves": 603.45,
+  "valid_splits": 1000,
+  "packet_reliability": 0.6306578523133931,
+  "packet_agreement": 0.3652982937176895,
+  "packet_formula_reliability": 0.6306578523133931,
+  "packet_formula_interval": [
+   0.5346087076558307,
+   0.6875908571144177
+  ],
+  "packet_formula_agreement": 0.3652982937176894,
+  "equal_weight_reliability": 0.6328499914415586,
+  "reader_offset_share": 0.4444103502448765,
+  "count_mean_correlation": 0.01606766533318587,
+  "difference": -0.030907866630560776,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "plaba_processing_ease",
+  "source": "plaba",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/plaba/stimuli.jsonl",
+   ".cache/cogllm/stage2/plaba/trials.jsonl"
+  ],
+  "units": 609,
+  "readers": 220,
+  "responses": 1826,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   2,
+   3
+  ],
+  "units_with_several_readers": 609,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 609,
+  "units_matching_packet": 609,
+  "design": "Readers are nested in documents: about three readers rated every sentence and question of one document version. Readers are split within the set of documents they rated, so each half holds one or two readers of a unit.",
+  "split_groups": 90,
+  "splits": 1000,
+  "split_half_reliability": 0.524130336166329,
+  "split_half_interval": [
+   0.4471511932283748,
+   0.5887415808057219
+  ],
+  "covariance_reliability": 0.5548369258971443,
+  "covariance_reliability_interval": [
+   0.45244286861647337,
+   0.6403770692803781
+  ],
+  "reader_weighted_split_half": 0.5241492460078304,
+  "half_correlation": 0.3559778560095173,
+  "units_in_both_halves": 603.383,
+  "valid_splits": 1000,
+  "packet_reliability": 0.5527287691166916,
+  "packet_agreement": 0.2917374195319337,
+  "packet_formula_reliability": 0.5527287691166916,
+  "packet_formula_interval": [
+   0.44208863090209966,
+   0.6256017271299765
+  ],
+  "packet_formula_agreement": 0.2917374195319337,
+  "equal_weight_reliability": 0.552356929363657,
+  "reader_offset_share": 0.4506491699095455,
+  "count_mean_correlation": -0.031018978907578126,
+  "difference": -0.028598432950362573,
+  "flag": false,
+  "note": "Units have few readers, so the two halves of a unit are often uneven, which pulls the Spearman-Brown value down; the covariance form gives 0.55. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "plaba_quiz_confidence",
+  "source": "plaba",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/plaba/stimuli.jsonl",
+   ".cache/cogllm/stage2/plaba/trials.jsonl"
+  ],
+  "units": 312,
+  "readers": 220,
+  "responses": 935,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   2,
+   3
+  ],
+  "units_with_several_readers": 312,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 312,
+  "units_matching_packet": 312,
+  "design": "Readers are nested in documents: about three readers rated every sentence and question of one document version. Readers are split within the set of documents they rated, so each half holds one or two readers of a unit.",
+  "split_groups": 90,
+  "splits": 1000,
+  "split_half_reliability": 0.3427640126138941,
+  "split_half_interval": [
+   0.23263258123253452,
+   0.4530459890376231
+  ],
+  "covariance_reliability": 0.37007818203170795,
+  "covariance_reliability_interval": [
+   0.2456514926775203,
+   0.4979511731436581
+  ],
+  "reader_weighted_split_half": 0.3460641972927437,
+  "half_correlation": 0.20832376562361982,
+  "units_in_both_halves": 309.545,
+  "valid_splits": 1000,
+  "packet_reliability": 0.34336318091345813,
+  "packet_agreement": 0.15466435141473894,
+  "packet_formula_reliability": 0.34336318091345974,
+  "packet_formula_interval": [
+   0.16747681041434148,
+   0.48081065103820475
+  ],
+  "packet_formula_agreement": 0.1546643514147384,
+  "equal_weight_reliability": 0.35366483275667643,
+  "reader_offset_share": 0.5466496940932537,
+  "count_mean_correlation": 0.051464366290196586,
+  "difference": -0.0005991682995640235,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "plaba_quiz_effort",
+  "source": "plaba",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/plaba/stimuli.jsonl",
+   ".cache/cogllm/stage2/plaba/trials.jsonl"
+  ],
+  "units": 312,
+  "readers": 220,
+  "responses": 935,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   2,
+   3
+  ],
+  "units_with_several_readers": 312,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 312,
+  "units_matching_packet": 312,
+  "design": "Readers are nested in documents: about three readers rated every sentence and question of one document version. Readers are split within the set of documents they rated, so each half holds one or two readers of a unit.",
+  "split_groups": 90,
+  "splits": 1000,
+  "split_half_reliability": 0.4080973341932434,
+  "split_half_interval": [
+   0.2997976734186903,
+   0.5050426737372299
+  ],
+  "covariance_reliability": 0.4410143363802407,
+  "covariance_reliability_interval": [
+   0.3185145602957504,
+   0.5595252953334602
+  ],
+  "reader_weighted_split_half": 0.4109266580471642,
+  "half_correlation": 0.25769421608902393,
+  "units_in_both_halves": 309.72,
+  "valid_splits": 1000,
+  "packet_reliability": 0.4096578473543994,
+  "packet_agreement": 0.19353120695118298,
+  "packet_formula_reliability": 0.4096578473543985,
+  "packet_formula_interval": [
+   0.11418689300939519,
+   0.5696482328211907
+  ],
+  "packet_formula_agreement": 0.19353120695118342,
+  "equal_weight_reliability": 0.4173860430601634,
+  "reader_offset_share": 0.5943906512249452,
+  "count_mean_correlation": -0.0019927965122847197,
+  "difference": -0.0015605131611560186,
+  "flag": false,
+  "note": "Units have few readers, so the two halves of a unit are often uneven, which pulls the Spearman-Brown value down; the covariance form gives 0.44. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "qiao_confidence",
+  "source": "qiao",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/outcomes.jsonl"
+  ],
+  "units": 16,
+  "readers": 251,
+  "responses": 1261,
+  "readers_per_unit": 86.0,
+  "readers_per_unit_range": [
+   38,
+   126
+  ],
+  "units_with_several_readers": 16,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 16,
+  "units_matching_packet": 16,
+  "design": "Each reader saw one of six presentations of the same case and rated at its stops, so units of one presentation share all their readers. Readers are split within presentations.",
+  "split_groups": 6,
+  "splits": 1000,
+  "split_half_reliability": 0.8539256783855649,
+  "split_half_interval": [
+   0.6102808701157446,
+   0.9566026793803667
+  ],
+  "covariance_reliability": 0.8203114798105093,
+  "covariance_reliability_interval": [
+   0.5192358593911024,
+   0.9464944210767684
+  ],
+  "reader_weighted_split_half": 0.8913078957705527,
+  "half_correlation": 0.7557103449007073,
+  "units_in_both_halves": 16.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.7730074008192194,
+  "packet_agreement": 0.05672874666317874,
+  "packet_formula_reliability": 0.773007400819214,
+  "packet_formula_interval": null,
+  "packet_formula_agreement": 0.05672874666317875,
+  "equal_weight_reliability": 0.7733475973733718,
+  "reader_offset_share": 0.6239545376104358,
+  "count_mean_correlation": 0.2826780112580902,
+  "difference": 0.08091827756634551,
+  "flag": false,
+  "note": "The covariance form, which does not assume even halves, gives 0.82. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "qiao_evidence_likelihood_if_guilty",
+  "source": "qiao",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/outcomes.jsonl"
+  ],
+  "units": 16,
+  "readers": 251,
+  "responses": 1261,
+  "readers_per_unit": 86.0,
+  "readers_per_unit_range": [
+   38,
+   126
+  ],
+  "units_with_several_readers": 16,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 16,
+  "units_matching_packet": 16,
+  "design": "Each reader saw one of six presentations of the same case and rated at its stops, so units of one presentation share all their readers. Readers are split within presentations.",
+  "split_groups": 6,
+  "splits": 1000,
+  "split_half_reliability": 0.9823456254110511,
+  "split_half_interval": [
+   0.9625900604799423,
+   0.9937747774012836
+  ],
+  "covariance_reliability": 0.9799759817483884,
+  "covariance_reliability_interval": [
+   0.957536453510245,
+   0.9929799887490754
+  ],
+  "reader_weighted_split_half": 0.9846216778565097,
+  "half_correlation": 0.9654331788190939,
+  "units_in_both_halves": 16.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9782509736193908,
+  "packet_agreement": 0.3825444557448659,
+  "packet_formula_reliability": 0.9782509736193906,
+  "packet_formula_interval": null,
+  "packet_formula_agreement": 0.3825444557448653,
+  "equal_weight_reliability": 0.9763282744138498,
+  "reader_offset_share": 0.15686473075256738,
+  "count_mean_correlation": 0.04633840534010009,
+  "difference": 0.004094651791660242,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "qiao_evidence_likelihood_if_not_guilty",
+  "source": "qiao",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/outcomes.jsonl"
+  ],
+  "units": 16,
+  "readers": 251,
+  "responses": 1261,
+  "readers_per_unit": 86.0,
+  "readers_per_unit_range": [
+   38,
+   126
+  ],
+  "units_with_several_readers": 16,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 16,
+  "units_matching_packet": 16,
+  "design": "Each reader saw one of six presentations of the same case and rated at its stops, so units of one presentation share all their readers. Readers are split within presentations.",
+  "split_groups": 6,
+  "splits": 1000,
+  "split_half_reliability": 0.9537351863509768,
+  "split_half_interval": [
+   0.9006417124538375,
+   0.9838016610794575
+  ],
+  "covariance_reliability": 0.9497787300987581,
+  "covariance_reliability_interval": [
+   0.8953594478088799,
+   0.9827048024123782
+  ],
+  "reader_weighted_split_half": 0.9666036710419919,
+  "half_correlation": 0.9123363378854981,
+  "units_in_both_halves": 16.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9452931352621456,
+  "packet_agreement": 0.23605237584237473,
+  "packet_formula_reliability": 0.9452931352621454,
+  "packet_formula_interval": null,
+  "packet_formula_agreement": 0.23605237584237473,
+  "equal_weight_reliability": 0.945249374493211,
+  "reader_offset_share": 0.253564054209075,
+  "count_mean_correlation": 0.061697518332099736,
+  "difference": 0.008442051088831115,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "qiao_final_verdict",
+  "source": "qiao",
+  "score": "chose 'guilty' over 'not_guilty'",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/outcomes.jsonl"
+  ],
+  "units": 2,
+  "readers": 251,
+  "responses": 251,
+  "readers_per_unit": 125.5,
+  "readers_per_unit_range": [
+   125,
+   126
+  ],
+  "units_with_several_readers": 2,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 2,
+  "units_matching_packet": 2,
+  "design": "Only two units (one per study) carry a final verdict, so no correlation across units can be computed.",
+  "split_groups": 6,
+  "splits": 1000,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "covariance_reliability": null,
+  "reader_weighted_split_half": null,
+  "packet_reliability": 0.8198115040808409,
+  "packet_agreement": 0.034981562437012045,
+  "packet_formula_reliability": null,
+  "packet_formula_interval": null,
+  "packet_formula_agreement": null,
+  "equal_weight_reliability": null,
+  "reader_offset_share": null,
+  "count_mean_correlation": null,
+  "difference": null,
+  "flag": false,
+  "note": "Only 2 units, so no correlation across units can be computed."
+ },
+ {
+  "endpoint": "qiao_guilt_rating",
+  "source": "qiao",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/qiao-evidence/prepared-v2/outcomes.jsonl"
+  ],
+  "units": 16,
+  "readers": 251,
+  "responses": 1261,
+  "readers_per_unit": 86.0,
+  "readers_per_unit_range": [
+   38,
+   126
+  ],
+  "units_with_several_readers": 16,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 16,
+  "units_matching_packet": 16,
+  "design": "Each reader saw one of six presentations of the same case and rated at its stops, so units of one presentation share all their readers. Readers are split within presentations.",
+  "split_groups": 6,
+  "splits": 1000,
+  "split_half_reliability": 0.954783393814298,
+  "split_half_interval": [
+   0.876696040433163,
+   0.9886407746521014
+  ],
+  "covariance_reliability": 0.9506115388747183,
+  "covariance_reliability_interval": [
+   0.8651085074081373,
+   0.9870205937266797
+  ],
+  "reader_weighted_split_half": 0.9729968860708343,
+  "half_correlation": 0.915028353788892,
+  "units_in_both_halves": 16.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9381547586177356,
+  "packet_agreement": 0.24640695336539925,
+  "packet_formula_reliability": 0.9381547586177359,
+  "packet_formula_interval": null,
+  "packet_formula_agreement": 0.24640695336539925,
+  "equal_weight_reliability": 0.9413554734320322,
+  "reader_offset_share": 0.6134298492143883,
+  "count_mean_correlation": 0.09500740112105938,
+  "difference": 0.016628635196562436,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "race_answer_choice",
+  "source": "race",
+  "score": "answered correctly",
+  "primary": true,
+  "status": "regrouped units",
+  "raw_files": [
+   ".cache/cogllm/stage6/race/inputs.jsonl",
+   ".cache/cogllm/stage6/race/design.jsonl",
+   ".cache/cogllm/raw/onestop/qa.tsv",
+   ".cache/cogllm/stage6/race-runs/cogllm-stage6-race-20261120T181401Z-d6e92f78/local-outcomes/outcomes.jsonl"
+  ],
+  "units": 648,
+  "readers": 970,
+  "responses": 1940,
+  "readers_per_unit": 3.0,
+  "readers_per_unit_range": [
+   2,
+   3
+  ],
+  "units_with_several_readers": 648,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 1851,
+  "units_matching_packet": null,
+  "design": "About three readers answered the same two RACE items. Readers are split within the pair of items they answered.",
+  "split_groups": 324,
+  "splits": 1000,
+  "split_half_reliability": 0.45836878059366826,
+  "split_half_interval": [
+   0.4082374089472215,
+   0.5081092391243631
+  ],
+  "covariance_reliability": 0.4873153863416062,
+  "covariance_reliability_interval": [
+   0.4262501831113659,
+   0.5467871747240861
+  ],
+  "reader_weighted_split_half": 0.46043343723002644,
+  "half_correlation": 0.29768717362265923,
+  "units_in_both_halves": 648.0,
+  "valid_splits": 1000,
+  "packet_reliability": null,
+  "packet_agreement": null,
+  "packet_formula_reliability": 0.48678481375626104,
+  "packet_formula_interval": [
+   0.40215316237489634,
+   0.5564880271038929
+  ],
+  "packet_formula_agreement": 0.24330737493068122,
+  "equal_weight_reliability": 0.48969415796653887,
+  "reader_offset_share": 0.08003531014797652,
+  "count_mean_correlation": 0.008209047892130296,
+  "difference": null,
+  "flag": false,
+  "note": "Answers are grouped by the released item (article, question number and level), which ignores the random order of the four options. A packet row is one displayed order and mostly holds one answer. The packet has no estimate for this endpoint. Over all 648 regrouped units the reader-blind packet formula gives 0.49."
+ },
+ {
+  "endpoint": "rodger_paired_effectiveness",
+  "source": "rodger",
+  "score": "rating after reading",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/stimulus_metadata.jsonl",
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/outcomes.jsonl"
+  ],
+  "units": 36,
+  "readers": 301,
+  "responses": 1806,
+  "readers_per_unit": 50.0,
+  "readers_per_unit_range": [
+   48,
+   52
+  ],
+  "units_with_several_readers": 36,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 36,
+  "units_matching_packet": 36,
+  "design": "Each reader rated all six policies, each with one evidence text. The sets of texts differ from reader to reader, so there are no lists and readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.8541115759845676,
+  "split_half_interval": [
+   0.777706039042998,
+   0.9128633994280303
+  ],
+  "covariance_reliability": 0.8545104355091057,
+  "covariance_reliability_interval": [
+   0.7740776055029677,
+   0.9206741167445988
+  ],
+  "reader_weighted_split_half": 0.8536520423028273,
+  "half_correlation": 0.7470184210875715,
+  "units_in_both_halves": 36.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.8478251940769982,
+  "packet_agreement": 0.09962200978989208,
+  "packet_formula_reliability": 0.8478251940769982,
+  "packet_formula_interval": [
+   0.5342455470765317,
+   0.8870951134467863
+  ],
+  "packet_formula_agreement": 0.09962200978989208,
+  "equal_weight_reliability": 0.8478664776231987,
+  "reader_offset_share": 0.2560711114292219,
+  "count_mean_correlation": 0.018851985706525517,
+  "difference": 0.0062863819075693605,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "rodger_paired_effectiveness",
+  "source": "rodger",
+  "score": "change in rating",
+  "primary": false,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/stimulus_metadata.jsonl",
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/outcomes.jsonl"
+  ],
+  "units": 36,
+  "readers": 301,
+  "responses": 1806,
+  "readers_per_unit": 50.0,
+  "readers_per_unit_range": [
+   48,
+   52
+  ],
+  "units_with_several_readers": 36,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 36,
+  "units_matching_packet": 36,
+  "design": "Each reader rated all six policies, each with one evidence text. The sets of texts differ from reader to reader, so there are no lists and readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.6976447806665713,
+  "split_half_interval": [
+   0.5189737362119484,
+   0.8265548785675955
+  ],
+  "covariance_reliability": 0.6953918571505175,
+  "covariance_reliability_interval": [
+   0.519773653143485,
+   0.8328054224432113
+  ],
+  "reader_weighted_split_half": 0.6983312429154979,
+  "half_correlation": 0.5409534377147479,
+  "units_in_both_halves": 36.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.6942054482793205,
+  "packet_agreement": 0.043429526319331085,
+  "packet_formula_reliability": 0.6942054482793205,
+  "packet_formula_interval": [
+   0.43502191171671967,
+   0.7754503088687237
+  ],
+  "packet_formula_agreement": 0.043429526319331085,
+  "equal_weight_reliability": 0.6942778840899898,
+  "reader_offset_share": 0.08878425765075411,
+  "count_mean_correlation": -0.16026035752066276,
+  "difference": 0.003439332387250804,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "rodger_paired_support",
+  "source": "rodger",
+  "score": "rating after reading",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/stimulus_metadata.jsonl",
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/outcomes.jsonl"
+  ],
+  "units": 36,
+  "readers": 301,
+  "responses": 1806,
+  "readers_per_unit": 50.0,
+  "readers_per_unit_range": [
+   48,
+   52
+  ],
+  "units_with_several_readers": 36,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 36,
+  "units_matching_packet": 36,
+  "design": "Each reader rated all six policies, each with one evidence text. The sets of texts differ from reader to reader, so there are no lists and readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.9012349787942479,
+  "split_half_interval": [
+   0.8494301968379607,
+   0.9418631952553366
+  ],
+  "covariance_reliability": 0.9017231979987295,
+  "covariance_reliability_interval": [
+   0.8438648336119519,
+   0.9461090221518694
+  ],
+  "reader_weighted_split_half": 0.9009722199443498,
+  "half_correlation": 0.8211066791146541,
+  "units_in_both_halves": 36.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.8960589607418298,
+  "packet_agreement": 0.14625703680648863,
+  "packet_formula_reliability": 0.8960589607418298,
+  "packet_formula_interval": [
+   0.5311871824417567,
+   0.9330951600640954
+  ],
+  "packet_formula_agreement": 0.14625703680648863,
+  "equal_weight_reliability": 0.8960581245339813,
+  "reader_offset_share": 0.2311033043991851,
+  "count_mean_correlation": 0.030623538151228702,
+  "difference": 0.005176018052418074,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "rodger_paired_support",
+  "source": "rodger",
+  "score": "change in rating",
+  "primary": false,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/stimuli.jsonl",
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/stimulus_metadata.jsonl",
+   ".cache/cogllm/semantic-tracking/rodger-belief/prepared/outcomes.jsonl"
+  ],
+  "units": 36,
+  "readers": 301,
+  "responses": 1806,
+  "readers_per_unit": 50.0,
+  "readers_per_unit_range": [
+   48,
+   52
+  ],
+  "units_with_several_readers": 36,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 36,
+  "units_matching_packet": 36,
+  "design": "Each reader rated all six policies, each with one evidence text. The sets of texts differ from reader to reader, so there are no lists and readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.630091471575303,
+  "split_half_interval": [
+   0.4502992748828279,
+   0.7905804506519336
+  ],
+  "covariance_reliability": 0.62850376555846,
+  "covariance_reliability_interval": [
+   0.4414322495988482,
+   0.7855890889884678
+  ],
+  "reader_weighted_split_half": 0.6315173052281283,
+  "half_correlation": 0.46601038316071114,
+  "units_in_both_halves": 36.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.625039665524523,
+  "packet_agreement": 0.03232861749892023,
+  "packet_formula_reliability": 0.625039665524523,
+  "packet_formula_interval": [
+   0.23164644221180117,
+   0.72328161839393
+  ],
+  "packet_formula_agreement": 0.03232861749892023,
+  "equal_weight_reliability": 0.624660315916698,
+  "reader_offset_share": 0.08331932982492472,
+  "count_mean_correlation": -0.029206752401141546,
+  "difference": 0.005051806050780039,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "scarecrow_retrospective_contradiction_mark_ordinal",
+  "source": "scarecrow",
+  "score": "word marked",
+  "primary": true,
+  "status": "not covered",
+  "raw_files": [],
+  "units": null,
+  "readers": null,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "packet_reliability": 0.5490438500245395,
+  "difference": null,
+  "flag": false,
+  "note": "semantic-tracking/scarecrow/grouped_data.csv lists the ten annotations of a text by position only; no worker identifier links an annotator across texts."
+ },
+ {
+  "endpoint": "studentannotations_comprehension_difficulty",
+  "source": "studentannotations",
+  "score": "rating on 5 ordered levels",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/studentannotations/guide-v1/model_input/stimuli.jsonl",
+   ".cache/cogllm/studentannotations/guide-v1/local/outcomes.jsonl",
+   ".cache/cogllm/studentannotations/guide-v1/local/trial-design.jsonl"
+  ],
+  "units": 1143,
+  "readers": 192,
+  "responses": 3160,
+  "readers_per_unit": 2.0,
+  "readers_per_unit_range": [
+   1,
+   38
+  ],
+  "units_with_several_readers": 675,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 1143,
+  "units_matching_packet": 1143,
+  "design": "Each student rated their own set of sentences and most sentences have one or two ratings; no lists, so readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.32232403150665423,
+  "split_half_interval": [
+   0.20205097624473123,
+   0.429073323207997
+  ],
+  "covariance_reliability": 0.3341774705069192,
+  "covariance_reliability_interval": [
+   0.20283238258027397,
+   0.451158322622093
+  ],
+  "reader_weighted_split_half": 0.4523110229096892,
+  "half_correlation": 0.1935301061631235,
+  "units_in_both_halves": 461.497,
+  "valid_splits": 1000,
+  "packet_reliability": 0.2699234344220986,
+  "packet_agreement": 0.16077318429785856,
+  "packet_formula_reliability": 0.2699234344220986,
+  "packet_formula_interval": [
+   0.18202042259782966,
+   0.3467050708226675
+  ],
+  "packet_formula_agreement": 0.16077318429785856,
+  "equal_weight_reliability": 0.26971064111168097,
+  "reader_offset_share": 0.19017939732860809,
+  "count_mean_correlation": -0.030061040656732502,
+  "difference": 0.052400597084555633,
+  "flag": false,
+  "note": "Only units with a reader in each half enter a split: on average 461 of 1143, so the split-half value describes the units with several readers. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "textcomplexityde_complexity",
+  "source": "textcomplexityde",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "not covered",
+  "raw_files": [],
+  "units": null,
+  "readers": null,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "packet_reliability": 0.870596866019448,
+  "difference": null,
+  "flag": false,
+  "note": "textcomplexityde/raw/ratings.csv holds only vote count, mean and standard deviation per sentence."
+ },
+ {
+  "endpoint": "textcomplexityde_lexical_difficulty",
+  "source": "textcomplexityde",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "not covered",
+  "raw_files": [],
+  "units": null,
+  "readers": null,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "packet_reliability": 0.8298703664588526,
+  "difference": null,
+  "flag": false,
+  "note": "textcomplexityde/raw/ratings.csv holds only vote count, mean and standard deviation per sentence."
+ },
+ {
+  "endpoint": "textcomplexityde_understandability",
+  "source": "textcomplexityde",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "not covered",
+  "raw_files": [],
+  "units": null,
+  "readers": null,
+  "split_half_reliability": null,
+  "split_half_interval": null,
+  "packet_reliability": 0.8007878982842854,
+  "difference": null,
+  "flag": false,
+  "note": "textcomplexityde/raw/ratings.csv holds only vote count, mean and standard deviation per sentence."
+ },
+ {
+  "endpoint": "turkish_comprehension_correct",
+  "source": "turkish",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/turkish-v5/source/2_soru_yanitlari-11.csv"
+  ],
+  "units": 3022,
+  "readers": 1480,
+  "responses": 22490,
+  "readers_per_unit": 7.0,
+  "readers_per_unit_range": [
+   2,
+   16
+  ],
+  "units_with_several_readers": 3022,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 3022,
+  "units_matching_packet": 3022,
+  "design": "Each reader answered questions on a few sentences of their own task; no lists, so readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.344315201542195,
+  "split_half_interval": [
+   0.3068043455834889,
+   0.3796221858024188
+  ],
+  "covariance_reliability": 0.3832600805717948,
+  "covariance_reliability_interval": [
+   0.33711525643428336,
+   0.42507595186218317
+  ],
+  "reader_weighted_split_half": 0.3706682075714618,
+  "half_correlation": 0.20811390260647158,
+  "units_in_both_halves": 2920.839,
+  "valid_splits": 1000,
+  "packet_reliability": 0.375283968373571,
+  "packet_agreement": 0.0839480042932959,
+  "packet_formula_reliability": 0.375283968373571,
+  "packet_formula_interval": [
+   0.32726519676489074,
+   0.4165927798388454
+  ],
+  "packet_formula_agreement": 0.0839480042932959,
+  "equal_weight_reliability": 0.3753093647904342,
+  "reader_offset_share": 0.1270745458916763,
+  "count_mean_correlation": -0.022460992340170908,
+  "difference": -0.03096876683137595,
+  "flag": false,
+  "note": "Units have few readers, so the two halves of a unit are often uneven, which pulls the Spearman-Brown value down; the covariance form gives 0.38. Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "turkish_sentence_comparison",
+  "source": "turkish",
+  "score": "chose 1 over 0",
+  "primary": true,
+  "status": "regrouped units",
+  "raw_files": [
+   ".cache/cogllm/turkish-v5/assay-v1/model_input/stimuli.jsonl",
+   ".cache/cogllm/turkish-v5/assay-v1/fit.jsonl",
+   ".cache/cogllm/turkish-v5/assay-v1/fit-truth.jsonl",
+   ".cache/cogllm/turkish-v5/assay-v1/test.jsonl",
+   ".cache/cogllm/turkish-v5/assay-v1/test-truth.jsonl"
+  ],
+  "units": 1397,
+  "readers": 1132,
+  "responses": 2183,
+  "readers_per_unit": 1.0,
+  "readers_per_unit_range": [
+   1,
+   4
+  ],
+  "units_with_several_readers": 619,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 2183,
+  "units_matching_packet": null,
+  "design": "Each reader compared one or two pairs; no lists, so readers are split at random.",
+  "split_groups": 0,
+  "splits": 1000,
+  "split_half_reliability": 0.30518032042737214,
+  "split_half_interval": [
+   0.1991834070404331,
+   0.40464492923996287
+  ],
+  "covariance_reliability": 0.3116842035635146,
+  "covariance_reliability_interval": [
+   0.2036966914074916,
+   0.414022271905372
+  ],
+  "reader_weighted_split_half": 0.3134251157631884,
+  "half_correlation": 0.1811902263342003,
+  "units_in_both_halves": 350.015,
+  "valid_splits": 1000,
+  "packet_reliability": null,
+  "packet_agreement": null,
+  "packet_formula_reliability": 0.207443261831307,
+  "packet_formula_interval": [
+   0.1607500656188458,
+   0.24853734332302835
+  ],
+  "packet_formula_agreement": 0.16744562653540193,
+  "equal_weight_reliability": 0.20863751728422586,
+  "reader_offset_share": 0.0019316446386964292,
+  "count_mean_correlation": -0.01988069205432995,
+  "difference": null,
+  "flag": false,
+  "note": "Judgments are grouped by sentence pair. Every repeat of a pair shows the two sentences in the same order, so the score (first sentence judged easier) keeps its meaning. A packet row is one judgment. Only units with a reader in each half enter a split: on average 350 of 1397, so the split-half value describes the units with several readers. The packet has no estimate for this endpoint. Over all 1397 regrouped units the reader-blind packet formula gives 0.21."
+ },
+ {
+  "endpoint": "yadav_full_sentence_difficulty",
+  "source": "yadav",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/yadav/raw/experiment1-stimuli.txt",
+   ".cache/cogllm/yadav/raw/experiment1-slider.rda",
+   ".cache/cogllm/yadav/raw/experiment2-stimuli.txt",
+   ".cache/cogllm/yadav/raw/experiment2-all-slider.rda"
+  ],
+  "units": 189,
+  "readers": 76,
+  "responses": 1701,
+  "readers_per_unit": 9.0,
+  "readers_per_unit_range": [
+   4,
+   12
+  ],
+  "units_with_several_readers": 189,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 189,
+  "units_matching_packet": 189,
+  "design": "Four lists within each language; each reader rated one version of each item. Readers are split within the released list number.",
+  "split_groups": 8,
+  "splits": 1000,
+  "split_half_reliability": 0.9119029513936677,
+  "split_half_interval": [
+   0.882793705070714,
+   0.9348498519649706
+  ],
+  "covariance_reliability": 0.9131788541710407,
+  "covariance_reliability_interval": [
+   0.8817502501758454,
+   0.9398387272737662
+  ],
+  "reader_weighted_split_half": 0.9161397606729874,
+  "half_correlation": 0.8383406720694812,
+  "units_in_both_halves": 188.806,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9103094154608975,
+  "packet_agreement": 0.5468176015846604,
+  "packet_formula_reliability": 0.9103094154608975,
+  "packet_formula_interval": [
+   0.8888198888595013,
+   0.9252115889935631
+  ],
+  "packet_formula_agreement": 0.5468176015846604,
+  "equal_weight_reliability": 0.9136361090730598,
+  "reader_offset_share": 0.23815458040041107,
+  "count_mean_correlation": -0.20580586455616215,
+  "difference": 0.0015935359327702292,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "yadav_paced_words_difficulty",
+  "source": "yadav",
+  "score": "mean reported value",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/yadav/raw/experiment1-stimuli.txt",
+   ".cache/cogllm/yadav/raw/experiment1-slider.rda",
+   ".cache/cogllm/yadav/raw/experiment2-stimuli.txt",
+   ".cache/cogllm/yadav/raw/experiment2-all-slider.rda"
+  ],
+  "units": 191,
+  "readers": 266,
+  "responses": 5924,
+  "readers_per_unit": 33.0,
+  "readers_per_unit_range": [
+   1,
+   36
+  ],
+  "units_with_several_readers": 190,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 191,
+  "units_matching_packet": 191,
+  "design": "Four lists within each language and sub-experiment; each reader rated one version of each item. Readers are split within the released list number.",
+  "split_groups": 16,
+  "splits": 1000,
+  "split_half_reliability": 0.9643172886292192,
+  "split_half_interval": [
+   0.9509061099855648,
+   0.9741040607056756
+  ],
+  "covariance_reliability": 0.9642245419884602,
+  "covariance_reliability_interval": [
+   0.9503845757059051,
+   0.9752175832158668
+  ],
+  "reader_weighted_split_half": 0.964592786650478,
+  "half_correlation": 0.9311510361633232,
+  "units_in_both_halves": 189.533,
+  "valid_splits": 1000,
+  "packet_reliability": 0.959055654380196,
+  "packet_agreement": 0.4551046960340131,
+  "packet_formula_reliability": 0.959055654380196,
+  "packet_formula_interval": [
+   0.9489807532614891,
+   0.966524727545537
+  ],
+  "packet_formula_agreement": 0.4551046960340133,
+  "equal_weight_reliability": 0.9576213075560529,
+  "reader_offset_share": 0.2826771288514701,
+  "count_mean_correlation": -0.27290032424669614,
+  "difference": 0.0052616342490231505,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "zhan_reference_form",
+  "source": "zhan",
+  "score": "choice among 3 categories",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/zhan/stimuli.jsonl",
+   ".cache/cogllm/stage2/zhan/trials.jsonl"
+  ],
+  "units": 36,
+  "readers": 50,
+  "responses": 780,
+  "readers_per_unit": 22.0,
+  "readers_per_unit_range": [
+   15,
+   26
+  ],
+  "units_with_several_readers": 36,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 36,
+  "units_matching_packet": 36,
+  "design": "Two lists; each reader continued one prompt type of each of 36 items. Readers are split within lists.",
+  "split_groups": 2,
+  "splits": 1000,
+  "split_half_reliability": 0.5489056098910503,
+  "split_half_interval": [
+   0.256039041639934,
+   0.7219563659295704
+  ],
+  "covariance_reliability": 0.546908551409289,
+  "covariance_reliability_interval": [
+   0.25533603539932526,
+   0.7218240879371239
+  ],
+  "reader_weighted_split_half": 0.5492383942460979,
+  "half_correlation": 0.38711854281589836,
+  "units_in_both_halves": 36.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.4865580827495438,
+  "packet_agreement": 0.0420558749754849,
+  "packet_formula_reliability": 0.4865580827495438,
+  "packet_formula_interval": [
+   0.1827255688016652,
+   0.6391150244345005
+  ],
+  "packet_formula_agreement": 0.0420558749754849,
+  "equal_weight_reliability": 0.4842441702340124,
+  "reader_offset_share": 0.28240974574924327,
+  "count_mean_correlation": null,
+  "difference": 0.06234752714150649,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ },
+ {
+  "endpoint": "zhan_remention",
+  "source": "zhan",
+  "score": "chose 'np2' over 'np1'",
+  "primary": true,
+  "status": "same units as the packet",
+  "raw_files": [
+   ".cache/cogllm/stage2/zhan/stimuli.jsonl",
+   ".cache/cogllm/stage2/zhan/trials.jsonl"
+  ],
+  "units": 72,
+  "readers": 50,
+  "responses": 1651,
+  "readers_per_unit": 23.0,
+  "readers_per_unit_range": [
+   15,
+   27
+  ],
+  "units_with_several_readers": 72,
+  "raw_responses_outside_packet": 0,
+  "packet_units": 72,
+  "units_matching_packet": 72,
+  "design": "Two lists; each reader continued one prompt type of each of 36 items. Readers are split within lists.",
+  "split_groups": 2,
+  "splits": 1000,
+  "split_half_reliability": 0.9386301250919367,
+  "split_half_interval": [
+   0.9062554539332668,
+   0.9615822425980824
+  ],
+  "covariance_reliability": 0.9377052663485361,
+  "covariance_reliability_interval": [
+   0.904634844820508,
+   0.961918791906569
+  ],
+  "reader_weighted_split_half": 0.9379969446135977,
+  "half_correlation": 0.8847168133935747,
+  "units_in_both_halves": 72.0,
+  "valid_splits": 1000,
+  "packet_reliability": 0.9335839633526531,
+  "packet_agreement": 0.3746296208386107,
+  "packet_formula_reliability": 0.9335839633526531,
+  "packet_formula_interval": [
+   0.9130488941854206,
+   0.9448865907433304
+  ],
+  "packet_formula_agreement": 0.3746296208386107,
+  "equal_weight_reliability": 0.932433821485691,
+  "reader_offset_share": 0.14158285560713849,
+  "count_mean_correlation": -0.20825101072416616,
+  "difference": 0.005046161739283517,
+  "flag": false,
+  "note": "Split-half and the packet value agree within 0.10."
+ }
+]
