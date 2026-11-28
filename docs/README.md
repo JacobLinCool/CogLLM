@@ -2,6 +2,10 @@
 
 [Try the public app](https://huggingface.co/spaces/JacobLinCool/CogLLM) or [read the model card](https://huggingface.co/JacobLinCool/CogLLM-Qwen3.5-2B).
 
+## Paper
+
+- [What CogLLM Recovers from Human Reading Studies](../publication/reader-agreement/README.md) is the short paper on the v0.2.0 reader, with its evidence file and an agent skill for the hosted reader.
+
 ## The released reader
 
 - [How far each forecast is from what reader agreement allows](../research/reader_agreement/results.md) measures how much readers agree on each response, compares the training choices behind the released reader, and lists the limits of the evidence.
