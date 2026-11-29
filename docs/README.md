@@ -10,11 +10,12 @@
 
 - [How far each forecast is from what reader agreement allows](../research/reader_agreement/results.md) measures how much readers agree on each response, compares the training choices behind the released reader, and lists the limits of the evidence.
 - [Reader-agreement protocol](../research/reader_agreement/protocol.md) defines the agreement measure, the scoring rule and every training comparison before it was run.
+- [Reader background](../research/reader_background/results.md) measures how much reader groups differ and tests an optional background input on PoTeC.
 - [Release verification](../release/v0.2.0-verification.json) records that the exported reader and the hosted app reproduce the training forecasts.
 
 ## The training method
 
-- [Observation models](research/union_training/observation-protocol.md) explain how each of the different kinds of human response becomes a loss at the point where the study measured it. The per-source rules are in [observation contracts A](../research/union_training/observation-contracts-a.md) and [B](../research/union_training/observation-contracts-b.md).
+- [Observation models](../research/union_training/observation-protocol.md) explain how each of the different kinds of human response becomes a loss at the point where the study measured it. The per-source rules are in [observation contracts A](../research/union_training/observation-contracts-a.md) and [B](../research/union_training/observation-contracts-b.md).
 - [Mathematical formulation](../research/mathematical-formulation.md) and [observation model](../research/observation-model.md) state the causal pass and the readouts formally.
 - [Formal holdout plan](../research/union_training/holdout-plan.md) fixes the studies kept out of all development, to be scored once at the end.
 - [Readers on other backbones](../research/backbone_transfer/results.md) compares Qwen3.5-2B, LFM3-1.7B and Gemma 4 E2B on the same texts.
