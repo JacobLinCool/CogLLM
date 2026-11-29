@@ -344,6 +344,143 @@ The largest losses with all material are on the first report of a contradiction 
 
 Together, the two sets of results say that the projection learned from responses does work that neither the other sources nor the text alone can do for a target. On the first tier, sharing gives a source at most what it gets alone, once it carries enough of the loss. [Fitting records](../results/reader-agreement/shared-space/fits.json) · [Fixed projections](../results/reader-agreement/shared-space/projections.json) · [Scores and paired differences](../results/reader-agreement/shared-space) · [Code](shared_space.py)
 
+## Four depths: cross-fitting and sharing
+
+Two earlier results rested on less than the reader we release: the gain of reading four depths had only the fixed split behind it, and the comparisons of sharing used the final layer. We repeated both on four depths. One Colab L4 job read every text once through the frozen FP32 backbone and stored the states at depths 6, 12, 18 and 24 at every reading stop, in bfloat16 as the L4 fits held them; it fitted nothing. Against the final-layer states archived earlier, its depth-24 states differ by about 0.0016 in relative RMS. The design and the reading rule were fixed in the protocol before any fit. [Protocol](protocol.md#four-depths-cross-fitting-and-sharing)
+
+**Cross-fitting confirms the gain of reading four depths.** With the five folds of the final-layer cross-fit, the layers arm attains 0.74 and 0.73 on the first tier, against 0.635 and 0.631 for the wide arm of the same seed, over 14 endpoints.
+
+| Layers − wide, cross-fitted | Readers agree | Clean mean | Half noise | Mostly noise |
+| --- | ---: | ---: | ---: | ---: |
+| Seed 1729 | +0.105 [+0.077, +0.133] | +0.052 [−0.025, +0.137] | +0.059 [+0.003, +0.124] | +0.017 [−0.034, +0.068] |
+| Seed 2718 | +0.103 [+0.074, +0.129] | +0.088 [+0.024, +0.152] | +0.028 [−0.032, +0.098] | +0.068 [+0.013, +0.135] |
+
+The tier means cover 14, 13, 8 and 17 endpoints. Both first-tier intervals lie above zero, so by the rule the gain is confirmed. It is the size the fixed split showed (+0.094 and +0.117), while the gain of separate sources, +0.03 on the fixed split, had shrunk to +0.014 under cross-fitting. On the clean-mean tier the cross-fitted gain is smaller than on the fixed split, and only the second seed's interval lies above zero. [Cross-fitted scores](../results/reader-agreement/four-depths)
+
+**On four depths, sharing again neither helps a source with little material nor limits one with all of it.** The same twelve targets, two shares, three fits and stopping rule as in the previous section; seed 1729 ran on the laptop and seed 2718 on a second L4 job, as the amendment fixed.
+
+| Mean attained share | Alone | Together | Together, half the loss |
+| --- | ---: | ---: | ---: |
+| Readers agree, 1/8 | 0.54, 0.52 | 0.56, 0.54 | 0.55, 0.55 |
+| Readers agree, all | 0.75, 0.74 | 0.74, 0.75 | 0.75, 0.74 |
+| Clean mean, 1/8 | 0.35, 0.29 | 0.39, 0.47 | 0.35, 0.44 |
+| Clean mean, all | 0.45, 0.48 | 0.64, 0.65 | 0.46, 0.57 |
+
+| Paired difference | Readers agree, 1/8 | Readers agree, all | Clean mean, all |
+| --- | ---: | ---: | ---: |
+| Together − alone, seed 1729 | +0.029 [−0.001, +0.066] | −0.018 [−0.034, −0.000] | +0.182 [+0.035, +0.252] |
+| Together − alone, seed 2718 | +0.027 [−0.022, +0.058] | +0.012 [−0.010, +0.031] | +0.163 [+0.073, +0.277] |
+| Half the loss − together, seed 1729 | −0.018 [−0.036, +0.009] | +0.015 [−0.007, +0.036] | −0.177 [−0.294, +0.026] |
+| Half the loss − together, seed 2718 | +0.006 [−0.020, +0.038] | −0.010 [−0.026, +0.010] | −0.081 [−0.252, +0.030] |
+| Half the loss − alone, seed 1729 | +0.011 [−0.001, +0.036] | −0.004 [−0.014, +0.013] | +0.005 [−0.122, +0.166] |
+| Half the loss − alone, seed 2718 | +0.033 [−0.004, +0.053] | +0.002 [−0.013, +0.020] | +0.083 [−0.015, +0.223] |
+
+At one eighth, together − alone is about +0.03 for both seeds, but both intervals include zero, so by the rule there is no evidence for the help; on the final layer, under the same stopping rule, it was +0.036 and −0.004. With all material, half the loss − together is +0.015 and −0.010, with both intervals including zero, so the rule no longer finds that the target's small part of the loss limits sharing; on the final layer it was +0.042 and +0.029, both above zero. The reason is visible in the first comparison: on four depths, training together with all material costs the first tier −0.018 for one seed and nothing for the other, against −0.043 and −0.028 on the final layer. With less cost to recover, giving the target more of the loss has nothing left to recover.
+
+**Four depths do more for a source with little material than sharing does.** Fitted alone at one eighth, the first tier reaches 0.54 and 0.52 on four depths against 0.26 and 0.25 on the final layer under the same stopping rule, and with all material 0.75 and 0.74 against 0.66 and 0.67. Across both shares, 13 of the 48 alone fits kept step 100 or earlier, against 19 of 48 on the final layer, so early stopping still occurs but less often. The gain from four depths at one eighth is about ten times the largest gain from sharing at the same share.
+
+**On the clean-mean tier, training together helps with all material for both seeds.** Together − alone is +0.18 and +0.16, both intervals above zero, and giving the target half the loss takes most of that back. The tier pools nine endpoints of mixed sources, and the rule fixed in advance reads only the first tier, so we report this as a finding to test, not as a result about sharing in general. Its pattern fits the reading below: a noisier endpoint gains from the general sense of difficulty other sources supply, and loses it when its own share of the loss grows.
+
+| Endpoint | 1/8: alone | 1/8: together − alone | All: alone | All: together − alone | All: half the loss − together |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `ambistory_joint` | 0.39 | −0.04, +0.04 | 0.47 | −0.01, +0.01 | +0.02, 0.00 |
+| `blott_2021_sentence_end_sense` | 0.55 | −0.03, +0.04 | 0.66 | +0.02, −0.05 | −0.02, +0.04 |
+| `context_first_readback` | 0.98 | −0.03, −0.02 | 0.98 | −0.04, −0.02 | +0.02, 0.00 |
+| `cwi_native_marked` | 0.60 | +0.02, −0.01 | 0.81 | −0.07, −0.04 | +0.07, +0.05 |
+| `cwi_nonnative_marked` | 0.64 | −0.04, −0.02 | 0.78 | −0.03, −0.03 | +0.05, +0.04 |
+| `first_readback_risk` | 0.81 | +0.01, +0.01 | 0.86 | −0.02, +0.03 | +0.05, +0.01 |
+| `frick_first_report` | 0.19 | −0.05, +0.01 | 0.64 | −0.14, +0.06 | +0.06, −0.05 |
+| `textcomplexityde_complexity` | 0.61 | +0.05, +0.11 | 0.76 | +0.03, +0.02 | −0.01, −0.04 |
+| `textcomplexityde_lexical_difficulty` | 0.47 | +0.06, +0.15 | 0.73 | +0.05, +0.02 | −0.04, −0.03 |
+| `textcomplexityde_understandability` | 0.53 | +0.05, 0.00 | 0.76 | +0.03, +0.01 | −0.03, −0.02 |
+| `yadav_full_sentence_difficulty` | 0.40 | +0.12, +0.09 | 0.76 | −0.02, +0.03 | +0.01, −0.04 |
+| `yadav_paced_words_difficulty` | 0.36 | +0.10, +0.05 | 0.78 | −0.01, 0.00 | 0.00, −0.04 |
+| `zhan_remention` | 0.30 | +0.15, −0.10 | 0.71 | −0.03, +0.12 | +0.02, −0.05 |
+
+The table gives the attained share on the 13 counted endpoints of the first tier. "Alone" columns are the mean of the two seeds; the differences give both seeds.
+
+**The split by what the endpoint measures holds in part.** At one eighth, both seeds still gain on the German sentence ratings (TextComplexityDE) and on Yadav's two difficulty ratings, as on the final layer. Marking a hard word in CWI no longer gains, because fitted alone on four depths it already reaches 0.60 to 0.64 with three families. The losses on judgments of fit are no longer shared by both seeds: Blott, AmbiStory and Frick lose for the first seed and gain or hold for the second. With all material, CWI is the one source that loses with training together for both seeds and gains back with half the loss for both. Differences by endpoint rest on four to nine development families each and move by several hundredths between seeds, so only signs shared by both seeds are read here.
+
+The two lines together say that, for this reader, the depth of the input matters far more than which other sources it trains with. The one result of the previous section that sharing seemed to need fixing, the target's small part of the loss, mostly disappears when the reader reads four depths. The released reader trains all sources together on four depths, and on the first tier that costs it at most about 0.02 against fitting each source alone. The fits took 4.1 and 4.3 hours per seed. [Scores and paired differences](../results/reader-agreement/four-depths) · [Code](shared_space.py) · [States and fits on Colab](train_l4.py)
+
+## Reading a short window of recent words
+
+People take in a few words at once and look back at recent ones. The reader so far forecasts from the backbone's state at one stop. We gave it the states at the ends of the four or eight words before each stop, pooled by learned weights and added to the stop's projected vector through a map that starts at zero. Nothing after the stop is read. One L4 job read every text once, at 442,170 places. The states passed the prefix check (1.1 × 10⁻⁵ after later text changed, 1.6 × 10⁻⁵ after padding). The job then fitted the three arms with two seeds each. The refitted layers readers stopped at the same steps and validation losses as in the job of 27 November. The design and the reading rule were fixed in the protocol before any fit. [Protocol](protocol.md#reading-a-short-window-of-recent-words)
+
+| Mean attained share | Layers | Window 4 | Window 8 |
+| --- | ---: | ---: | ---: |
+| Readers agree | 0.729, 0.755 | 0.754, 0.754 | 0.717, 0.748 |
+| Clean mean | 0.644, 0.651 | 0.625, 0.652 | 0.600, 0.642 |
+
+| Paired difference | Readers agree, seed 1729 | Readers agree, seed 2718 | Clean mean, seed 1729 | Clean mean, seed 2718 |
+| --- | ---: | ---: | ---: | ---: |
+| Window 4 − layers | +0.025 [−0.017, +0.047] | −0.000 [−0.033, +0.032] | −0.019 [−0.098, +0.100] | +0.001 [−0.094, +0.112] |
+| Window 8 − window 4 | −0.037 [−0.047, −0.013] | −0.007 [−0.026, +0.013] | −0.025 [−0.096, +0.039] | −0.010 [−0.080, +0.054] |
+| Window 8 − layers | −0.012 [−0.042, +0.012] | −0.007 [−0.039, +0.021] | −0.043 [−0.127, +0.071] | −0.009 [−0.104, +0.077] |
+
+**The window did not help.** On the first tier, *window 4 − layers* is +0.025 and 0.000, and both intervals include zero, so by the rule there is no evidence for the help. Eight words are worse than four for the first seed, with the interval below zero, and no better for the second. The validation losses agree: 0.9186 and 0.9214 for window 4 against 0.9035 and 0.9000 for the layers readers. Every window fit also stopped earlier, keeping step 300 to 900 against 1,100 and 1,700. The extra parameters are few (a 64 × 64 map and a dozen values). The earlier stop therefore suggests that the window lets the reader fit the fitting rows faster, not that it carries more of what generalises. This reading is not tested.
+
+**The reader did not use order within the window.** The learned pooling is almost even: its entropy is 0.995 of an even spread for every fit, and the distance values stay within ±0.15 of zero. The map itself grew, to a Frobenius norm of 3.0 to 3.9, so the pooled vector did enter the forecasts. What it added was roughly the mean of the recent words' projected states.
+
+| Endpoint | Layers | Window 4 − layers | Window 8 − layers |
+| --- | ---: | ---: | ---: |
+| `ambistory_joint` | 0.46 | +0.04, +0.00 | +0.03, +0.02 |
+| `blott_2021_sentence_end_sense` | 0.65 | +0.03, +0.08 | −0.02, +0.04 |
+| `context_first_readback` | 0.96 | −0.04, −0.02 | −0.10, −0.02 |
+| `cwi_native_marked` | 0.75 | −0.02, −0.04 | −0.07, −0.06 |
+| `cwi_nonnative_marked` | 0.74 | −0.01, −0.06 | −0.04, −0.06 |
+| `first_readback_risk` | 0.88 | −0.08, −0.04 | −0.12, −0.03 |
+| `frick_first_report` | 0.60 | +0.10, +0.01 | −0.10, −0.03 |
+| `textcomplexityde_complexity` | 0.77 | −0.01, −0.02 | 0.00, −0.02 |
+| `textcomplexityde_lexical_difficulty` | 0.76 | −0.01, −0.02 | +0.01, −0.01 |
+| `textcomplexityde_understandability` | 0.78 | −0.01, −0.01 | −0.01, −0.04 |
+| `yadav_full_sentence_difficulty` | 0.75 | +0.18, +0.11 | +0.13, +0.12 |
+| `yadav_paced_words_difficulty` | 0.77 | +0.15, +0.09 | +0.10, +0.10 |
+| `zhan_remention` | 0.78 | +0.04, −0.09 | +0.05, −0.10 |
+
+The table gives the attained share on the 13 counted endpoints of the first tier. "Layers" is the mean of the two seeds; the differences give both seeds.
+
+**The prediction was partly wrong.** We expected any gain on responses that combine recent words, among them the first move back in self-paced reading. Both readback endpoints lose instead, for both seeds and both widths, and so does marking a hard word in CWI. Both seeds gain on Blott's judgment of fit and on Yadav's two difficulty ratings, by +0.09 to +0.18. Yadav's ratings follow a sentence; a pooled view of its last words may add to the state at its end. With 17 families in the source and four to nine on the development rows, that gain needs the cross-fit before it counts.
+
+**The forecasts follow the manipulated differences more closely.** This comparison is reported alongside the rule, not part of it. At matching positions of paired versions (see "A high correlation can come from position alone"), window 4 raises the correlation of forecast and observed differences in Frick from 0.61 and 0.65 to 0.77 and 0.77. In the context readback study it rises from −0.01 and −0.02 to 0.15 and 0.16, while that endpoint's overall share falls slightly. Both rest on few families, 4 and 7, and carry no interval. Still, the window changes how the reader responds to what the study changed, more than its overall score shows. A test of the version differences with family intervals would settle whether that holds.
+
+Taken together: a pooled look at recent words does not raise the score by the rule fixed in advance, and the reader ignores order inside it. The effect on manipulated differences is the one sign that the window adds something beyond the stop's own state. [Scores and paired differences](../results/reader-agreement/window) · [Code](window.py)
+
+## The released reader on the formal holdouts
+
+The four sealed assays were scored once with the released reader, by the unchanged scoring functions of their notes. The readouts read the reader's 64-value shared vector where the notes read the earlier fit's state; everything else, including the rule for each assay, is the note's. All states were computed on the laptop, and cutting a text after a stop changed the stop's states by at most 6 × 10⁻⁶ in relative RMS over 44 sampled stops. Forecasts were sealed before any holdout response was loaded. [Protocol](protocol.md#formal-holdouts-with-the-released-reader) · [Forecasts and scores](../results/reader-agreement/holdouts) · [Code](holdouts.py)
+
+**Where the effect falls, the reader mostly agrees with readers; how large it is, it misses.** On the two syntactic-ambiguity assays the forecast differences between the ambiguous and the control version point the way readers' do at most positions, but they are one to two orders of magnitude smaller.
+
+| SAP self-paced reading | Readers, log time [95% interval] | Forecast | Direction |
+| --- | ---: | ---: | --- |
+| MV/RR, disambiguating word | +0.052 [+0.028, +0.078] | −0.037 | opposite |
+| MV/RR, next word | +0.253 [+0.228, +0.280] | +0.016 | same |
+| MV/RR, second word after | +0.167 [+0.142, +0.192] | −0.001 | opposite |
+| NP/S, disambiguating word | +0.051 [+0.032, +0.073] | +0.011 | same |
+| NP/S, next word | +0.086 [+0.059, +0.113] | +0.019 | same |
+| NP/S, second word after | +0.036 [+0.014, +0.056] | +0.005 | same |
+| NP/Z, disambiguating word | +0.129 [+0.110, +0.148] | −0.011 | opposite |
+| NP/Z, next word | +0.187 [+0.160, +0.214] | +0.033 | same |
+| NP/Z, second word after | +0.082 [+0.063, +0.100] | +0.013 | same |
+
+The direction agrees at one of three disambiguating words and at six of nine positions. Each value is the ambiguous minus the control version, averaged over 24 item pairs (23 for NP/Z, second word after). The ridge readout fitted on the Paape and Vasishth positions correlates 0.75 with their observed log times in sample. Two of the three opposite directions fall on the disambiguating word itself, where readers slow down less than on the next word.
+
+| Timkey eye movements | Readers [95% interval] | Forecast | Likelihood: reader − word length and position [95% interval] |
+| --- | ---: | ---: | ---: |
+| Regression out, next word | +19.1 [+16.0, +22.1] points | +0.45 points | −0.004 [−0.011, +0.007] |
+| Forward reading time, disambiguating word | +13.8 [+2.6, +23.4] ms | +1.4 ms | +0.024 [+0.009, +0.038] |
+| Gaze before a regression, disambiguating word | +48 [+26, +71] ms | +1.8 ms | +0.022 [+0.013, +0.032] |
+| Go-past time, next word | +674 [+564, +781] ms | +15 ms | +0.060 [+0.037, +0.083] |
+
+All four forecast effects point the way readers' do, at 2 % to 10 % of their size. The likelihood is the mean negative log likelihood per response, in nats, lower is better; for the three times the reader does worse than word length and position alone, and for regressions it does not differ. On held-out OneStop reading batches the reader's eye-movement readouts beat that baseline on three of the four measures (and tie on gaze before a regression), so what does not carry over is mostly the step from ordinary paragraphs to garden-path sentences.
+
+**Belief updating on Anglin fails.** Three of six comparisons go the published way and none falls within the ±0.5 tolerance, so the assay fails by its rule. Forecast changes are at most 0.06 points on the 1–8 scale, against 0.28 to 1.04 for readers. The readout comes from Rodger's paired policy ratings, which have one development family, and maps a 0–100 slider onto an eight-point scale; the forecast barely moves between the stops. [Scores](../results/reader-agreement/holdouts/scores/anglin.json)
+
+**Comprehension on Traditional Chinese MECO is as good as the base rate.** The reader's forecast of answering correctly gives 0.490 nats per answer against 0.482 for the OneStop base rate, a difference of +0.008 [−0.005, +0.024], which the note reads as undecided. Its mean forecast, 82.8 %, is close to the readers' 81.3 %. The readout is the OneStop first-reading endpoint, which is in the mostly-noise tier and attains −0.06 on development rows, so a forecast near the base rate is what its development score predicts. [Scores](../results/reader-agreement/holdouts/scores/meco.json)
+
+Taken together, the holdouts say the same as the version contrasts on the development rows: the released reader places effects of a manipulation largely where readers show them, but forecasts them far too small. On the two holdouts whose readout rests on a weak endpoint, Anglin and MECO, it adds nothing to a base rate.
+
 ## Do the sources share what they learn, and do they agree on difficulty?
 
 Sharing a projection neither helped a source nor, once the source carried enough of the loss, hurt it. Two explanations fit that: the sources measure different things, or they disagree. No document is read by two sources, so their responses cannot be compared on the same text. We fitted every source alone instead and asked two questions of those models, using only fitting and validation rows. Does one source's projection carry what another needs? And does one source's model of difficulty predict what another source's readers found hard? The design and the reading rules were fixed in the protocol before any of these models were fitted. [Protocol](protocol.md#do-the-sources-share-what-they-learn-and-do-they-agree-on-difficulty)
@@ -429,13 +566,13 @@ Before each sealing, the whole job ran on a CPU with a small random backbone of 
 - **Repeated looks at the development rows.** The refit arms were scored on development rows under the first training settings and again under the chosen ones. Settings were chosen on validation families, and the first-tier score did not move, but the development rows are no longer untouched.
 - **A favourable comparison for the released checkpoint.** Its training epoch was chosen on these development rows. The new arms never used them for fitting or selection.
 - **One seed for the cross-fitting and the ablation.** The four combinations ran once each, and their regularisation was the better of two settings by validation loss.
-- **The layers gain rests on the fixed split.** The four-depth states stayed on the GPU, so the layers arms could not be cross-fitted. On this split an earlier gain of +0.03, for separate sources, was not confirmed by cross-fitting. The layers gain is about three times as large and holds for both seeds, but it has not had that check.
+- **The layers cross-fit used bfloat16 states.** The four-depth states were stored in bfloat16, as the L4 fits held them, and refitted on the laptop. The cross-fit confirms the gain for both seeds on the first tier; on the clean-mean tier only the second seed's interval lies above zero.
 - **One adaptation run.** The adapted arm ran once: one seed, one rank and learning rate, updates to the attention projections only, and 1.75 of the three planned passes. It was scored on the fixed split. Its validation loss was checked every half pass, so a better state between two checks would have been missed. The result says that this setting did not help. It does not say that no change to the backbone can.
-- **Sharing tested on the final layer only.** The comparisons for sources with little material used the final-layer reader on the fixed split. Whether sharing behaves the same on four depths, where the reader has more to share, was not tested.
+- **Sharing on four depths, on the fixed split.** The sharing comparisons were repeated on four depths with two seeds, but on the fixed split only, with one stopping rule and three of the six fits. The wider shared vector and the fixed projections were not repeated there.
 - **Small material depends on the stopping rule.** Checking the validation loss every 25 steps instead of every 100 moved the alone fits at one eighth by more than most of the differences tested, because an early low point could end training. The comparisons at one eighth hold under one stopping rule each; a rule that does not hinge on a single early check, such as cross-fitting within the fitting families, was not tried.
 - **Fixed projections at one width.** The whitened and predictive projections were tried at 64 values only, with the LeJEPA defaults and a predictor of our choice. The predictive loss was adapted from images to text by predicting a later reading stop; other ways of forming the prediction were not tried.
 - **Agreement between sources is read through models.** No text is read by two sources, so agreement on difficulty was measured by letting one source's model forecast another's texts. A low or negative value can come from the model of the first source as well as from its readers, and heads applied to a kind of reading stop they never saw can fail for that reason alone.
-- **Formal holdouts.** SAP, Anglin and MECO were not scored with any reader in this study. They were scored once with the earlier joint fit of all sources (epoch 31, before the first release; [formal results](../results/union-observations-formal-l4/)), and its effects were too small on all of them.
+- **Formal holdouts.** The released reader was scored once on the four sealed assays, through readouts the scoring notes had fixed for an earlier fit: a ridge on Paape and Vasishth reading times for SAP, OneStop eye-movement readouts for Timkey, Rodger's paired ratings for Anglin and OneStop first-reading accuracy for MECO. The results say how far those readouts carry over, not how well a readout trained on each assay's own kind of response would do.
 - **Delegated code.** The reader-keyed script and the script for sources outside the packet were written by separate agents. We reran both end to end. For the first we confirmed that its units reproduce the packet and that its finding matches the corrected estimator. For the second we confirmed that it writes the same file on a rerun and that its one record shared with the packet matches exactly. We did not review either line by line, and for the outside sources the choice of unit and family follows each source note without a second check.
 
 ## Reproduce

@@ -158,6 +158,59 @@ Sharing a projection neither helped a source nor, once the source carried enough
 
 **One endpoint left out, after the models were fitted and before any correlation was computed.** PLABA's rating of the effort a quiz took has no documented direction and shares no row with an endpoint of PLABA whose direction is documented, so neither rule settles its direction. We leave it out rather than choose a direction ourselves.
 
+## Four depths: cross-fitting and sharing
+
+Two results rest on the final layer or on the fixed split alone. The gain of reading four depths was measured on the fixed split only, because the four-depth states stayed on the GPU. The comparisons of sharing used the final-layer reader only. We repeat both on four depths. We fixed this on 29 November 2026, before reading any four-depth state outside the L4 job of 27 November.
+
+**States.** One Colab L4 job reads every text once through the frozen FP32 backbone, passes the registered prefix check, and stores the states at depths 6, 12, 18 and 24 at every reading stop in bfloat16, the precision in which the L4 fits held them. The job fits nothing. All fits below run on the laptop from these states, with the settings of the frozen arms, weighting by reliability.
+
+**Cross-fitting the layers arm.** The five folds, the fold rule and the scoring of the final-layer cross-fit, applied to the layers arm, seed 1729, and seed 2718 if time allows. We compare *layers − wide*, by reliability, with the final-layer cross-fit of the same seed. Reading four depths is confirmed by cross-fitting if the first-tier difference is positive with an interval above zero. A seed whose wide cross-fit does not exist is reported against the other arms without that comparison.
+
+**Sharing on four depths.** The twelve targets, the two shares (one eighth and all of the fitting families), the 25-step checks, the 20,000-step limit and the target's own stopping point of the previous section, with three of its fits: *alone*, *together* and *together, target half the loss*. Seeds 1729 and 2718. Scoring pools each fit's forecasts per share and seed, as there; development rows are scored once, after all fits of a seed.
+
+**Amendment before any four-depth fit, 29 November.** A pilot of 100 steps on placeholder states showed that one together fit takes several minutes on the laptop, too long for both seeds overnight. Seed 1729 runs on the laptop; seed 2718 of the sharing fits runs in a second L4 job that reads the texts again and fits there with the same code, in the order: together with half the loss, together and alone with all material, then alone, together and together with half the loss at one eighth. A fit the job's time budget does not reach is reported as not run.
+
+**Reading the result.** As in the previous section: on the first tier, *together − alone* at one eighth shows help for a source with little material if positive with an interval above zero for both seeds; with all material, the target's small part of the loss limits sharing if *together with half the loss − together* is positive with an interval above zero for both seeds. We report the clean-mean tier, the other share and each first-tier endpoint alongside, and compare each difference with its final-layer value.
+
+## Reading a short window of recent words
+
+Readers do not take in a text strictly one word at a time. They process a few words in parallel, tolerate small changes of order within that span, and move back to recent words. The reader so far forecasts each response from the backbone's state at one reading stop. That state is computed from all earlier text, but the reader cannot look at the states of the words just before the stop, as a person can look back at them. We test whether giving it that access helps. We fixed this on 29 November 2026, before reading any state at a position other than a registered stop.
+
+**What the reader may see.** Only text up to the stop. Every response in the packet is either given after the whole visible display was read, and then its head already reads the state at the end of that display (CWI and CompLex read the target and the end of the display, ratings read the end of the text), or given online in a display that hides later text (self-paced regions, word by word, sentence by sentence). A window that reached past the stop would give the reader text that the human reader had not seen at that moment, so we do not test one on this packet. Forecasts that use text a reader saw after looking ahead belong to eye-movement data with free viewing, which the packet lacks (see the next section).
+
+**States.** One Colab L4 job reads every text once through the frozen FP32 backbone, passes the registered prefix check, and stores the states at depths 6, 12, 18 and 24 at every registered stop and at the ends of the eight words before it, in bfloat16. A word ends at a token followed by whitespace or the end of the text, or at a token whose last character is Chinese or Japanese. A stop near the start of its text has fewer earlier words; the missing places are left empty.
+
+**Reader.** The layers reader, plus a window. Each place of the window, the stop and its *k* earlier word ends, passes through the same shared projection. The earlier places are pooled with weights from a softmax over a score learned from the projected values plus a learned value for each distance from the stop. The pooled vector passes through a 64 × 64 map and is added to the stop's projected vector before the heads. The map starts at zero, so the window reader starts as the layers reader. The map, the score and the distance values carry the weight decay of the heads (4). Without evidence in the responses, the map stays small, and the pooling stays even over the window and ignores order. All other settings are those of the layers arm, weighting by reliability.
+
+**Arms**, on the fixed split, seeds 1729 and 2718, all fitted in the job in this order: *layers* (refitted, so the comparison is paired within the job), *window 4* and *window 8*. Four words is about the span over which readers take in words in parallel; eight words tests whether a longer look back adds more. If the time budget stops the job early, *window 8* is reported as not run, and *window 4* is compared with the layers readers of the 27 November job.
+
+**Reading the result.** The window helps if *window 4 − layers* on the first tier is positive with an interval above zero for both seeds. *Window 8 − window 4* is reported as secondary. A clear gain of eight words over four would mean that the reader uses context beyond the span readers process in parallel; we would report it as a gain, not as evidence of humanlike reading. We report the clean-mean tier, each first-tier endpoint and the version differences of the earlier section. We also report how far the learned distance values depart from zero and how evenly the pooling spreads, which shows whether the reader used order within the window. If the window helps on the fixed split, a cross-fit with the folds of the earlier section follows in another job.
+
+**Prediction.** The stop's state already summarises the earlier text, and the mean state of the stop's own word added nothing on four depths. We therefore expect a small effect at most. If there is one, it should fall on responses that combine recent words: judgments of fit (Blott, AmbiStory, Frick), re-mention (Zhan) and the first move back in self-paced reading. Ratings of a whole text at its end should not change.
+
+## Eye-movement paths with free viewing
+
+The packet's eye-movement-like responses come from key presses in self-paced reading. It holds no record of where the eyes went, and when, while the whole text was on screen. Training on such paths needs new sources. Before choosing any, we survey public corpora that release ordered fixations with word positions: their languages, displays, number of readers, reader information, tasks, access, and the licences of both the eye-movement data and the texts. A corpus enters only if its licences allow training a model and sending its texts to Colab. MECO is excluded, because it is a sealed formal holdout. PoTeC is excluded while its texts are licensed for display at UZH only. The survey fits no model. A separate protocol, fixed before any fit, will state the head that forecasts the next fixation. It will let the reader draw only on states up to the furthest word read so far, plus the words the source's display makes visible beside the fixation.
+
+## Formal holdouts with the released reader
+
+Four sealed assays have been kept out of all training and selection: Huang's SAP self-paced reading, Timkey's eye movements on the same SAP sentences, Anglin's Study 1 belief ratings, and the comprehension answers of the Traditional Chinese MECO. Each has a scoring note fixed before its first scoring ([SAP](../union_training/formal-sap-spr.md), [Timkey](../union_training/formal-timkey-eye.md), [Anglin](../union_training/formal-anglin-protocol.md), [MECO](../union_training/formal-meco-plan.md)). They were scored once, with an earlier joint fit. We now score the released reader on them, once. We fixed this on 29 November 2026, before computing any state of a holdout text with the released reader.
+
+**Reader.** The released reader: the layers arm weighted by reliability, seed 2718, the step chosen by validation loss ([reader.json](../results/reader-release/reader.json)). It was chosen without any holdout data. It trained on the same 27,167 texts that the earlier overlap checks compared with every holdout text, so those checks carry over.
+
+**What stays the same.** The prepared materials, the reading stops, the human data, the comparisons, the bootstrap settings and the rules for a pass, as each scoring note states them. Scores are computed by the unchanged scoring functions of the four notes.
+
+**What changes.** Where a note reads the earlier fit's 12-value shared state, the readouts read the released reader's 64-value shared vector at the same stop. The vector comes from one causal FP32 pass per text, with the states at depths 6, 12, 18 and 24 rounded to bfloat16 and projected as in training.
+
+- *SAP.* The ridge readout of log reading time is fitted on the 64 values and the log word count of the region, on the 628 Paape and Vasishth positions, with penalty 0.01, as the note fixes.
+- *Timkey.* The four OneStop eye-movement readouts are fitted on word length, log word position and the 64 values, with the note's folds, baselines and penalty.
+- *Anglin.* The released head of Rodger's paired policy ratings reads the three stops: the first as the rating before reading, the second and third as ratings after reading, with the head's offset for an after rating. Values return to Rodger's 0–100 scale with the centre and spread the reader trained with, and are projected onto Anglin's eight categories as the note fixes.
+- *MECO.* The released head for answering correctly after a first reading in OneStop reads the end of each passage. The baseline is the share of correct answers in that endpoint's training rows, 1,208 of 1,509, which is also the earlier sealed baseline.
+
+**Order.** On the laptop, so no holdout text leaves it: prepare the states, check on a sample of stops that cutting the text after the stop changes the stop's FP32 states, before rounding, by less than 0.001 in relative root mean square, seal all forecasts with their hashes, and only then load any human response of the holdouts.
+
+**Reading the result.** Each assay is read by its own note's rule: directions of the ambiguity effect at each SAP position, the four Timkey contrasts and their likelihood against the word-length-and-position baseline, the six Anglin comparisons for direction and the ±0.5 tolerance, and the MECO likelihood against the baseline. The rules do not change after the scores are seen.
+
 ## Reproduce
 
 ```sh
