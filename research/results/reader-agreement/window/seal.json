@@ -1,0 +1,148 @@
+{
+  "depths": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "development_rows_used_for_fitting_or_selection": false,
+  "documents": 27167,
+  "files_sha256": {
+    "causality.json": "3ae2261693b771ac4dcd78b717f23941a92b0ea8ca814f16b3fc5148b0a7da3a",
+    "layers-1729/fitting.json": "0335b2aea5b289907d061621e52a37930f24c100a6caef53c352be286b0dfb19",
+    "layers-1729/predictions.npz": "525cbca9e40a19504f259f7acb1af9c128317f37f69e0712f31b7cb113d5a8ec",
+    "layers-1729/reader.pt": "028d65c7efe127d422a5b1d35cb3bcc436cb7447ceb80535e122eaa225e7318f",
+    "layers-2718/fitting.json": "de3836440ddc26160914069ec40132d261fc0959ae066885b4794fe09fdef54f",
+    "layers-2718/predictions.npz": "47a5ee9846ce5609cf8fc2c7c63a0e2640711ca30f636039877d69c2c1e7c760",
+    "layers-2718/reader.pt": "71b4c27132f5db7468c42cc76b65874b73d7ce344b314f66d25382ac3d2ed6c8",
+    "window-4-1729/fitting.json": "93c268db03505ec12836cff61ea6659f59a002806734cf824cc0ccc3aad1ca98",
+    "window-4-1729/predictions.npz": "09a25c07b8f8db1fe4a7af1b2eedf1fe853a55b5313ec586fc02de2452f4e14e",
+    "window-4-1729/reader.pt": "ef383c0fba125003ca4308f1c191d84f5a1073f5ba41dc88cf4ade18419a857f",
+    "window-4-2718/fitting.json": "cb6af8c8352500fbc118cd3eb9df73e433073e930fc96174d5a31b32f786cb51",
+    "window-4-2718/predictions.npz": "38f4e365ad0546ff1101c3c0ab246d875598b3c22c26a0e0a06fd720a6255f86",
+    "window-4-2718/reader.pt": "ec8894c5695a77d8bac8ce6c483b3a16ca94d5b26681bb3a80827f97d9a4c578",
+    "window-8-1729/fitting.json": "f6c2aff5b618f3a591173cb5d5c1379ebed352cd1efae639d4a9faee6da7676c",
+    "window-8-1729/predictions.npz": "5555b5a6906c3951f9183a78d6744845f57f78167fc98ddb93bf711803a3b543",
+    "window-8-1729/reader.pt": "aaebe07924b56bbedf729a5c3ac3908492b8b63fee85c2082cec0e1cf35c977b",
+    "window-8-2718/fitting.json": "9fa63a2b5fe211d8bc213137f2793838104ce4fb865d784f47ceab7cef1111b7",
+    "window-8-2718/predictions.npz": "8ba11f5cf74a1997815b65afa308029f9f128c319455311cc15566c886be5847",
+    "window-8-2718/reader.pt": "8a7d01e8d81cfd70a1be33b756a0f8aa3fd729cb18e91b44ba05424a3591002d"
+  },
+  "gpu": "NVIDIA L4",
+  "index_sha256": "67dfe1912d6544a010caf9262564f1c1a6a38526bc1093ed7fe0b9911fb35d78",
+  "positions": 164220,
+  "precision": "float32 backbone and readers; cached states stored as bfloat16",
+  "protocol_sha256": "23e426ba1b5bf011e279c35f212f8e1d0f5edef3c86dc6da075443a5d1eb74ac",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "seconds": 3569.481228212,
+  "settings": {
+    "adapt": {
+      "accumulate": 4,
+      "alpha": 16,
+      "clip": 1.0,
+      "documents": 64,
+      "epochs": 3,
+      "lr": 0.0001,
+      "rank": 8,
+      "reader_lr": 0.0001,
+      "seconds": 4800,
+      "seed": 1729,
+      "start_arm": "layers-reliability",
+      "start_seed": 1729,
+      "tokens": 2048,
+      "warmup": 20,
+      "weight_decay": 0.01
+    },
+    "arms": {
+      "layers-reliability": {
+        "depths": "all",
+        "seeds": [
+          1729,
+          2718
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      },
+      "layers-tokens-reliability": {
+        "depths": "all+tokens",
+        "optional": true,
+        "seeds": [
+          1729,
+          2718
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      },
+      "wide-reliability": {
+        "depths": "final",
+        "optional": true,
+        "seeds": [
+          1729
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      },
+      "wide-tokens-reliability": {
+        "depths": "final+tokens",
+        "optional": true,
+        "seeds": [
+          1729,
+          2718
+        ],
+        "separate_sources": false,
+        "weighting": "reliability"
+      }
+    },
+    "budget_seconds": 17400,
+    "closing_seconds": 1500,
+    "depths": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "fit": {
+      "batch": 128,
+      "check_every": 100,
+      "dropout": 0.6,
+      "floor": 0.1,
+      "head_weight_decay": 4.0,
+      "input_dropout": 0.5,
+      "lr": 0.001,
+      "min_validation_families": 5,
+      "patience": 10,
+      "steps": 4000,
+      "validation_folds": 5,
+      "weight_decay": 1.0,
+      "width": 64
+    },
+    "phases": [
+      "window"
+    ],
+    "read_documents": 128,
+    "read_tokens": 6000,
+    "window": {
+      "arms": [
+        [
+          "layers",
+          0
+        ],
+        [
+          "window-4",
+          4
+        ],
+        [
+          "window-8",
+          8
+        ]
+      ],
+      "seeds": [
+        1729,
+        2718
+      ]
+    }
+  },
+  "stimuli_sha256": "498b2caf6cb53173edd4a473b8e9c20ca21830fc066ba52760cecc08c88e0e40",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.17.0"
+}

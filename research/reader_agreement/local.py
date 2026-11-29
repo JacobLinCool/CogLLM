@@ -40,6 +40,29 @@ def final_states(packet, shards):
     return matrix, lookup
 
 
+def layer_states(folder, packet=PACKET):
+    """Four-depth states of the 29 November L4 job, stored as bfloat16 bits, in the packet's stop order."""
+    import json as _json
+    index = _json.loads((folder / 'index.json').read_text(encoding='utf-8'))
+    parts = sorted(folder.glob('part-*.npy'))
+    bits = np.concatenate([np.load(part, allow_pickle=False) for part in parts])
+    lookup = {(row['id'], stop): i for i, (row, stop) in enumerate(
+        (row, stop) for row in read_jsonl(packet / 'coordinates.jsonl') for stop in row['stops'])}
+    if bits.shape[0] != index['positions'] or bits.shape[0] != len(lookup) or bits.shape[1] != 4:
+        raise ValueError('The four-depth states do not match the packet')
+    states = torch.from_numpy(bits).view(torch.bfloat16)
+    return states, lookup
+
+
+def load_states(layers=None, device='cpu'):
+    """The cache for `fit`: [stops, depths, 2048] from the archived final layer, or the four depths."""
+    if layers is None:
+        matrix, lookup = final_states(PACKET, SHARDS)
+        return torch.from_numpy(matrix)[:, None, :].to(device), lookup
+    states, lookup = layer_states(Path(layers))
+    return states.to(device).float() if str(device) != 'cpu' else states.float(), lookup
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)

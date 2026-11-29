@@ -12,14 +12,16 @@ PROTOCOL = Path(__file__).with_name('protocol.md')
 PACKET = Path('.cache/cogllm/adaptive-joint/inputs/observations')
 STIMULI = Path('.cache/cogllm/union-training/observations-2/stimuli.jsonl')
 KIND = 'reader-agreement-joint'
-BUDGET_SECONDS = {'frozen': 100 * 60, 'adapt': 150 * 60}   # one job per phase, so a lost runtime costs less
+BUDGET_SECONDS = {'frozen': 100 * 60, 'adapt': 150 * 60, 'states': 150 * 60, 'sharing': 330 * 60, 'window': 300 * 60}   # one job per phase, so a lost runtime costs less
 KEEPALIVE_SECONDS = 120     # a short cell this often; without it Colab reclaims the idle kernel's runtime
 CODE = (
     'research/backbone_transfer/extract.py', 'research/stage3/probe.py', 'research/stage3/run.py',
     'research/stage5/complex_tokenization.py', 'research/union_training/fit_observations.py',
     'research/union_training/observation_registry.py', 'research/union_training/observation_losses.py',
     'research/reader_agreement/agreement.py', 'research/reader_agreement/joint.py',
-    'research/reader_agreement/train_l4.py',
+    'research/reader_agreement/train_l4.py', 'research/reader_agreement/shared_space.py',
+    'research/reader_agreement/small_data.py', 'research/reader_agreement/local.py',
+    'research/reader_agreement/window.py',
 )
 SETTINGS = {
     'depths': [6, 12, 18, 24], 'read_tokens': 6000, 'read_documents': 128, 'fit': {},
@@ -51,6 +53,13 @@ def prepare(output, phase, reader=None):
     members = {f'observations/{name}': PACKET / name for name in names}
     members['stimuli.jsonl'] = STIMULI
     settings = {**SETTINGS, 'phases': [phase], 'budget_seconds': BUDGET_SECONDS[phase] - 600}
+    if phase == 'sharing':      # seed 2718 of the four-depth sharing fits; seed 1729 runs on the laptop
+        settings['sharing'] = {'seed': 2718, 'fits': [['together-half', '100'], ['together', '100'], ['alone', '100'],
+                                                      ['alone', '12'], ['together', '12'], ['together-half', '12']]}
+        settings['closing_seconds'] = 1500
+    if phase == 'window':       # protocol.md, "Reading a short window of recent words"
+        settings['window'] = {'arms': [['layers', 0], ['window-4', 4], ['window-8', 8]], 'seeds': [1729, 2718]}
+        settings['closing_seconds'] = 1500
     if phase == 'adapt':        # the fitted reader of the starting arm, from the finished frozen job
         if reader is None or not reader.is_file():
             raise ValueError('The adapt phase needs the reader fitted by the frozen phase')

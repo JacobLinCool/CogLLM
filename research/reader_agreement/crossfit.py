@@ -15,7 +15,7 @@ import torch
 
 from research.reader_agreement.agreement import clean
 from research.reader_agreement.joint import SETTINGS, fit, write_forecasts
-from research.reader_agreement.local import ARMS, PACKET, SHARDS, final_states
+from research.reader_agreement.local import ARMS, PACKET, load_states
 from research.union_training.fit_observations import load_tasks
 
 
@@ -32,15 +32,16 @@ if __name__ == '__main__':
     parser.add_argument('--arm', choices=list(ARMS), required=True)
     parser.add_argument('--seed', type=int, default=1729)
     parser.add_argument('--device', default='mps' if torch.backends.mps.is_available() else 'cpu')
+    parser.add_argument('--layers', type=Path, help='folder of four-depth states; the arm is then named layers-*')
     options = parser.parse_args()
     torch.set_num_threads(4)
     device = torch.device(options.device)
-    matrix, lookup = final_states(PACKET, SHARDS)
-    cache = torch.from_numpy(matrix)[:, None, :].to(device)
+    cache, lookup = load_states(options.layers, device)
     tasks = load_tasks(PACKET, lookup, device)
     folds = {task.name: np.asarray([fold_of(name) for name in task.family]) for task in tasks}
     weighting, separate = ARMS[options.arm]
-    target = options.out / f'{options.arm}-{options.seed}'
+    arm = options.arm.replace('wide', 'layers') if options.layers else options.arm
+    target = options.out / f'{arm}-{options.seed}'
     target.mkdir(parents=True, exist_ok=True)
     merged, records = {}, []
     for fold in range(FOLDS):
@@ -57,7 +58,7 @@ if __name__ == '__main__':
                     merged.setdefault((name, field), []).append(archive[key])
         records.append({'fold': fold, 'steps': record['steps'], 'selected_step': record['selected_step'],
                         'validation': record['validation'], 'seconds': record['seconds']})
-        print(f"{options.arm} seed {options.seed} fold {fold}: validation {record['validation']:.4f}, "
+        print(f"{arm} seed {options.seed} fold {fold}: validation {record['validation']:.4f}, "
               f"{record['seconds']:.0f} s", flush=True)
     (target / 'fold.npz').unlink()
     forecasts = {}
@@ -70,6 +71,6 @@ if __name__ == '__main__':
             if name == task.name:
                 forecasts[f'{name}.crossfit.{field}'] = np.concatenate(parts)[order]
     np.savez_compressed(target / 'predictions.npz', **forecasts)
-    (target / 'fitting.json').write_text(json.dumps(clean({'arm': options.arm, 'seed': options.seed, 'folds': FOLDS,
+    (target / 'fitting.json').write_text(json.dumps(clean({'arm': arm, 'seed': options.seed, 'folds': FOLDS,
                                                            'settings': SETTINGS, 'runs': records}), indent=1) + '\n',
                                          encoding='utf-8')

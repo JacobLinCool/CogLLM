@@ -22,6 +22,7 @@ from torch.nn import functional as F
 from research.backbone_transfer.extract import digest, load_language_model, read_json, stream_rows, write_json
 from research.reader_agreement.agreement import clean
 from research.reader_agreement.joint import SETTINGS, Reader, endpoint_multipliers, fit, split_rows, write_forecasts
+from research.reader_agreement.window import WindowReader, window_plan, word_ends
 from research.union_training.fit_observations import load_tasks, row_nll, weights
 
 
@@ -43,6 +44,7 @@ class Document:
     first: int       # row of the first stop in the packet's state order
     word: tuple = ()   # token position where the word that ends at each stop begins
     chars: tuple = ()  # length of that word in characters
+    ends: tuple = ()   # token positions where a word ends (window.word_ends)
 
 
 def load_backbone(model, candidate):
@@ -76,7 +78,8 @@ def tokenize(model, stimuli, packet):
                 start -= 1
             word.append(start)
             chars.append(stop - begin)
-        documents.append(Document(key, tuple(item.ids), index, first, tuple(word), tuple(chars)))
+        documents.append(Document(key, tuple(item.ids), index, first, tuple(word), tuple(chars),
+                                  tuple(word_ends(text, item.offsets))))
         first += len(stops)
     return documents, first
 
@@ -225,6 +228,36 @@ def extract(encoder, documents, total, depths, pad_id, settings, tokens_too=Fals
         raise ArithmeticError('Nonfinite backbone states')
     seconds = perf_counter() - start
     return cache, {**record, 'seconds': seconds, 'tokens_per_second': tokens / seconds, 'batches_halved': splits}
+
+
+@torch.no_grad()
+def extract_places(encoder, documents, positions, depths, pad_id, settings):
+    """States at the given token positions of each document, concatenated in document order: [places, depths, hidden]."""
+    starts = np.cumsum([0] + [len(p) for p in positions])
+    slot = {doc.key: (int(starts[i]), positions[i]) for i, doc in enumerate(documents)}
+    cache = torch.zeros((int(starts[-1]), len(depths), encoder.config.hidden_size), dtype=torch.bfloat16, device=DEVICE)
+    start, state = perf_counter(), {'tokens': 0, 'said': perf_counter()}
+    count = len(encoder.layers)
+
+    def read(batch):
+        answer, _, _ = forward(encoder, batch, pad_id)
+        shift = len(answer.hidden_states) - count
+        rows = torch.tensor([i for i, doc in enumerate(batch) for _ in slot[doc.key][1]], device=DEVICE)
+        columns = torch.tensor([t for doc in batch for t in slot[doc.key][1]], device=DEVICE)
+        where = torch.tensor([slot[doc.key][0] + j for doc in batch for j in range(len(slot[doc.key][1]))], device=DEVICE)
+        layers = [answer.last_hidden_state if depth == count else answer.hidden_states[depth - 1 + shift] for depth in depths]
+        cache[where] = torch.stack([layer[rows, columns] for layer in layers], dim=1).to(cache.dtype)
+        state['tokens'] += sum(len(doc.ids) for doc in batch)
+        if perf_counter() - state['said'] > 60:
+            state['said'] = perf_counter()
+            print(f"  read {state['tokens']} tokens, {state['tokens'] / (perf_counter() - start):.0f} tokens/s", flush=True)
+
+    splits = run_batches(group(documents, settings['read_tokens'], settings['read_documents']), read)
+    if not all(bool(part.float().isfinite().all()) for part in cache.split(16384)):
+        raise ArithmeticError('Nonfinite backbone states')
+    seconds = perf_counter() - start
+    return cache, {'documents': len(documents), 'tokens': state['tokens'], 'places': int(starts[-1]), 'seconds': seconds,
+                   'batches_halved': splits}
 
 
 @torch.no_grad()
@@ -478,6 +511,17 @@ def run(candidate, model, stimuli, output, protocol_sha256, settings):
         raise ValueError('Expected all 62 registered endpoints')
     phases = settings.get('phases', ['frozen', 'adapt'])
     starting, reading = None, {}
+    if 'states' in phases:      # only the states at every stop, for fits elsewhere (protocol.md, "Four depths")
+        cache, reading = extract(encoder, documents, total, depths, spec['pad_id'], settings)
+        log(f"read {reading['tokens']} tokens in {reading['seconds']:.0f} s", flush=True)
+        folder = output / 'states'
+        folder.mkdir()
+        rows = settings.get('state_rows', 8192)
+        for part, start in enumerate(range(0, total, rows)):   # bfloat16 bits kept exactly as int16
+            np.save(folder / f'part-{part:03}.npy', cache[start:start + rows].view(torch.int16).cpu().numpy())
+        write_json(folder / 'index.json', {'positions': total, 'depths': depths, 'rows_per_part': rows,
+                                           'dtype': 'bfloat16 bits as int16', 'order': 'coordinates.jsonl'})
+        del cache
     if 'frozen' in phases:
         cache, reading = extract(encoder, documents, total, depths, spec['pad_id'], settings, tokens_too=True)
         log(f"read {reading['tokens']} tokens in {reading['seconds']:.0f} s ({reading['tokens_per_second']:.0f} tokens/s), "
@@ -513,6 +557,61 @@ def run(candidate, model, stimuli, output, protocol_sha256, settings):
         del cache
         if DEVICE == 'cuda':
             torch.cuda.empty_cache()
+    if 'sharing' in phases:     # the sharing fits of one seed on four depths (protocol.md, "Four depths")
+        from research.reader_agreement import shared_space
+        cache, reading = extract(encoder, documents, total, depths, spec['pad_id'], settings)
+        log(f"read {reading['tokens']} tokens in {reading['seconds']:.0f} s", flush=True)
+        cache = cache.float()
+        plan = settings['sharing']
+        until = lambda: perf_counter() - started > settings['budget_seconds'] - settings['closing_seconds']
+        for name, share in plan['fits']:
+            shared_space.run(output / 'sharing', name, share, plan['seed'], shared_space.TARGETS, torch.device(DEVICE),
+                             cache=cache, lookup=lookup, packet=PACKET, until=until)
+            log(f'sharing {name} {share} finished or stopped', flush=True)
+        del cache
+    if 'window' in phases:      # protocol.md, "Reading a short window of recent words"
+        plan = settings['window']
+        widest = max(width for _, width in plan['arms'])
+        positions, table = window_plan([doc.index for doc in documents], [doc.ends for doc in documents], widest)
+        firsts = np.cumsum([0] + [len(doc.index) for doc in documents])[:-1]
+        if len(table) != total or any(doc.first != int(first) for doc, first in zip(documents, firsts)):
+            raise ValueError('The window table does not follow the packet order')
+        cache, reading = extract_places(encoder, documents, positions, depths, spec['pad_id'], settings)
+        reading['stops_with_full_window'] = int((table[:, 1:] >= 0).all(1).sum())
+        log(f"read {reading['tokens']} tokens, {reading['places']} places in {reading['seconds']:.0f} s", flush=True)
+        encoder.to('cpu')       # room on the GPU; the projection reads bfloat16 states as float32
+        torch.cuda.empty_cache()
+        window = torch.as_tensor(table, device=DEVICE)
+        stops = cache[window[:, 0]]             # the layers reader reads the stop alone
+        rng = np.random.default_rng(0)
+        sample = torch.as_tensor(rng.choice(total, size=min(total, 4000), replace=False), device=DEVICE)
+        for name, width in plan['arms']:
+            for seed in plan['seeds']:
+                if perf_counter() - started > settings['budget_seconds'] - settings['closing_seconds']:
+                    log(f'{name} seed {seed} not run: no time left', flush=True)
+                    continue
+                log(f'{name} seed {seed}', flush=True)
+                if width == 0:
+                    reader, record = fit(tasks, stops, PACKET, weighting='reliability', seed=seed,
+                                         settings=settings['fit'], log=lambda *a, **k: None)
+                    view = stops
+                else:
+                    build = lambda tasks, cache, fit_settings, width=width: WindowReader(
+                        tasks, window, len(depths), cache.shape[-1], fit_settings, width)
+                    reader, record = fit(tasks, cache, PACKET, weighting='reliability', seed=seed,
+                                         settings=settings['fit'], log=lambda *a, **k: None, build=build)
+                    view = cache
+                    record['window'] = reader.summary(cache, sample)
+                target = output / f'{name}-{seed}'
+                target.mkdir()
+                write_forecasts(reader, view, tasks, target / 'predictions.npz')
+                torch.save({key: value.cpu() for key, value in reader.state_dict().items()}, target / 'reader.pt')
+                write_json(target / 'fitting.json', clean(record))
+                log(f"  {record['steps']} steps, selected {record['selected_step']}, validation {record['validation']:.4f}, "
+                    f"{record['seconds']:.0f} s", flush=True)
+        del cache, stops
+        if 'adapt' in phases:
+            encoder.to(DEVICE)
     if 'adapt' in phases:
         try:
             if starting is None:    # a separate job: the fitted reader of the starting arm comes with the payload

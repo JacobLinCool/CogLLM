@@ -13,7 +13,7 @@ from time import monotonic
 import traceback
 
 
-CHUNK_BYTES = 12 * 1024 * 1024
+CHUNK_BYTES = 64 * 1024 * 1024
 EXTRACTIONS = {
     'stops': ('research.backbone_transfer.extract', ('--targets', 'targets.jsonl')),
     'union-observations': ('research.union_training.run_observations_l4', ()),
@@ -57,7 +57,11 @@ def archive_results(root, kind):
         required.update(('heads.npz', 'predictions.npz', 'fitting.json', 'extraction.json'))
     elif kind == 'reader-agreement-joint':
         settings = json.loads((root / 'settings.json').read_text(encoding='utf-8'))
-        if 'frozen' in settings.get('phases', ['frozen', 'adapt']):
+        if 'sharing' in settings.get('phases', []) or 'window' in settings.get('phases', []):
+            pass                # partial results are still worth returning
+        elif 'states' in settings.get('phases', []):
+            required.update(('states/index.json', 'states/part-000.npy'))
+        elif 'frozen' in settings.get('phases', ['frozen', 'adapt']):
             for arm, spec in settings['arms'].items():
                 if not spec.get('optional'):
                     required.update(f'{arm}-{seed}/{name}' for seed in spec['seeds']

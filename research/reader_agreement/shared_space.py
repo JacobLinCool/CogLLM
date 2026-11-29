@@ -25,7 +25,7 @@ from torch.nn import functional as F
 
 from research.reader_agreement.agreement import clean
 from research.reader_agreement.joint import SETTINGS, Reader, fit, write_forecasts
-from research.reader_agreement.local import PACKET, SHARDS, final_states
+from research.reader_agreement.local import PACKET, SHARDS, final_states, load_states
 from research.reader_agreement.small_data import TARGETS, pool
 from research.union_training.fit_observations import load_tasks
 
@@ -246,14 +246,17 @@ def fixed_reader(weight, bias):
     return build
 
 
-def run(out, name, share, seed, targets, device):
-    matrix, lookup = final_states(PACKET, SHARDS)
-    cache = torch.from_numpy(matrix)[:, None, :].to(device)
-    tasks = load_tasks(PACKET, lookup, device)
+def run(out, name, share, seed, targets, device, layers=None, cache=None, lookup=None, packet=PACKET, until=None):
+    if cache is None:
+        cache, lookup = load_states(layers, device)
+    tasks = load_tasks(packet, lookup, device)
     for source in targets:
         target = out / f'share-{share}' / f'seed-{seed}' / f'{name}-{source}'
         if (target / 'fitting.json').exists():
             continue
+        if until is not None and until():
+            print(f'share {share} seed {seed} {name} {source}: no time left', flush=True)
+            return
         mine = [task for task in tasks if task.source == source]
         settings = {**SETTINGS, **CHECKS, 'share_sources': [source], 'source_share': SHARES[share]}
         build = None
@@ -266,7 +269,7 @@ def run(out, name, share, seed, targets, device):
             stored = torch.load(projection_path(out, name, source, seed), map_location='cpu')
             build = fixed_reader(stored['weight'], stored['bias'])
         target.mkdir(parents=True, exist_ok=True)
-        model, record = fit(tasks if name.startswith('together') else mine, cache, PACKET, weighting='reliability',
+        model, record = fit(tasks if name.startswith('together') else mine, cache, packet, weighting='reliability',
                             seed=seed, settings=settings, select={source}, build=build, log=lambda *a, **k: None)
         write_forecasts(model, cache, mine, target / 'predictions.npz')
         selected = [entry for entry in record.pop('history') if entry['step'] == record['selected_step']['selected']]
@@ -288,6 +291,8 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, default=1729)
     parser.add_argument('--targets', nargs='+', default=list(TARGETS), choices=list(TARGETS))
     parser.add_argument('--device', default='mps' if torch.backends.mps.is_available() else 'cpu')
+    parser.add_argument('--layers', type=Path, help='folder of four-depth states (protocol.md, "Four depths")')
+    parser.add_argument('--fits', nargs='+', default=list(FITS), choices=list(FITS), help='fits to pool')
     options = parser.parse_args()
     torch.set_num_threads(4)
     device = torch.device(options.device)
@@ -296,6 +301,6 @@ if __name__ == '__main__':
         corpus = Corpus(lookup, load_tasks(PACKET, lookup, torch.device('cpu')))
         prepare(options.out, options.seed, options.targets, torch.from_numpy(matrix).to(device), corpus, device)
     elif options.stage == 'fit':
-        run(options.out, options.fit, options.share, options.seed, options.targets, device)
+        run(options.out, options.fit, options.share, options.seed, options.targets, device, options.layers)
     else:
-        print(*pool(options.out, options.share, options.seed, options.targets, FITS))
+        print(*pool(options.out, options.share, options.seed, options.targets, options.fits))

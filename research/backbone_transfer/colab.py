@@ -22,7 +22,7 @@ PROTOCOL = MODEL_SOURCE / 'protocol.md'
 CANDIDATES = ('qwen', 'lfm3', 'gemma4')
 DATASETS = ('plaba', 'complex', 'frick')
 WORK_SECONDS = 32 * 60
-MAX_OUTPUT_BYTES = 350 * 1024 * 1024
+MAX_OUTPUT_BYTES = 4 * 1024 * 1024 * 1024   # four-depth states at every stop are about 2.7 GB
 
 
 def combine(prepared, output):
@@ -99,7 +99,7 @@ def collect(machine, status, deadline):
         raise RuntimeError(f'Owned Colab worker failed: {status.get("error", "unknown")}. See remote-worker.log')
     result = status['result']
     parts, expected = result['parts'], result['members_sha256']
-    if (not 0 < result['archive_bytes'] <= MAX_OUTPUT_BYTES or not parts or len(parts) > 32
+    if (not 0 < result['archive_bytes'] <= MAX_OUTPUT_BYTES or not parts or len(parts) > 128
             or sum(entry['bytes'] for entry in parts) != result['archive_bytes']):
         raise ValueError('Invalid extraction archive size or piece count')
     for name in expected:
@@ -113,9 +113,9 @@ def collect(machine, status, deadline):
                     or i < len(parts) - 1 and entry['bytes'] != CHUNK_BYTES):
                 raise ValueError('An output piece does not correspond to its declared order and size')
             for _ in range(3):
-                if monotonic() + 45 >= deadline:
+                if monotonic() + 45 >= deadline:  # a 64 MB piece may take minutes
                     raise TimeoutError(f'Download deadline before {name}')
-                if machine.download('/' + name, name, timeout=65):
+                if machine.download('/' + name, name, timeout=300):
                     break
             else:
                 raise TimeoutError(f'Colab did not return {name}')
