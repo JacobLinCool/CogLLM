@@ -57,6 +57,10 @@ For local inference, the [Space source](https://huggingface.co/spaces/JacobLinCo
 
 The research behind the reader, from the observation models to the comparison of training choices, is collected in the [research documentation](docs/README.md).
 
+## Licence
+
+The code in this repository is released under the [MIT License](LICENSE). The reader weights are released under [CC BY-NC-SA 4.0](release/WEIGHTS_LICENSE), for research and non-commercial use, because several of the reading studies they were trained on allow only such use; the [model card](release/MODEL_CARD.md#training-data-and-their-terms) lists each study's terms.
+
 ## Citation
 
 ```bibtex

@@ -38,7 +38,7 @@ def stage(path, model_id=MODEL_ID, space_id=SPACE_ID):
         card = (ROOT / 'release/MODEL_CARD.md').read_text(encoding='utf-8')
         (tree / 'README.md').write_text(card.replace(MODEL_ID, model_id).replace('spaces/' + SPACE_ID, 'spaces/' + space_id),
                                         encoding='utf-8')
-        copyfile(ROOT / 'LICENSE', tree / 'LICENSE')
+        copyfile(ROOT / 'release/WEIGHTS_LICENSE', tree / 'LICENSE')     # the weights' licence, not the code's
         tree.replace(target)
     return target
 

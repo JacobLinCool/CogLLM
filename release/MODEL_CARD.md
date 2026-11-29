@@ -2,7 +2,7 @@
 language:
   - en
 base_model: Qwen/Qwen3.5-2B
-license: mit
+license: cc-by-nc-sa-4.0
 tags:
   - reading-comprehension
   - readability
@@ -87,7 +87,7 @@ print(result["passage"], result["sentences"][1])
 
 ## Training data and their terms
 
-The weights contain no texts or responses from these sources. Several sources allow only research or non-commercial use of their data, and for some the authors state no terms for the data apart from the paper's licence. Anyone who reuses the weights should check these terms for their purpose.
+The weights contain no texts or responses from these sources. Several sources allow only research or non-commercial use of their data, so the weights are released for research and non-commercial use. For some sources the authors state no terms for the data apart from the paper's licence.
 
 | Source | Study | Language | Terms recorded for the data |
 | --- | --- | --- | --- |
@@ -116,4 +116,4 @@ The weights contain no texts or responses from these sources. Several sources al
 | Yadav | [Yadav et al., 2025](https://sites.socsci.uci.edu/~rfutrell/papers/yadav2025revisiting.pdf) | German, Dutch | CC BY 4.0 |
 | Zhan | [Zhan, Levy & Kehler, 2020](https://doi.org/10.1371/journal.pone.0237012) | Mandarin | CC BY 4.0 |
 
-The project's own code and weights are released under the accompanying MIT license. Qwen publishes its backbone under Apache 2.0.
+The weights and response scales in this repository are released under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (see LICENSE): they may be used and adapted for research and other non-commercial purposes, with attribution, and adaptations are shared under the same terms. The code that runs them is released under the MIT License, in the [GitHub repository](https://github.com/JacobLinCool/CogLLM) and the [Space](https://huggingface.co/spaces/JacobLinCool/CogLLM). Qwen publishes its backbone under Apache 2.0.
